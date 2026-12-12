@@ -1,4 +1,5 @@
-/* IB 桌面 APP · 观影室 v1.12.0 —— 选一段手机里的视频、配一份 .srt / .vtt 字幕，和 TA 一起看。
+/* IB 桌面 APP · 观影室 v1.13.0 —— 选一段手机里的视频、配一份 .srt / .vtt 字幕，和 TA 一起看。
+   v1.13.0：放映页界面——①所有按钮去掉圆角胶囊外框，只留图标与字（图标 15→20px，«10 10» 字号 0.72→0.78rem，⋯ 放大）；②倍速、弹幕两颗换成图标：倍速＝两个描边三角，换档时轻提示当前档位；弹幕＝方框里一个「弹」，右下角小圆开着实心、关着带斜杠；③底栏进度条与按钮行的间距 6→0，进度条往下靠；④顶栏「整片聊聊」键撤掉（wrapUp 代码留着，暂时没有入口；播完不再提示去按它）；⑤设置层标题「观影室设置」下补英文小字 Cinema Settings（照片库页 .ci-tt small 的写法）。
    v1.12.0：「选一部片」一律新开一条记录与频道（key＝hash(文件名)_大小_时间），只有从观影历史点记录再看才接着原频道与聊天；旧记录（无时间后缀）照样能接。
    v1.11.0（降级，根治「看过一次就再也放不了」）：整个「读进内存」路径删除。根因：这台机器的文件选择器给的文件不支持随机读，1.4.0 起每次开播都把整段视频顺序读进一个 Blob 再喂播放器——低配机上第一次能过，上一次的 Blob 还没释放时第二次读就撞上浏览器 Blob 存储上限，源文件读取直接报「network error」，「读进内存再试」同样撞墙，只有杀掉进程（重启几次）才恢复；删观影记录其实无关。现在视频一律按原样直接交给播放器顺序播放（1.3.0 起就实证「新片能放」走的就是这条路），内存里不再有第二份视频；开播后才探一次能否随机读，探不过就只禁拖进度与 «10 10»（提示一句），不影响播放；直挂失败只给「重选文件」与原因。
    v1.10.0：①弹幕修复——1.8.0 说「弹幕在普通舞台上飞」，但 danmaku() 里还留着全屏判断（fs 恒为 false），弹幕键其实一直是死的；现在开着弹幕就飞。②网页形态的全屏：只在浏览器 / PWA 里出全屏键（原生封装环境里不画，一行代码都不跑）——按下走 Fullscreen API 把舞台整块交给浏览器（系统栏由浏览器接管），再按「全屏方向」设置锁方向（跟随画面：横版横屏、竖版竖屏；或定死横 / 竖），全屏里转屏键切换；顶栏 ← 或再按全屏键退出，浏览器侧退出（返回键 / ESC）也同步；底栏第二行是留影 / 输入 / 寄出，全屏里照样能聊；浏览器不放行 Fullscreen API 时退回铺满页面的固定层，方向由系统决定。③设置里「全屏弹幕」改名「弹幕」。
@@ -54,7 +55,7 @@
   function titleOf(name){return String(name||'').replace(/\.[a-z0-9]{2,5}$/i,'').replace(/[._]+/g,' ').trim()||'未命名'}
   function short(t,n){t=String(t||'');return t.length>n?t.slice(0,n)+'…':t}
   function vib(){try{if(navigator.vibrate)navigator.vibrate(10)}catch(e){}}
-  var IC={cam:'<svg viewBox="0 0 24 24"><path d="M4 8.5h3l1.5-2.5h7L17 8.5h3v10H4z"/><circle cx="12" cy="13.5" r="3"/></svg>',play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',send:'<svg viewBox="0 0 24 24"><path d="M4 12h13M13 6l6 6-6 6"/></svg>',cc:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M7 12.5h4M13 12.5h4M7 15.5h10"/></svg>',fs:'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',fx:'<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>',rot:'<svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="11" height="17" rx="2"/><path d="M19 9.5v6a2 2 0 0 1-2 2h-1.5M18 20l-2.5-2.5L18 15"/></svg>'};
+  var IC={cam:'<svg viewBox="0 0 24 24"><path d="M4 8.5h3l1.5-2.5h7L17 8.5h3v10H4z"/><circle cx="12" cy="13.5" r="3"/></svg>',play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',send:'<svg viewBox="0 0 24 24"><path d="M4 12h13M13 6l6 6-6 6"/></svg>',cc:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M7 12.5h4M13 12.5h4M7 15.5h10"/></svg>',rate:'<svg viewBox="0 0 24 24"><path d="M4 6.5v11l8-5.5zM12 6.5v11l8-5.5z"/></svg>',dm:'<svg viewBox="0 0 24 24"><path d="M14.5 18.5H5a2.5 2.5 0 0 1-2.5-2.5V6A2.5 2.5 0 0 1 5 3.5h12A2.5 2.5 0 0 1 19.5 6v7.5"/><text x="10.7" y="10.9" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="currentColor" stroke="none">弹</text><circle class="b0" cx="19" cy="18.5" r="3.4"/><path class="b0" d="M16.6 20.9l4.8-4.8"/><circle class="b1" cx="19" cy="18.5" r="3.4" fill="currentColor"/></svg>',fs:'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',fx:'<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>',rot:'<svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="11" height="17" rx="2"/><path d="M19 9.5v6a2 2 0 0 1-2 2h-1.5M18 20l-2.5-2.5L18 15"/></svg>'};
   function css(){
     var old=document.getElementById('ci-css');if(old)old.remove();
     var st=document.createElement('style');st.id='ci-css';
@@ -111,12 +112,12 @@
     +'.ci-ut small{display:block;font-family:var(--disp);font-weight:300;font-size:0.54rem;letter-spacing:0.22em;opacity:0.75;text-transform:uppercase}'
     +'.ci-umid{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:1px solid rgba(255,255,255,0.5);background:rgba(10,20,40,0.45);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}'
     +'.ci-umid svg{width:24px;height:24px;fill:#fff}'
-    +'.ci-ubot{display:flex;flex-direction:column;gap:6px;padding:16px 12px calc(10px + var(--ci-sab,0px));background:linear-gradient(transparent,rgba(0,0,0,0.66))}'
+    +'.ci-ubot{display:flex;flex-direction:column;gap:0;padding:16px 12px calc(10px + var(--ci-sab,0px));background:linear-gradient(transparent,rgba(0,0,0,0.66))}'
     +'.ci.fs .ci-ubot{--ci-sab:var(--sab,0px);padding-left:calc(12px + var(--sal,0px));padding-right:calc(12px + var(--sar,0px))}'
     +'.ci-frow{display:flex;align-items:center;gap:6px;width:100%}.ci-frow .sp{flex:1}'
     +'.ci-fctl{flex-wrap:wrap;row-gap:8px}.ci-fctl .sp{order:5}.ci-fctl .rg{order:6}.ci-fctl .ci-fin{order:20}'
-    +'.ci-fb{flex:none;height:32px;min-width:32px;padding:0 10px;border-radius:16px;border:1px solid rgba(255,255,255,0.38);background:rgba(10,20,40,0.42);color:#fff;font-size:0.72rem;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;-webkit-tap-highlight-color:transparent;white-space:nowrap}'
-    +'.ci-fb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.ci-fb.ic{padding:0}.ci-fb.on{border-color:#9fd0ff;color:#9fd0ff}.ci-fb:disabled{opacity:0.4}.ci-fb.pp svg{fill:#fff;stroke:none}'
+    +'.ci-fb{flex:none;height:32px;min-width:32px;padding:0 8px;border-radius:0;border:0;background:none;color:#fff;font-size:0.78rem;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;-webkit-tap-highlight-color:transparent;white-space:nowrap}'
+    +'.ci-fb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.ci-fb.ic{padding:0}.ci-fb.on{color:#9fd0ff}.ci-fb.dmb .b1{display:none}.ci-fb.dmb.on .b1{display:inline}.ci-fb.dmb.on .b0{display:none}#ci-gear{font-size:1.15rem;letter-spacing:0}.ci-fb:disabled{opacity:0.4}.ci-fb.pp svg{fill:#fff;stroke:none}'
     +'.ci-fb.fso{display:none}.ci.fs .ci-fb.fso{display:inline-flex}.ci-frow.fso{display:none}.ci.fs .ci-frow.fso{display:flex}.ci-fin.fso{display:none}.ci.fs .ci-fin.fso{display:flex}'
     +'.ci-fin input{flex:1;min-width:0;height:34px;border-radius:17px;border:1px solid rgba(255,255,255,0.35);background:rgba(10,20,40,0.55);color:#fff;padding:0 14px;font-size:0.9rem;font-family:inherit;outline:none;-webkit-appearance:none}.ci-fin input::placeholder{color:rgba(255,255,255,0.55)}'
     +'.ci-fchip{flex:none;display:none;width:34px;height:34px;border-radius:9px;overflow:hidden;border:1px solid rgba(255,255,255,0.5)}.ci-fchip img{width:100%;height:100%;object-fit:cover;display:block}.ci-fchip.on{display:block}'
@@ -142,7 +143,7 @@
     /* 设置层：不透明实色底（ov2 面板同一套渐变），不透底、不模糊 */
     +'.ci-lay{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;background:linear-gradient(180deg,#f3f7fd 0%,#e9effa 62%,#e4ebf7 100%);color:var(--tx)}'
     +'body.theme-infernal .ci-lay{background:linear-gradient(180deg,#111b30 0%,#0d1526 60%,#0a111f 100%)}'
-    +'.ci-lh{flex:none;display:flex;align-items:center;gap:8px;padding:calc(12px + var(--sat,0px)) 14px 10px;border-bottom:1px solid var(--line)}.ci-lh b{flex:1;font-family:var(--serif);font-weight:600;font-size:1.2rem;color:var(--tx)}'
+    +'.ci-lh{flex:none;display:flex;align-items:center;gap:8px;padding:calc(12px + var(--sat,0px)) 14px 10px;border-bottom:1px solid var(--line)}.ci-lh b{flex:1;font-family:var(--serif);font-weight:600;font-size:1.2rem;color:var(--tx)}.ci-lh b small{display:block;font-family:var(--disp);font-weight:300;font-size:0.56rem;letter-spacing:0.22em;color:var(--tx3);text-transform:uppercase;margin-top:1px}'
     +'.ci-lb{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 16px calc(16px + var(--sab,0px))}.ci-lb .set-card{margin-top:12px}.ci-lb .tog:last-child{border-bottom:none}';
     document.head.appendChild(st);
   }
@@ -415,20 +416,20 @@
   function onFsChange(){if(fs&&!fsEl())exitFs()}/* 浏览器侧退出（返回键 / ESC）也同步 */
   function showUi(){var st=q('.ci-stage');if(!st)return;st.classList.add('ui');clearTimeout(uiT);uiT=setTimeout(function(){var s2=q('.ci-stage');var ae=document.activeElement;if(s2&&V&&!V.paused&&!(ae&&ae.id==='ci-fin'))s2.classList.remove('ui')},3500)}
   function hideUi(){var st=q('.ci-stage');if(st)st.classList.remove('ui');clearTimeout(uiT)}
-  function rateLabel(){var r=Number(S.rate)||1;return (r===1?'倍速':(r+'×'))}
-  function cycleRate(){var rs=OPT.rate.map(function(o){return o[0]});var i=rs.indexOf(Number(S.rate)||1);S.rate=rs[(i+1)%rs.length];saveS();try{if(V)V.playbackRate=S.rate}catch(e){}var b=q('#ci-rate');if(b){b.textContent=rateLabel();b.classList.toggle('on',S.rate!==1)}}
+  function rateLabel(){var r=Number(S.rate)||1;var o=OPT.rate.filter(function(x){return x[0]===r})[0];return o?o[1]:(r+'×')}
+  function cycleRate(){var rs=OPT.rate.map(function(o){return o[0]});var i=rs.indexOf(Number(S.rate)||1);S.rate=rs[(i+1)%rs.length];saveS();try{if(V)V.playbackRate=S.rate}catch(e){}var b=q('#ci-rate');if(b)b.classList.toggle('on',S.rate!==1);toast(rateLabel())}
   function paintPlayer(){
     var ai=aiList.filter(function(a){return a.id===aiId})[0];var an=ai?ai.name:'';
     var av='';try{var _a9=ctx.chat.avatars?ctx.chat.avatars(aiId):'';av=(typeof _a9==='string')?_a9:((_a9&&(_a9.ai||_a9.friend||_a9.url||_a9.src))||'');if(!/^(data:|blob:|https?:)/.test(String(av)))av=''}catch(e){}
     host.innerHTML='<div class="ci">'
       +'<div class="ci-stage"><video playsinline webkit-playsinline preload="metadata" poster="data:image/gif;base64,R0lGODlhAQABAAAAACw="></video><div class="ci-cc"'+(S.cc?'':' hidden')+'></div><div class="ci-dm"></div>'
       +'<div class="ci-vfail"><span id="ci-vmsg"></span><small id="ci-vdet"></small><div class="ci-btns"><button class="ci-mini" id="ci-repick">重选文件</button></div></div><div class="ci-vbusy"></div>'
-      +'<div class="ci-ui"><div class="ci-utop"><button class="ci-fb ic" id="ci-back" aria-label="返回"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ci-ut">'+esc(F.title)+'</div><button class="ci-fb'+(F.done?' on':'')+'" id="ci-wrap">'+(F.done?'已看完':'整片聊聊')+'</button><button class="ci-fb ic" id="ci-gear" aria-label="设置">⋯</button></div>'
+      +'<div class="ci-ui"><div class="ci-utop"><button class="ci-fb ic" id="ci-back" aria-label="返回"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ci-ut">'+esc(F.title)+'</div><button class="ci-fb ic" id="ci-gear" aria-label="设置">⋯</button></div>'
       +'<div class="ci-umid" id="ci-pp">'+IC.play+'</div>'
       +'<div class="ci-ubot"><div class="ci-frow"><span class="ci-ftime" id="ci-cur">'+fmt(F.sec||0)+'</span><div class="ci-bar" id="ci-prog"><i><b></b><s></s></i></div><span class="ci-ftime" id="ci-dur">'+(F.dur?fmt(F.dur):'--:--')+'</span></div>'
-      +'<div class="ci-frow ci-fctl"><button class="ci-fb ic pp fso" id="ci-pp2" aria-label="播放 / 暂停">'+IC.play+'</button><button class="ci-fb" id="ci-b10">«10</button><button class="ci-fb" id="ci-f10">10»</button><button class="ci-fb'+(S.dm?' on':'')+'" id="ci-dmb">弹幕</button>'
+      +'<div class="ci-frow ci-fctl"><button class="ci-fb ic pp fso" id="ci-pp2" aria-label="播放 / 暂停">'+IC.play+'</button><button class="ci-fb" id="ci-b10">«10</button><button class="ci-fb" id="ci-f10">10»</button><button class="ci-fb ic dmb'+(S.dm?' on':'')+'" id="ci-dmb" aria-label="弹幕">'+IC.dm+'</button>'
       +''
-      +'<span class="sp"></span><button class="ci-fb rg'+(S.rate!==1?' on':'')+'" id="ci-rate">'+rateLabel()+'</button><button class="ci-fb ic rg'+(S.cc?' on':'')+'" id="ci-ccb" title="舞台字幕">'+IC.cc+'</button>'+(FS_OK?('<button class="ci-fb ic rg fso" id="ci-rot" title="转屏">'+IC.rot+'</button><button class="ci-fb ic rg" id="ci-full" title="全屏">'+IC.fs+'</button>'):'')+'</div>'
+      +'<span class="sp"></span><button class="ci-fb ic rg'+(S.rate!==1?' on':'')+'" id="ci-rate" aria-label="倍速">'+IC.rate+'</button><button class="ci-fb ic rg'+(S.cc?' on':'')+'" id="ci-ccb" title="舞台字幕">'+IC.cc+'</button>'+(FS_OK?('<button class="ci-fb ic rg fso" id="ci-rot" title="转屏">'+IC.rot+'</button><button class="ci-fb ic rg" id="ci-full" title="全屏">'+IC.fs+'</button>'):'')+'</div>'
       +(FS_OK?'<div class="ci-frow fso ci-fin"><span class="ci-fchip"><img alt=""></span><button class="ci-fb ic" id="ci-fcam" title="留影">'+IC.cam+'</button><input id="ci-fin" placeholder="边看边说给 TA…" autocomplete="off"><button class="ci-fb" id="ci-fsend">寄出</button></div>':'')+'</div></div></div>'
       +'<div class="ci-strip"><span class="ci-sav">'+(av?('<img src="'+esc(av)+'" alt="">'):esc((an||'?').charAt(0)))+'</span><span class="ci-stx">与 '+esc(an||'TA')+' 一起看</span><span class="ci-stm" id="ci-stm">0:00 / '+(F.dur?fmt(F.dur):'--:--')+'</span><span class="ci-sn" id="ci-sn">0 条</span></div>'
       +'<div class="ci-chat"></div>'
@@ -442,7 +443,7 @@
     V.addEventListener('timeupdate',function(){if(!V||!F)return;paintTime();updSum()});/* 1.5.0：不记进度 */
     V.addEventListener('play',function(){paintTime();showUi();if(sess)sess.lastAct=Date.now()});
     V.addEventListener('pause',function(){paintTime();showUi()});
-    V.addEventListener('ended',function(){paintTime();showUi();if(F&&!F.done)toast('播完了，可以按「整片聊聊」')});
+    V.addEventListener('ended',function(){paintTime();showUi()});
     V.addEventListener('error',function(){loadFail('error')});
     q('#ci-repick').addEventListener('click',async function(ev){ev.stopPropagation();var rec=filmRec();await leaveFilm();if(!host)return;await paintLib();var r2=films.filter(function(f){return f.key===rec.key})[0];pend={file:null,key:rec.key,title:rec.title,size:rec.size,rec:r2||rec,sub:SUBS[rec.key]||null};paintPending();var fi=q('#ci-file');if(fi)fi.click()});
     function togglePlay(){if(!V)return;if(V.paused)V.play().catch(function(){toast('播放失败')});else V.pause()}
@@ -456,7 +457,6 @@
     bar.addEventListener('pointerup',function(){dragging=false});bar.addEventListener('pointercancel',function(){dragging=false});bar.addEventListener('click',function(ev){ev.stopPropagation()});
     q('#ci-back').addEventListener('click',async function(ev){ev.stopPropagation();if(fs){exitFs();showUi();return}await leaveFilm();if(host)paintLib()});
     q('#ci-gear').addEventListener('click',function(ev){ev.stopPropagation();openSettings()});
-    q('#ci-wrap').addEventListener('click',function(ev){ev.stopPropagation();wrapUp();showUi()});
     q('#ci-b10').addEventListener('click',function(ev){ev.stopPropagation();if(!canSeek())return;try{V.currentTime=Math.max(0,(V.currentTime||0)-10)}catch(e){}paintTime();showUi()});
     q('#ci-f10').addEventListener('click',function(ev){ev.stopPropagation();if(!canSeek())return;try{V.currentTime=Math.min((V.duration||F.dur||1e9),(V.currentTime||0)+10)}catch(e){}paintTime();showUi()});
     q('#ci-ccb').addEventListener('click',function(ev){ev.stopPropagation();S.cc=S.cc?0:1;saveS();var c3=q('.ci-cc');if(c3)c3.hidden=!S.cc;ev.currentTarget.classList.toggle('on',!!S.cc);showUi()});
@@ -477,7 +477,7 @@
   function closeLay(){var l=q('.ci-lay');if(l)l.remove()}
   function openSettings(){
     closeLay();var ci=q('.ci');if(!ci)return;var lay=document.createElement('div');lay.className='ci-lay';
-    var h='<div class="ci-lh"><b>观影室设置</b><button class="ci-mini" id="ci-lay-x">完成</button></div><div class="ci-lb">';
+    var h='<div class="ci-lh"><b>观影室设置<small>Cinema Settings</small></b><button class="ci-mini" id="ci-lay-x">完成</button></div><div class="ci-lb">';
     CARDS.forEach(function(card){
       h+='<div class="ci-lab">'+esc(card[0])+'</div><div class="set-card">';
       card[1].forEach(function(r){var k=r[1];if(k==='fsOri'&&!FS_OK)return;
@@ -500,7 +500,7 @@
   }
   async function leaveFilm(){clearTimeout(saveT);clearTimeout(wdT);clearTimeout(uiT);clearInterval(pendT);pending=false;typ=null;if(F){try{await ctx.storage.set('film_'+F.key,filmRec())}catch(e){}}if(sess)await endSession();releaseVideo();F=null;subs=[];subName='';sum={text:'',upTo:0};lastSaved=-1;wrapBusy=false;held='';chatIds=''}
   IBApps.register({
-    id:'cinema',name:'观影室',version:'1.12.0',sdk:2,wall:true,headless:true,
+    id:'cinema',name:'观影室',version:'1.13.0',sdk:2,wall:true,headless:true,
     icon:'<rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M3.5 9.5h17M7.5 6v12M16.5 6v12"/><path d="M10.8 11v4l3.4-2z"/>',
     mount:async function(h,c){
       host=h;ctx=c;css();host.style.padding='0';host.style.overflow='hidden';host.style.display='flex';host.style.flexDirection='column';
