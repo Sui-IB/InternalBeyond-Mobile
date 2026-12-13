@@ -4359,7 +4359,7 @@ window._ibSplashRun();
           <p><strong>生成记忆</strong>：右上角菜单 Save Memory，AI 根据近期对话内容总结生成一条记忆，存入记忆库。</p>
           <p><strong>话题频道</strong>：同一位好友下可开多个互相隔离的对话，每个频道可单独选择是否注入记忆；长按频道标签可编辑或删除，编辑里的「带回主窗口」把这个频道整理成一章前情提要带回主线。共读间与观影室的聊天也各落在自己的频道里。</p>
           <p><strong>分段对话（气泡分段）</strong>：API 页 → 全局 的聊天卡里开启。TA 的回复按行拆成多个气泡连续发出，一行很长时按句子拆。代码块、表格、列表、引用各自一个气泡，指令卡和表情包在原位置单独出现。这只是显示方式，不改发给 TA 的内容。</p>
-          <p><strong>连发</strong>：同一张卡里开启。发消息时 TA 先不回，可以连着发多条。发完后输入框空着时点发送键，TA 把几条一起看完再回复。用电脑浏览器时空着按回车也一样。</p>
+          <p><strong>连发</strong>：同一张卡里开启。发消息时 TA 先不回，可以连着发多条。每条发出后键盘不收，接着打下一条。发完后输入框空着时点发送键，TA 把几条一起看完再回复。</p>
           <p><strong>按日期查看</strong>：会话抽屉搜索框旁的日历按钮。日期下的数字是当天的消息条数，颜色越深聊得越多，左右滑或点箭头换月，点年月标题可跳到任一有记录的月份。点日期会跳到那一天，在会话里接着往上下翻，顶上的日期条可以前后翻天、点日期回日历，「返回当前」回到现在。范围与搜索一致：当前主线或当前话题频道。</p>
           <p><strong>对话摘要</strong>：开启后，滑出窗口的旧消息整理进摘要，长对话也接得上；摘要满了存成一张「摘要存档」记忆卡。设置在 API 页 → 全局设置 → 对话摘要；右上角菜单 → 对话摘要可改写、清空、看历史（历史可逐条删）。</p>
         <p><strong>前情提要</strong>：右上角菜单 → 前情提要 →「封一章」，把窗口外的旧对话压成一章（时间在前、分主次，末尾列说定的事），每轮都带着；「逐印封」按封档印记逐段封。可以改写、删除，不受摘要开关影响。200 条左右一次封完，分段在面板里选。</p>
@@ -4907,7 +4907,7 @@ self.addEventListener(&#x27;fetch&#x27;,function(e){
           <p><strong>生成记忆</strong>：右上角菜单 Save Memory，AI 根据近期对话内容总结生成一条记忆，存入记忆库。不勾选时读封档线之后最近一段（按上下文条数，最多 50 条）。在「选择消息」里勾选后点「生成记忆」，读的是勾中的那几条全文，勾 1 条也可以，封档线之前的、按日期查看或搜索出来的历史消息也能勾。一次最多读 8 万字：勾选超了会提示少选几条，不勾选超了从最旧的让出。存下的是 TA 提炼的一条记忆（正文 100～250 字），不是原话。信件和日志生成记忆同样读全文。</p>
           <p><strong>话题频道</strong>：同一位好友下可开多个相互隔离的对话上下文。频道消息不与主线互通；每个频道可单独选择是否注入记忆库。长按频道标签可编辑或删除；编辑里的「带回主窗口」把这个频道整理成一章前情提要：存进记忆库（只本 TA 可见），同时在主窗口此刻贴一张卡，把这段提要带进主线的上下文；频道里的原话不动。频道内顶栏显示「昵称 · 频道名」。共读间与观影室的聊天各落在一条「共读 · 书名」「观影室 · 片名」频道里：这类频道不注入工具与协议、记忆只注入这位 TA 自己写的与你手建的；Auto Memory 与「记忆库写入」在这类频道里保留（TA 在房间里照样能写记忆），开了语音条的 TA 也照常发语音条；删掉它会一并清掉那本书的进度或那部片的记录。</p>
           <p><strong>分段对话（气泡分段）</strong>：API 页 → 全局 的聊天卡里开启。TA 的回复按行拆成多个气泡连续发出，一行很长时按句子拆。代码块、表格、列表、引用各自一个气泡，不拆开。指令卡和表情包在原位置单独出现。拆出的气泡太多时，相邻短句会自动并回去。这只是显示方式，不改发给 TA 的内容，你发的消息不拆。</p>
-          <p><strong>连发</strong>：同一张卡里开启。发消息时 TA 先不回，可以连着发多条文字、图片、文件或表情包。发完后输入框空着时点发送键（电脑浏览器按回车也行），TA 把几条一起看完再回复。一对一和群聊都可以用，语音消息和通话不受影响。出错没回上来时再点发送键即可重试。</p>
+          <p><strong>连发</strong>：同一张卡里开启。发消息时 TA 先不回，可以连着发多条文字、图片、文件或表情包。每条发出后键盘不收、光标留在输入框，接着打下一条。空着点发送时键盘照旧收起。发完后输入框空着时点发送键，TA 把几条一起看完再回复。一对一和群聊都可以用，语音消息和通话不受影响。出错没回上来时再点发送键即可重试。</p>
           <p><strong>按日期查看</strong>：会话抽屉搜索框旁的日历按钮。日期下的数字是当天的消息条数，颜色越深聊得越多（按本月最多的一天分四档），今天带圈，刚跳过的那天填色。下面一张是全年各月的条数，点月份切过去。左右滑或点箭头换月，双箭头换年，点年月标题可跳到任一有记录的月份，「今天」回到本月。点日期会跳到那一天：从那天第一条起显示，往上翻接着加载更早的，往下翻加载更晚的，翻到最新处自动回到平常的会话。看历史时输入框换成一条「回到最新」，左边的日期点了回日历。顶栏下面还有一条日期条，写着正在看的那天和当天条数，跟着滑到的那天变：点日期回日历，‹ › 跳到前一个、后一个有记录的日子（没记录的日子跳过），「返回当前」回到现在。这时选择消息、生成记忆、封档、添加消息都照常能用（添加消息要先选中一条），「重新生成」不出现。正在等 TA 回复时不能跳。范围与搜索一致：当前主线或当前话题频道。颜色跟着主题和视觉设置走。看历史时 TA 发来的新消息不会插进这段，「回到最新」上会亮个小点；这时点「引用」会先回到最新再挂上引用；菜单里不勾选的 Save Memory 仍读最近一段。</p>
           <p><strong>对话摘要</strong>：摘要跟着缓存阶梯走：原话窗口攒满一拍（拍长默认自动，按上下文条数与缓存时长算）、起点要前移时，把要离开窗口的那段整理进摘要，一次一个调用；整理成功起点才前移，没跟上时窗口最多长到三拍再硬截。把上下文条数调大，下一条消息就按新条数从最近往前补齐（这一轮缓存整段重写一次）。摘要放在原话窗口第一条（吃缓存），两拍之间一字不变；连续 3 次没整理成自动暂停，「立即更新」重试。摘要超过篇幅八成先存档：存成记忆库里一张「摘要存档 · 起～止」（只本 TA 可见，聊到那段或说「7 月那次」会被想起），摘要从空白接着写。右上角菜单 → 对话摘要里可以改写、清空（旧的存进历史，下一拍重新整理），下面列着最近 20 版历史，可逐条删或清空。范围只有一种：原话按该 AI 的上下文条数发，摘要只管更早的——想省额度就把上下文条数调小。设置在 API 页 → 全局设置 → 对话摘要，与电脑版共用设置与摘要数据。</p>
         <p><strong>管家模型</strong>（全局设置，对话摘要下面）可指定廉价、不带思考的模型专门执笔（带思考链的模型会把输出预算先耗在思考上，容易空返）：对话摘要、前情提要、话题带回、Save Memory，以及写信和通话时留下的记忆都用它，署名和口吻仍是当前 TA；留空则跟随当前好友。请求单独计费、不走提示缓存。想省额度就把上下文条数调小。</p>
@@ -10551,7 +10551,7 @@ var _IB_SCT_KEEP='【秘密传讯】\n下面的内容是对方发送这条消息
 var _IB_SCT_HEAD='【秘密传讯】\n下面的内容是对方发送这条消息时的心声、暗示，或临时prompt，随这条消息悄悄递来，不属于正文输入的内容。你只有这一轮看得见，之后不会再出现。不要复述其原话。\n\n';/* 用户亲手写的，逐字；A、P 同文 */
 function _sctOkM(cfg){return !!cfg&&!cfg._group}
 function _sctBlockM(cfg,myMsgs,hist){
-  try{if(!_sctOkM(cfg))return '';var m=(myMsgs&&myMsgs.length)?myMsgs[myMsgs.length-1]:null;if(!m||m.role!=='user')return '';
+  try{if(!_sctOkM(cfg))return '';var m=(myMsgs&&myMsgs.length)?myMsgs[myMsgs.length-1]:null;if(!m||m.role!=='user'||m.nb)return '';
     var h=(hist&&hist.length)?hist[hist.length-1]:null;if(!h||h.role!=='user'||h.id!==m.id||typeof h.content!=='string')return '';
     var ss=[];for(var i=myMsgs.length-1;i>=0;i--){var x=myMsgs[i];if(!x||x.role!=='user')break;if(x!==m&&(x.mark||x.nb))continue;if(x!==m&&typeof x.burstAt!=='string')break;
       if(typeof x.secretos==='string'&&x.secretos.trim()&&!x.sctCtx)ss.unshift(x.secretos.trim())}
@@ -11207,8 +11207,8 @@ var _cxMetaC=null;/* 工作区各项目的文件目录（只元数据），60 �
 function _cxUpMapM(){try{return JSON.parse(localStorage.getItem('ib_cx_up')||'{}')||{}}catch(e){return{}}}
 function _cxUpDropM(ids){try{if(!ids||!ids.length)return;var mp=_cxUpMapM(),ch=0;Object.keys(mp).forEach(function(k){if(mp[k]&&ids.indexOf(mp[k].id)>=0){delete mp[k];ch=1}});if(ch)localStorage.setItem('ib_cx_up',JSON.stringify(mp))}catch(e){}}
 function _cxUpPutM(mp){var ks=Object.keys(mp);if(ks.length>60){ks.sort(function(a,b){return (mp[a].u||0)-(mp[b].u||0)});ks.slice(0,ks.length-60).forEach(function(x){delete mp[x]})}try{localStorage.setItem('ib_cx_up',JSON.stringify(mp))}catch(e){}}
-function _cxRawTextM(hist){try{var lu=hist&&hist[hist.length-1];if(!lu||lu.role!=='user')return '';var mm=null;try{if(lu.id&&typeof _msgs!=='undefined'&&Array.isArray(_msgs))mm=_msgs.find(function(x){return x&&x.id===lu.id})}catch(e){}
-  if(mm&&typeof mm.content==='string')return mm.content;var s=typeof lu.content==='string'?lu.content:(Array.isArray(lu.content)?lu.content.filter(function(p){return p&&p.type==='text'}).map(function(p){return p.text||''}).join('\n'):'');
+function _cxRawTextM(hist){try{var lu=hist&&hist[hist.length-1];if(!lu||lu.role!=='user'||!lu.id)return '';var mm=null,_mi9=-1;try{if(typeof _msgs!=='undefined'&&Array.isArray(_msgs)){for(var _j9=_msgs.length-1;_j9>=0;_j9--){if(_msgs[_j9]&&_msgs[_j9].id===lu.id){_mi9=_j9;mm=_msgs[_j9];break}}}}catch(e){}if(mm&&mm.nb)return '';if(mm&&typeof mm.content==='string'){var _ss9=[mm.content];try{for(var _k9=_mi9-1;_k9>=0;_k9--){var _x9=_msgs[_k9];if(!_x9||_x9.role!=='user')break;if(_x9.mark||_x9.nb)continue;if(typeof _x9.burstAt!=='string')break;if(typeof _x9.content==='string'&&_x9.content)_ss9.unshift(_x9.content)}}catch(e){}return _ss9.join('\n')}
+  var s=typeof lu.content==='string'?lu.content:(Array.isArray(lu.content)?lu.content.filter(function(p){return p&&p.type==='text'}).map(function(p){return p.text||''}).join('\n'):'');
   var tu=(typeof _IB_TAIL_USER==='string')?_IB_TAIL_USER:'\n\n【用户当前消息】\n',k=s.lastIndexOf(tu);return k>=0?s.slice(k+tu.length):s}catch(e){return ''}}
 async function _cxNamedM(text){text=String(text||'').replace(/https?:\/\/\S+/gi,' ').replace(/\bwww\.\S+/gi,' ');
   var EXT=/\.(csv|tsv|xlsx|xls|json|xml|txt|md|py|js|ts|html?|css|sql|ya?ml|log|png|jpe?g|gif|webp|pdf|docx)$/i;
@@ -11223,16 +11223,16 @@ async function _cxNamedM(text){text=String(text||'').replace(/https?:\/\/\S+/gi,
       var k=bn.toLowerCase(),o=best[k];if(!o||sc>o.sc||(sc===o.sc&&(f.lastModified||0)>(o.f.lastModified||0)))best[k]={f:f,sc:sc}})})/* 同名的几份：点了路径的优先，其次最近改过的 */
   var out=[],tot=0,seen={};Object.keys(best).forEach(function(k){var f=best[k].f;if(seen[f.id]||out.length>=5)return;if((f.size||0)>30e6||tot+(f.size||0)>60e6)return;seen[f.id]=1;tot+=f.size||0;out.push(f)});return out}
 function _cxRecBlobM(rec){var c=rec&&rec.content;if(typeof c==='string'&&/^data:[^,]*;base64,/.test(c))return _cxDuBlobM(c);var nm=String(rec.path||rec.name||''),mt=/\.csv$/i.test(nm)?'text/csv':(/\.json$/i.test(nm)?'application/json':(/\.html?$/i.test(nm)?'text/html':(/\.xml$/i.test(nm)?'application/xml':'text/plain')));return new Blob([String(c==null?'':c)],{type:mt})}
-async function _cxUploadsM(cfg,hist){var U=_IB_CX_UI,fl=await _cxNamedM(_cxRawTextM(hist));if(!fl.length)return null;var base=_cxFilesBaseM(cfg);if(!base)return null;
+async function _cxUploadsM(cfg,hist,sg){/* 手机端 v898：sg＝这一问的停止信号：按停止当场不传；每个文件最多传 60 秒，超时当没传上、照常发 */if(sg&&sg.aborted)return null;var U=_IB_CX_UI,fl=await _cxNamedM(_cxRawTextM(hist));if(!fl.length)return null;var base=_cxFilesBaseM(cfg);if(!base)return null;
   var mp=_cxUpMapM(),ids=[],nms=[],why='';
   for(var i=0;i<fl.length;i++){var f=fl[i],key=String(cfg.id||'')+'|'+f.id+'|'+(f.lastModified||0)+'|'+(f.size||0),nm=String(f.path||f.name||'file').split('/').pop();
     if(mp[key]&&mp[key].id){mp[key].u=Date.now();ids.push(mp[key].id);nms.push(nm);continue}
     var rec=null;try{rec=await dbGet('projectFiles',f.id)}catch(e){}var bl=rec?_cxRecBlobM(rec):null;if(!bl){why=why||'?';continue}
-    var r=null,got='';for(var k=0;k<2&&!got;k++){var fd=new FormData();fd.append('file',bl,nm);try{r=await fetch(base,{method:'POST',headers:_cxHdrM(cfg,k===1),body:fd})}catch(e){why='net';break}
+    var r=null,got='';for(var k=0;k<2&&!got;k++){var fd=new FormData();fd.append('file',bl,nm);var _ac9=new AbortController(),_ab9=function(){try{_ac9.abort()}catch(e){}},_tm9=setTimeout(_ab9,60000);try{if(sg){if(sg.aborted)_ab9();else sg.addEventListener('abort',_ab9)}}catch(e){}try{r=await fetch(base,{method:'POST',headers:_cxHdrM(cfg,k===1),body:fd,signal:_ac9.signal})}catch(e){why='net';break}finally{clearTimeout(_tm9);try{if(sg)sg.removeEventListener('abort',_ab9)}catch(e){}}
       if(r.ok){var j={};try{j=await r.json()}catch(e){}if(j&&j.id)got=String(j.id);break}if(r.status===401||r.status===403||r.status===404||r.status===405||r.status>=500)break}
     if(got){mp[key]={id:got,u:Date.now()};ids.push(got);nms.push(nm)}else why=why||(r?('HTTP '+r.status):'net')}
   _cxUpPutM(mp);
-  if(why&&!ids.length){try{toast(_cxFmtM(U.t_upfail,{why:why==='net'?U.f_why_net:why}))}catch(e){}}
+  if(why&&!ids.length&&!(sg&&sg.aborted)){try{toast(_cxFmtM(U.t_upfail,{why:why==='net'?U.f_why_net:why}))}catch(e){}}/* 手机端 v898：她自己按了停止的不算没传上 */
   return{ids:ids,names:nms}}
 /* ── 下一轮带给 TA（_IB_CX_T 空着时什么都不做） ── */
 function _cxHistM(m){var T=_IB_CX_T;if(!T||!T.cx_frame||!m||m.role==='user'||!m.cxRun)return null;var R=m.cxRun,st=(R.steps||[]).slice(0,12).map(function(s){return _cxFmtM(T.cx_step,{VERB:(_IB_CX_UI['v_'+s.k]||_IB_CX_UI.v_other),TARGET:s.t||''})}).filter(Boolean);
@@ -12417,7 +12417,7 @@ function _wsStubHistoryM(text,wsResults){
   (Array.isArray(wsResults)?wsResults:[]).forEach(function(r){if(r&&r.type)(qs[r.type]||(qs[r.type]=[])).push(r)});
   function take(type){const q=qs[type]||[];return q.length?q.shift():null}
   function ok(type){const r=take(type);return r&&r.ok===true?r:null}
-  let t=String(text);
+  const _mk9=_wsMaskM(text);let t=_mk9.c;
   t=t.replace(/<ws_help\b[^>]*\/?>(?:\s*<\/ws_help\s*>)?/gi,function(mm){return ok('help')?'[系统归档：已读取 ICode Skill]':mm});
   t=t.replace(/<ws_create\b([^>]*)>[\s\S]*?<\/ws_create\s*>/gi,function(mm,a){
     const r=ok('create');if(!r)return mm;
@@ -12440,7 +12440,7 @@ function _wsStubHistoryM(text,wsResults){
   t=t.replace(/<ws_blog_edit\b([^>]*?)(?:\/\s*>|>([\s\S]*?)<\/ws_blog_edit\s*>)/gi,function(mm,a,b){const r=ok('blog_edit');if(!r||!String(b||'').trim())return mm;return '[系统归档：日志《'+String(r.title||'').trim()+'》已修改，历史中的新正文已省略]'});
   /* 直接 file 代码块不是工作区执行器结果，但文件正文长期留在历史同样浪费上下文；与电脑版一致做归档。 */
   t=t.replace(/```file:([^\n]+)\n[\s\S]*?```/g,function(_,n){return '[系统归档：已输出下载文件 '+String(n||'').trim()+'，历史内容已省略]'});
-  return t;
+  return _mk9.put(t);
 }
 var _HIST_LEAD_NOTE_M='———— 系统说明：对话从这里续接，更早的记录不再附带；紧接着的第一条是你先前发出的消息 ————';
 function buildHist(msgs,limit,cfg,bopt){
@@ -12685,7 +12685,7 @@ function _coldBlockM(cfg,mems,thread,scope,ws,winIds,winFrom,amBlock,quiet){
 function _uQTextM(m){
   try{if(m&&m.nb&&typeof m.nb.q==='string')return m.nb.q;var c=String((m&&m.content)||'');if(!c.trim()&&m&&m.voice&&m.voice.transcript)c=String(m.voice.transcript||'');return c}catch(e){return ''}}
 function _memQueryM(msgs){
-  try{var _lm=(msgs||[])[(msgs||[]).length-1];var us=(msgs||[]).filter(function(m){return m&&m.role==='user'&&(!m.mark||m===_lm)});var last=us[us.length-1];/* 手机端 v377：共读等标记行不当「你上一句」；末条本身是标记行（主动开口那轮）时照旧用它 */if(!last)return '';var q=_uQTextM(last);try{if(last&&typeof last.burstAt==='string'){var _bq9=[],_ba9=(msgs||[]),_bi9=_ba9.lastIndexOf(last)-1;for(;_bi9>=0;_bi9--){var _bm9=_ba9[_bi9];if(!_bm9||_bm9.role!=='user')break;if(_bm9.mark||_bm9.nb)continue;if(typeof _bm9.burstAt!=='string')break;var _bt9=_uQTextM(_bm9);if(_bt9)_bq9.unshift(_bt9)}var _br9=600-String(q||'').length;if(_bq9.length&&_br9>0)q=_bq9.join('\n').slice(-_br9)+(q?'\n'+q:'')}}catch(e9){}try{if(last===_lm&&last.sctMem&&typeof last.secretos==='string'&&last.secretos.trim())q=(q?q+'\n':'')+last.secretos.trim()}catch(e9){}
+  try{var _lm=(msgs||[])[(msgs||[]).length-1];var us=(msgs||[]).filter(function(m){return m&&m.role==='user'&&(!m.mark||m===_lm)});var last=us[us.length-1];/* 手机端 v377：共读等标记行不当「你上一句」；末条本身是标记行（主动开口那轮）时照旧用它 */if(!last)return '';var q=_uQTextM(last);try{if(last&&last.role==='user'&&!last.mark&&!last.nb){/* 手机端 v898：末条不再要求带 burstAt（连发用语音条、快捷消息收尾时前几条也拼上），同 _sctBlockM */var _bq9=[],_ba9=(msgs||[]),_bi9=_ba9.lastIndexOf(last)-1;for(;_bi9>=0;_bi9--){var _bm9=_ba9[_bi9];if(!_bm9||_bm9.role!=='user')break;if(_bm9.mark||_bm9.nb)continue;if(typeof _bm9.burstAt!=='string')break;var _bt9=_uQTextM(_bm9);if(_bt9)_bq9.unshift(_bt9)}var _br9=600-String(q||'').length;if(_bq9.length&&_br9>0)q=_bq9.join('\n').slice(-_br9)+(q?'\n'+q:'')}}catch(e9){}try{if(last===_lm&&last.sctMem&&typeof last.secretos==='string'&&last.secretos.trim())q=(q?q+'\n':'')+last.secretos.trim()}catch(e9){}
     var coreOf=function(x){return String(x||'').replace(/\[[^\]\n]{1,60}\]/g,'').replace(/[\s,，。！？!?、；;：:“”"'‘’（）()…~～]+/g,'')};var core=coreOf(q);
     var triv=false;if(core.length<12){try{triv=!!(window.IBMem&&IBMem.trivial(IBMem.cleanQuery(q,[])))}catch(e){}}
     var isCall=function(m){return /^\[(?:语音|视频)通话\] /.test(String((m&&m.content)||''))};
@@ -12796,7 +12796,7 @@ async function _memSrcOpenM(m){
   all=(all||[]).filter(function(x){return x&&(x.threadId||null)===th&&!x.mark&&!x.callFold&&String(x.content||'').trim()}).sort(function(a,b){return (a.timestamp||0)-(b.timestamp||0)});
   const ix=all.findIndex(function(x){return x.id===src.id});const seg=ix>=0?all.slice(Math.max(0,ix-2),ix+3):[src];
   const uN=(_about&&_about.name)||'我',fN=friendNick(src.friendId);
-  const box=$('msrc-body');box.innerHTML=seg.map(function(x){const d=new Date(x.timestamp||0);const tt=(d.getFullYear()!==new Date().getFullYear()?d.getFullYear()+'年':'')+(d.getMonth()+1)+'月'+d.getDate()+'日 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const who=x.role==='user'?uN:_msgNmM(x,fN);return '<div class="ms-r'+(x.id===src.id?' on':'')+'"><b>'+esc(tt+' · '+who)+'</b>'+esc(String(x.content||'').replace(/<ws_[a-z_]+\b[^>]*>[\s\S]*?<\/ws_[a-z_]+>|<ws_[a-z_]+\b[^>]*\/?>/g,'').trim().slice(0,600))+'</div>'}).join('');
+  const box=$('msrc-body');box.innerHTML=seg.map(function(x){const d=new Date(x.timestamp||0);const tt=(d.getFullYear()!==new Date().getFullYear()?d.getFullYear()+'年':'')+(d.getMonth()+1)+'月'+d.getDate()+'日 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const who=(x.role==='user'&&x.nb)?'':(x.role==='user'?uN:_msgNmM(x,fN));return '<div class="ms-r'+(x.id===src.id?' on':'')+'"><b>'+esc(tt+(who?' · '+who:''))+'</b>'+esc(String(x.content||'').replace(/<ws_[a-z_]+\b[^>]*>[\s\S]*?<\/ws_[a-z_]+>|<ws_[a-z_]+\b[^>]*\/?>/g,'').trim().slice(0,600))+'</div>'}).join('');
   $('msrc-title').textContent='出处 · '+String(m.title||'（无标题）').slice(0,24);
   $('msrc-go').onclick=async function(){closeSheets();try{await loadCfgs();let c=[..._cfgs,..._archived].find(function(x){return x.id===src.friendId});if(!c){const g=await dbGet('groups',src.friendId);if(g)c=groupAsCfg(g)}if(!c){toast('找不到这场对话');return}const t=th?await dbGet('chatThreads',th):null;await openConv(c,t||null)}catch(e){toast('打不开这场对话')}};
   closeSheets();openSheet('sheet-mem-src')}
@@ -13064,7 +13064,7 @@ function _wsArgsM(attrs){
   return '';
 }
 function _ibFakeResultCutM(t){
-  t=String(t||'');var m=_IB_FAKE_RES_RE.exec(t);if(!m||m.index<1)return t;var head=t.slice(0,m.index);if(!/<ws_\w+/i.test(head))return t;return head.replace(/\s+$/,'');
+  t=String(t||'');var _mk9=_wsMaskM(t),u=_mk9.c;var m=_IB_FAKE_RES_RE.exec(u);if(!m||m.index<1)return t;var head=u.slice(0,m.index);if(!/<ws_\w+/i.test(head))return t;return _mk9.put(head.replace(/\s+$/,''));
 }
 function _chapNotePromptM(uN,aN,gp,gN,gMem,LIM,HARD,lines,n,idx,cnt,span){/* v347-p：封章分段时每段先记一份笔记（之后合成整章，不进 system、不进历史） */
   return '下面是一段更早的'+(gp?('群聊「'+gN+'」'):'')+'对话，是要封成一章「前情提要」的第 '+idx+' / '+cnt+' 段'+(span?('（这一段的时间：'+span+'）'):'')+'。先把这一段整理成笔记，之后会和其他各段的笔记一起合成整章；没写进笔记的事，合成时就看不到了。用「'+uN+'」称呼用户，'+(gp?('成员一律用各自的名字称呼'+(gMem?('（'+gMem+'）'):'')):('用「'+aN+'」称呼另一方'))+'。\n'
@@ -13630,7 +13630,7 @@ async function callAI(cfg,hist,sys,onDelta,signal,pa){
     if(useWS)b.tools=(b.tools||[]).concat([_wsToolM(cfg,model,pa)]);
     _wsNew9=useWS&&Array.isArray(b.tools)&&b.tools.some(function(t){return t&&t.type==='web_search_20260318'});
     if(_wsNew9&&!(pa&&pa._noCtr)){var _ct9=_cxCtrGetM(pa);if(_ct9){b.container=_ct9;_ctrSent9=true}}/* 手机端 v891：同一段对话续用同一台云电脑 */
-    if(_wsNew9&&pa&&pa._chat&&!pa._noCxUp){try{var _ups9=await _cxUploadsM(cfg,hist);if(_ups9&&_ups9.ids.length){var _lm9=b.messages[b.messages.length-1];if(_lm9&&_lm9.role==='user'){var _cc9=(typeof _lm9.content==='string')?[{type:'text',text:_lm9.content}]:(Array.isArray(_lm9.content)?_lm9.content.slice():[]);b.messages=b.messages.slice(0,-1).concat([Object.assign({},_lm9,{content:_ups9.ids.map(function(x){return{type:'container_upload',file_id:x}}).concat(_cc9)})]);_upSent9=_ups9.ids.length;try{toast(_cxFmtM(_IB_CX_UI.t_up,{names:_ups9.names.join('、')}))}catch(e){}}}}catch(e){}}/* 手机端 v891：她提到的工作区文件送进云电脑（只这一轮的末条，下一轮不重放，不进缓存） */
+    if(_wsNew9&&pa&&pa._chat&&!pa._noCxUp){try{var _ups9=await _cxUploadsM(cfg,hist,signal);if(_ups9&&_ups9.ids.length){var _lm9=b.messages[b.messages.length-1];if(_lm9&&_lm9.role==='user'){var _cc9=(typeof _lm9.content==='string')?[{type:'text',text:_lm9.content}]:(Array.isArray(_lm9.content)?_lm9.content.slice():[]);b.messages=b.messages.slice(0,-1).concat([Object.assign({},_lm9,{content:_ups9.ids.map(function(x){return{type:'container_upload',file_id:x}}).concat(_cc9)})]);_upSent9=_ups9.ids.length;try{toast(_cxFmtM(_IB_CX_UI.t_up,{names:_ups9.names.join('、')}))}catch(e){}}}}catch(e){}}/* 手机端 v891：她提到的工作区文件送进云电脑（只这一轮的末条，下一轮不重放，不进缓存） */
     _aB=b;_rw9=_anthRawM();
     body=JSON.stringify(b);
   }else if(fmt==='gemini'){
@@ -13844,6 +13844,16 @@ document.getElementById('cv-send').addEventListener('click',()=>{
   if(_sendKeys.has(_k)){const c=_acMap[_k];if(c)c.abort();return}
   sendMsg();
 });
+
+try{(function(){var sd=document.getElementById('cv-send'),t9=document.getElementById('cv-ta');if(!sd||!t9)return;var kp=0;
+  function want(){try{if(!_burstOnM()||sd.classList.contains('stop'))return false;var a=document.activeElement;if(!a||(a!==t9&&a.id!=='cv-sec-ta'))return false;
+    return !!(String(t9.value||'').trim()||_pendImgs.length||_pendFiles.length||window._ibPendStk||window._ibFwdPend)}catch(e){return false}}
+  sd.addEventListener('touchstart',function(){kp=want()?Date.now():0},{passive:true});
+  sd.addEventListener('mousedown',function(e){if(!(kp&&Date.now()-kp<1500))kp=want()?Date.now():0;if(kp)e.preventDefault()});
+  sd.addEventListener('click',function(){var k=kp&&Date.now()-kp<3000;kp=0;if(!k)return;
+    try{if(document.activeElement!==t9)t9.focus({preventScroll:true})}catch(e){}
+    try{var ap=document.getElementById('at-pop');if(ap)ap.classList.remove('show')}catch(e){}});
+})()}catch(e){}
 var _sendBusyM={};/* 手机端 v887：sendMsg 正在存她这一条（按对话） */
 async function sendMsg(){
   const cfg=_activeCfg;if(!cfg)return;
@@ -14182,7 +14192,7 @@ async function genReply(cfg,internalCtx){
     if(!accT.trim())throw new Error((accK&&accK.trim())?'正文为空：思考内容占满了本次输出上限（可到 API → 全局设置 → 输出与续写 调大「单次输出上限」，或关掉该 AI 的'+((cfg&&cfg.thinkingEnabled&&cfg.thinkNote)?"「启用内心独白」":'「启用思路笔记」')+'）':'返回为空');/* v805：开的是哪个就说哪个 *//* v130-p：把「返回为空」说清楚 */
     if(_fedH){try{_fedH.commit().catch(function(){})}catch(e9){}_fedH=null}_gqTaken=null;_pgTaken=null;
     const _am0=await saveAi(cfg,accT,accK,aiEl,{myThread,myMsgs,sameConv,usage:_ru,truncated:_finTruncM(r.fin),memHit:_memHit9,srch:_srchLog,ctxSnap:_ctxSnap});try{const _mq9=window._ibImgMemM&&window._ibImgMemM.pics(cfg);if(_mq9&&_am0&&_am0.id){_am0.memPics=_mq9;await dbPut('chatMessages',_am0);try{redrawMsg(_am0)}catch(e){}}}catch(e){}/* v397-p：这一轮想起的照片记在这条回复上（只有指向） */try{if(_memCommit9)_memCommit9()}catch(e){}/* v317-p：回复落库成功，冷却与轮数此刻才落 */
-    try{await _mToolLoop(cfg,pa,sys,hist,accT,_am0,{myThread,myMsgs,sameConv,signal:myAc.signal})}catch(e){}/* v84-m r1：工具/数据类指令在同一轮内多次调用（任务 1） */
+    try{pa._cxk=pa._cxk||_keyOf(cfg.id,myThread?myThread.id:'');await _mToolLoop(cfg,pa,sys,hist,accT,_am0,{myThread,myMsgs,sameConv,signal:myAc.signal})}catch(e){}/* v84-m r1：工具/数据类指令在同一轮内多次调用（任务 1） */
   }catch(err){
     try{if(_fedH){_fedH.restore();_fedH=null}}catch(e9){}try{if(_gqTaken&&_gqTaken.length){_gwFeedQ=_gqTaken.concat(_gwFeedQ);_gqTaken=null}}catch(e9){}try{if(_pgTaken&&!_presGap){_presGap=_pgTaken;_pgTaken=null}}catch(e9){}/* fix-m①：请求未送达→动态配图/调取结果/离开时长放回队首；文本结果因未标 fed 下次自动重传 */
     if(err&&err.name==='AbortError'){
@@ -15775,7 +15785,7 @@ async function genReplyGroup(pcfg,opt){
   if(!members.length){toast('群里没有有效成员');return}
   const sil=new Set(g.mentionOnly||[]);
   const lastU=[..._msgs].reverse().find(m=>m.role==='user');
-  let lastTxt=lastU?_uQTextM(lastU):'';try{if(lastU&&typeof lastU.burstAt==='string'){var _bq9=[],_ba9=_msgs,_bi9=_ba9.lastIndexOf(lastU)-1;for(;_bi9>=0;_bi9--){var _bm9=_ba9[_bi9];if(!_bm9||_bm9.role!=='user')break;if(_bm9.mark||_bm9.nb)continue;if(typeof _bm9.burstAt!=='string')break;var _bt9=_uQTextM(_bm9);if(_bt9)_bq9.unshift(_bt9)}var _br9=1200-String(lastTxt||'').length;if(_bq9.length&&_br9>0)lastTxt=_bq9.join('\n').slice(-_br9)+(lastTxt?'\n'+lastTxt:'')}}catch(e9){}/* v351-p：群聊最后一句：语音消息用文字稿（召回查询、@ 判断同用） */
+  let lastTxt=lastU?_uQTextM(lastU):'';try{if(lastU&&!lastU.mark&&!lastU.nb){var _bq9=[],_ba9=_msgs,_bi9=_ba9.lastIndexOf(lastU)-1;for(;_bi9>=0;_bi9--){var _bm9=_ba9[_bi9];if(!_bm9||_bm9.role!=='user')break;if(_bm9.mark||_bm9.nb)continue;if(typeof _bm9.burstAt!=='string')break;var _bt9=_uQTextM(_bm9);if(_bt9)_bq9.unshift(_bt9)}var _br9=1200-String(lastTxt||'').length;if(_bq9.length&&_br9>0)lastTxt=_bq9.join('\n').slice(-_br9)+(lastTxt?'\n'+lastTxt:'')}}catch(e9){}/* v351-p：群聊最后一句：语音消息用文字稿（召回查询、@ 判断同用） */
   const speaking=_gPickSpeakersM(g,members,sil,lastTxt,_msgs,opt);/* v323-p：导演模式调度 */
   if(!speaking.length){if(!(opt&&opt.only))toast('成员都在静默模式且没有被 @，本轮无人回应');return}
   const myThread=_activeThread;
@@ -17998,7 +18008,7 @@ function _orientApply(){try{
   setTimeout(function(){try{if(window.IBNative&&window.IBNative.available){var _bg=$('pres-bg');var _row=_bg&&_bg.closest('.tog');if(_row)_row.style.display=''}}catch(e){}},1200);/* v116-p：壳内显露「后台 Presence（系统级）」开关（桥在文末激活，故延时探测；浏览器 / PWA 保持隐藏） */
 })();
 function _vidQNormM(v){v=String(v==null?'m':v);if(v==='384')return 'l';if(v==='768')return 'h';if(v==='512')return 'm';return (v==='l'||v==='h')?v:'m'}/* 画质档位兼容电脑端备份里的 384/512/768 写法 */
-var IB_VER='v619-p',IB_VER_DATE='2026-12-13';
+var IB_VER='v621-p',IB_VER_DATE='2026-12-13';
 (function _appVerDraw(){var e=document.getElementById('app-ver');if(e)e.textContent='InternalBeyond Mobile '+IB_VER+'（'+IB_VER_DATE+'）'})();
 function _ibVeilHeal(){try{setTimeout(function(){try{var v=document.getElementById('lk-preveil');if(!v||v.classList.contains('off'))return;var lk=document.getElementById('lockscr');if(lk){_lkVeilOff();return}if(localStorage.getItem('ib_lockOn')==='1')return;_lkVeilOff()}catch(e){}},1600)}catch(e){}}/* v246-p：启动完成后仍盖幕的静默自愈 */
 function _lkVeilOff(){try{window._ibVeilOff=true;var v=document.getElementById('lk-preveil');if(v){v.classList.add('off');setTimeout(function(){try{v.remove()}catch(e){}},420)}}catch(e){}}/* fix-r4：预遮罩揭幕（任务 8） */
@@ -20535,7 +20545,7 @@ async function _ibMemSourceExecM(cfg,op){
   const seal=sealOf(cfg,thObj),uN=(_about&&_about.name)||'对方';
   const fmt=function(ts){const d=new Date(ts||0);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};/* 手机端 v753：给 TA 的时间一律带年（翻的常是旧记忆） */
   let used=0;const lines=[];
-  seg.forEach(function(x){if(used>9000)return;const who=x.role==='user'?uN:(((x.senderId||x.friendId)===cfg.id)?'你':_msgNmM(x,'别人'));const tx=String(x.content||'').replace(/<thinking>[\s\S]*?<\/thinking>/gi,'').replace(/<ws_[a-z_]+\b[^>]*>[\s\S]*?<\/ws_[a-z_]+>|<ws_[a-z_]+\b[^>]*\/?>/g,'').replace(/\s+/g,' ').trim().slice(0,500);if(!tx)return;const l='· '+fmt(x.timestamp)+' '+who+'：'+tx;lines.push(l);used+=l.length});
+  seg.forEach(function(x){if(used>9000)return;const who=(x.role==='user'&&x.nb)?'':(x.role==='user'?uN:(((x.senderId||x.friendId)===cfg.id)?'你':_msgNmM(x,'别人')));/* 手机端 v898：找邻居转来的话自带「谁的来话 / 回话」抬头，不冠她的名字 */const tx=String(x.content||'').replace(/<thinking>[\s\S]*?<\/thinking>/gi,'').replace(/<ws_[a-z_]+\b[^>]*>[\s\S]*?<\/ws_[a-z_]+>|<ws_[a-z_]+\b[^>]*\/?>/g,'').replace(/\s+/g,' ').trim().slice(0,500);if(!tx)return;const l='· '+fmt(x.timestamp)+' '+(who?who+'：':'')+tx;lines.push(l);used+=l.length});
   if(!lines.length)return{ok:false,reason:'出处那一段没有可读的文字。'};
   const pre=(seal>0&&(src.timestamp||0)<=seal)?'（这段在封档线之前）\n':'';
   const title=String(m.title||'（无标题）');
@@ -22856,7 +22866,7 @@ function _cmLabel(fid,groups){
 function _cmExpLine(m,name){
   const d=new Date(m.timestamp||0);
   const t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
-  let out='['+t+'] '+name+'：'+(m.content||'')+'\n';
+  let out='['+t+'] '+(name?name+'：':'')+(m.content||'')+'\n';
   if(m.role!=='user'&&m.thinking)out+='    └ 思考：'+String(m.thinking).replace(/\n/g,'\n      ')+'\n';
   return out;
 }
@@ -22875,7 +22885,7 @@ async function _cmExportTxt(fids){
     let sn=_cmLabel(g.fid,groups);
     if(g.threadId){const th=threads.find(t=>t.id===g.threadId);sn+=' · '+(th?th.name:'话题')}
     text+='══════════════════════════════\n  '+sn+' ('+g.msgs.length+'条)\n══════════════════════════════\n\n';
-    g.msgs.forEach(m=>{text+=_cmExpLine(m,m.role==='user'?my:_msgNmM(m,sn))});
+    g.msgs.forEach(m=>{text+=_cmExpLine(m,(m.role==='user'&&m.nb)?'':(m.role==='user'?my:_msgNmM(m,sn)))});/* 手机端 v898：找邻居转来的话不写她的名字（那一行自带抬头） */
     text+='\n';
   });
   if(!text){toast('没有可导出的消息');return}
@@ -24860,7 +24870,7 @@ async function chatLog(cfg,n,skip){/* v327-p：聊天里发起时给 TA 看的�
   var out=[];rows.forEach(function(m){if(m.gift&&typeof _giftLineM==='function'){try{out.push(_giftLineM(m))}catch(e){}return}var c=String(m.content||'').replace(/\s+/g,' ').trim();
     if(m.sticker)c='（表情包「'+String(m.sticker.name||'')+'」）'+(c?(' '+c):'');if(!c&&m.voice)c='[语音]';if(Array.isArray(m.images)&&m.images.length)c=(c?(c+' '):'')+'[图片]';
     if(m.role==='user'&&m.link&&m.link.title)c=(c?(c+' '):'')+'[卡片：'+String(m.link.title).slice(0,40)+']';if(m.mapRun&&m.mapRun.ctx)c=String(m.mapRun.ctx)+(c?(' '+c):'');
-    if(!c)return;out.push((m.role==='user'?u:_msgNmM(m,ta))+'：'+(c.length>300?(c.slice(0,300)+'…'):c))});
+    if(!c)return;out.push(((m.role==='user'&&m.nb)?'':((m.role==='user'?u:_msgNmM(m,ta))+'：'))+(c.length>300?(c.slice(0,300)+'…'):c))});/* 手机端 v898：找邻居转来的话自带抬头，不冠她的名字 */
   var s=out.join('\n');while(s.length>4000&&out.length>2){out.shift();s=out.join('\n')}return s}
 /* ── TA 去一个地方 ── */
 var LENS={s:['200～400',1600],m:['400～800',2800],l:['800～1500',4600],xl:['1500～3000',9000]};
@@ -27296,7 +27306,7 @@ window._memQxM=async function(cfg,q,myMsgs,names){var t0=Date.now();
     var u='';try{u=String((typeof _amUserName==='function'&&_amUserName())||'')}catch(e){}u=u||'用户';var ta=String((typeof cfgName==='function'&&cfgName(cfg))||'TA');
     var arr=(myMsgs||[]).filter(function(m){return m&&(m.role==='user'||m.role==='assistant')&&!m.seeStep&&((typeof m.content==='string'&&m.content.trim())||(m.role==='user'&&m.voice&&m.voice.transcript))});/* v351-p：语音消息（正文空、文字稿在 voice 里）也算近几句 */
     if(arr.length&&arr[arr.length-1].role==='user')arr=arr.slice(0,-1);
-    var hist=arr.slice(-6).map(function(m){return (m.role==='user'?u:ta)+'：'+String(m.role==='user'?_uQTextM(m):m.content).replace(/<\/?ws_[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,200)}).join('\n');
+    var hist=arr.slice(-6).map(function(m){return ((m.role==='user'&&m.nb)?'':((m.role==='user'?u:ta)+'：'))+String((m.role==='user'&&!m.nb)?_uQTextM(m):m.content).replace(/<\/?ws_[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,200)}).join('\n');
     var d=new Date(),day=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+' 周'+'日一二三四五六'.charAt(d.getDay());
     var body=QX_T.replace('{DAY}',day).replace('{HIST}',hist||'（前面没有对话）').split('{U}').join(u).replace('{Q}',String(q||'').slice(0,400));
     var clean=Object.assign({},api,{systemPrompt:'',streaming:false,thinkingEnabled:false,promptCache:false,webSearch:false}),ac=new AbortController(),tm=setTimeout(function(){try{ac.abort()}catch(e){}},4000),r=null;/* v512-p：等 4 秒（原 2.5） */
@@ -38375,7 +38385,7 @@ function _blSheet(pend){
     if(r){tgFlush();_blLibPut(r).then(function(){toast(fmt(CP.t_saved,{name:r.n}))},function(){toast(CP.t_dbfail)});return}
     libSave(_bl.cfg).then(function(n){if(!n)return;wornSet(_bl.th.split()?(dkNow()?'d':'l'):'b',n.sid);_blSave();var b=$('blx-bar');if(b&&!TGS)b.innerHTML=barHTML()})}
   async function libRename(r){var v=null;try{v=(typeof window._uvNameDlg==='function')?await window._uvNameDlg('给这套方案起个名字',r.n):null}catch(e){}if(v==null)return;v=String(v).trim().slice(0,16);if(!v||v===r.n)return;
-    var o=r.n;r.n=v;try{await _blLibPut(r)}catch(e){r.n=o;toast(CP.t_dbfail);return}toast(fmt(CP.t_renamed,{name:v}));edDraw();var t=tileEl(r.sid);if(t){var nn=t.querySelector('.blx-sn');if(nn)nn.textContent=v}}
+    var o=r.n;r.n=v;try{await _blLibPut(r)}catch(e){r.n=o;toast(CP.t_dbfail);return}toast(fmt(CP.t_renamed,{name:v}));edDraw();var t=tileEl(r.sid);if(t){var nn=t.querySelector('.blx-sn>span');if(nn)nn.textContent=v;var db=t.querySelector('.blx-del');if(db)db.setAttribute('aria-label',fmt(CP.del_aria,{name:v}))}}
   async function libDel(r){tgFlush();var n=0;try{var map=_pfMapLoad();Object.keys(map).forEach(function(fid){var o=map[fid]||{};if(['u','a','uD','aD'].some(function(k){return _blLibRes(o[k])===r.sid}))n++})}catch(e){}
     var ok=false;try{ok=await confirmDlg(fmt(CP.cf_del,{name:r.n})+(n?fmt(CP.cf_del_fr,{n:n}):''),CP.cf_del_ok)}catch(e){}if(!ok)return;
     try{await _blLibDel(r.sid)}catch(e){toast(CP.t_dbfail);return}
@@ -51176,7 +51186,7 @@ async function segDel(S,mid0){if(!S||!S.sid||!S.a||(RUN&&RUN.S&&RUN.S.sid===S.si
     for(var i=0;i<L.length;i++){var m=L[i];if(!m||!m.id)continue;
       if(!si&&m.role!=='user'&&m.nb&&m.nb.k==='out'&&m.nb.sid===S.sid){if(!anc)anc=m;continue}
       if(m.role==='user'){on=!!(m.nb&&m.nb.sid===S.sid&&!m.nb.na);if(on&&!ids[m.id]){ids[m.id]=1;del.push(m.id)}continue}
-      if(on){if(segReply(m)){if(!ids[m.id]){ids[m.id]=1;del.push(m.id)}}else on=false}}}/* 碰到第一条不是平常回复的（主动消息、卡、别的记号……）就停，后面的不算这一段 */
+      if(on){if(segReply(m)){if(!ids[m.id]){ids[m.id]=1;del.push(m.id)}}else if(!m.type)on=false}}}/* 碰到第一条不是平常回复的（主动消息、卡、别的记号……）就停，后面的不算这一段 */
   if(anc)anc=memMsg(anc.id)||anc;else if(mid0){anc=memMsg(mid0);if(!anc){try{anc=await dbGet('chatMessages',mid0)}catch(e){anc=null}}}
   if(anc&&anc.nb&&anc.nb.sid===S.sid){var rest=String(anc.content||'').replace(/<ws_tell\b[^>]*>[\s\S]*?<\/ws_tell\s*>/gi,'').replace(/\n{3,}/g,'\n\n').trim();
     if(!rest&&!(anc.images&&anc.images.length)&&!(anc.files&&anc.files.length)){if(!ids[anc.id]){ids[anc.id]=1;del.push(anc.id)}}
@@ -51406,9 +51416,9 @@ function probe(k,u){if(!k||probing[k]&&Date.now()-probing[k]<60000)return;probin
     p.src=u}catch(e){fin(null)}}
 
 function shareOn(){var sh=true;try{if(shareOf)sh=!!shareOf()}catch(e){}return sh}
-function pre(a,u){try{if(!a)return;a._muSpU='';a._muSpPre=0;
+function pre(a,u){try{if(!a)return;a._muSpU='';a._muSpPre=0;a._muSpTk=(a._muSpTk||0)+1;
   if(!on||!can()||!shareOn()||!foreign(u)){if(a.hasAttribute('crossorigin'))a.removeAttribute('crossorigin');return}
-  a._muSpTk=(a._muSpTk||0)+1;var k=hostKey(u),v=verdict(k),fv=co()[fullHost(u)];if(fv&&!fv[0]&&Date.now()-fv[1]<=21600000)v=0;/* 手机端 v885：「不给」按完整域名记（同一家别的节点照旧带）；换了这一首，上一首还没落定的重取不再记 */
+  var k=hostKey(u),v=verdict(k),fv=co()[fullHost(u)];if(fv&&!fv[0]&&Date.now()-fv[1]<=21600000)v=0;/* 手机端 v885：「不给」按完整域名记（同一家别的节点照旧带）；换了这一首，上一首还没落定的重取不再记 */
   if(v===1){a.crossOrigin='anonymous';a._muSpU=String(u);a._muSpPre=1}
   else{if(a.hasAttribute('crossorigin'))a.removeAttribute('crossorigin');if(v==null)probe(k,String(u))}}catch(e){}}
 
