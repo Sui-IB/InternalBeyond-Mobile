@@ -829,6 +829,13 @@ body.theme-infernal .am-card{box-shadow:0 12px 34px rgba(0,0,0,0.3)}
 body.theme-infernal #cv-selbar .btn.fw-btn{border-color:rgba(114,168,216,.55);background:linear-gradient(165deg,rgba(114,168,216,.24),rgba(20,28,50,.25))}
 .fw-pill{position:absolute;left:50%;z-index:9;display:flex;align-items:center;gap:6px;height:32px;padding:0 14px 0 11px;border-radius:999px;border:1px solid var(--glass-line);background:var(--sheet);box-shadow:0 8px 24px rgba(40,70,120,.18);color:var(--tx2);font:inherit;font-size:.78rem;letter-spacing:.08em;white-space:nowrap;cursor:pointer;opacity:0;pointer-events:none;transform:translate(-50%,-6px);transition:opacity .22s,transform .26s cubic-bezier(.32,.72,.28,1)}
 body.theme-infernal .fw-pill{box-shadow:0 8px 24px rgba(0,0,0,.42)}
+
+#cv-gobot{position:absolute;right:16px;bottom:calc(var(--cvbb,84px) + 10px);z-index:9;display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border-radius:50%;border:1px solid var(--glass-line);background:var(--sheet);box-shadow:0 8px 24px rgba(40,70,120,.18);color:var(--acc);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .22s,transform .26s cubic-bezier(.32,.72,.28,1);-webkit-tap-highlight-color:transparent}
+body.theme-infernal #cv-gobot{box-shadow:0 8px 24px rgba(0,0,0,.42)}
+#cv-gobot svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#cv-gobot.show{opacity:1;pointer-events:auto;transform:none}
+#conv.sel-mode #cv-gobot,#conv.cv-hist #cv-gobot{display:none}
+body.ib-reduce #cv-gobot{transition:none}
 .fw-pill svg{width:14px;height:14px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #fw-pill-t{top:calc(8px + var(--sat) + 50px*var(--szCvh,1) + 10px)}
 #fw-pill-b{bottom:calc(var(--fwsb,118px) + 18px + var(--sab));transform:translate(-50%,6px)}#fw-pill-b svg{transform:rotate(180deg)}
@@ -4360,6 +4367,7 @@ window._ibSplashRun();
           <p><strong>话题频道</strong>：同一位好友下可开多个互相隔离的对话，每个频道可单独选择是否注入记忆；长按频道标签可编辑或删除，编辑里的「带回主窗口」把这个频道整理成一章前情提要带回主线。共读间与观影室的聊天也各落在自己的频道里。</p>
           <p><strong>分段对话（气泡分段）</strong>：API 页 → 全局 的聊天卡里开启。TA 的回复按行拆成多个气泡连续发出，一行很长时按句子拆。代码块、表格、列表、引用各自一个气泡，指令卡和表情包在原位置单独出现。这只是显示方式，不改发给 TA 的内容。</p>
           <p><strong>连发</strong>：同一张卡里开启。发消息时 TA 先不回，可以连着发多条。每条发出后键盘不收，接着打下一条。发完后输入框空着时点发送键，TA 把几条一起看完再回复。</p>
+          <p>往上翻看旧消息时，输入框上方会浮出一个向下箭头，点一下回到最新消息。</p>
           <p><strong>按日期查看</strong>：会话抽屉搜索框旁的日历按钮。日期下的数字是当天的消息条数，颜色越深聊得越多，左右滑或点箭头换月，点年月标题可跳到任一有记录的月份。点日期会跳到那一天，在会话里接着往上下翻，顶上的日期条可以前后翻天、点日期回日历，「返回当前」回到现在。范围与搜索一致：当前主线或当前话题频道。</p>
           <p><strong>对话摘要</strong>：开启后，滑出窗口的旧消息整理进摘要，长对话也接得上；摘要满了存成一张「摘要存档」记忆卡。设置在 API 页 → 全局设置 → 对话摘要；右上角菜单 → 对话摘要可改写、清空、看历史（历史可逐条删）。</p>
         <p><strong>前情提要</strong>：右上角菜单 → 前情提要 →「封一章」，把窗口外的旧对话压成一章（时间在前、分主次，末尾列说定的事），每轮都带着；「逐印封」按封档印记逐段封。可以改写、删除，不受摘要开关影响。200 条左右一次封完，分段在面板里选。</p>
@@ -4908,6 +4916,7 @@ self.addEventListener(&#x27;fetch&#x27;,function(e){
           <p><strong>话题频道</strong>：同一位好友下可开多个相互隔离的对话上下文。频道消息不与主线互通；每个频道可单独选择是否注入记忆库。长按频道标签可编辑或删除；编辑里的「带回主窗口」把这个频道整理成一章前情提要：存进记忆库（只本 TA 可见），同时在主窗口此刻贴一张卡，把这段提要带进主线的上下文；频道里的原话不动。频道内顶栏显示「昵称 · 频道名」。共读间与观影室的聊天各落在一条「共读 · 书名」「观影室 · 片名」频道里：这类频道不注入工具与协议、记忆只注入这位 TA 自己写的与你手建的；Auto Memory 与「记忆库写入」在这类频道里保留（TA 在房间里照样能写记忆），开了语音条的 TA 也照常发语音条；删掉它会一并清掉那本书的进度或那部片的记录。</p>
           <p><strong>分段对话（气泡分段）</strong>：API 页 → 全局 的聊天卡里开启。TA 的回复按行拆成多个气泡连续发出，一行很长时按句子拆。代码块、表格、列表、引用各自一个气泡，不拆开。指令卡和表情包在原位置单独出现。拆出的气泡太多时，相邻短句会自动并回去。这只是显示方式，不改发给 TA 的内容，你发的消息不拆。</p>
           <p><strong>连发</strong>：同一张卡里开启。发消息时 TA 先不回，可以连着发多条文字、图片、文件或表情包。每条发出后键盘不收、光标留在输入框，接着打下一条。空着点发送时键盘照旧收起。发完后输入框空着时点发送键，TA 把几条一起看完再回复。一对一和群聊都可以用，语音消息和通话不受影响。出错没回上来时再点发送键即可重试。</p>
+          <p>往上翻看旧消息、离底部超过约一屏时，输入框上方右侧浮出一个向下箭头的小圆键，点一下滚到最新消息。到底后自动消失，选择模式与按日期查看时不出现。</p>
           <p><strong>按日期查看</strong>：会话抽屉搜索框旁的日历按钮。日期下的数字是当天的消息条数，颜色越深聊得越多（按本月最多的一天分四档），今天带圈，刚跳过的那天填色。下面一张是全年各月的条数，点月份切过去。左右滑或点箭头换月，双箭头换年，点年月标题可跳到任一有记录的月份，「今天」回到本月。点日期会跳到那一天：从那天第一条起显示，往上翻接着加载更早的，往下翻加载更晚的，翻到最新处自动回到平常的会话。看历史时输入框换成一条「回到最新」，左边的日期点了回日历。顶栏下面还有一条日期条，写着正在看的那天和当天条数，跟着滑到的那天变：点日期回日历，‹ › 跳到前一个、后一个有记录的日子（没记录的日子跳过），「返回当前」回到现在。这时选择消息、生成记忆、封档、添加消息都照常能用（添加消息要先选中一条），「重新生成」不出现。正在等 TA 回复时不能跳。范围与搜索一致：当前主线或当前话题频道。颜色跟着主题和视觉设置走。看历史时 TA 发来的新消息不会插进这段，「回到最新」上会亮个小点；这时点「引用」会先回到最新再挂上引用；菜单里不勾选的 Save Memory 仍读最近一段。</p>
           <p><strong>对话摘要</strong>：摘要跟着缓存阶梯走：原话窗口攒满一拍（拍长默认自动，按上下文条数与缓存时长算）、起点要前移时，把要离开窗口的那段整理进摘要，一次一个调用；整理成功起点才前移，没跟上时窗口最多长到三拍再硬截。把上下文条数调大，下一条消息就按新条数从最近往前补齐（这一轮缓存整段重写一次）。摘要放在原话窗口第一条（吃缓存），两拍之间一字不变；连续 3 次没整理成自动暂停，「立即更新」重试。摘要超过篇幅八成先存档：存成记忆库里一张「摘要存档 · 起～止」（只本 TA 可见，聊到那段或说「7 月那次」会被想起），摘要从空白接着写。右上角菜单 → 对话摘要里可以改写、清空（旧的存进历史，下一拍重新整理），下面列着最近 20 版历史，可逐条删或清空。范围只有一种：原话按该 AI 的上下文条数发，摘要只管更早的——想省额度就把上下文条数调小。设置在 API 页 → 全局设置 → 对话摘要，与电脑版共用设置与摘要数据。</p>
         <p><strong>管家模型</strong>（全局设置，对话摘要下面）可指定廉价、不带思考的模型专门执笔（带思考链的模型会把输出预算先耗在思考上，容易空返）：对话摘要、前情提要、话题带回、Save Memory，以及写信和通话时留下的记忆都用它，署名和口吻仍是当前 TA；留空则跟随当前好友。请求单独计费、不走提示缓存。想省额度就把上下文条数调小。</p>
@@ -10906,10 +10915,11 @@ function _mcpSrchCardM(nm,op,res){
   if(!P||!P.items||!P.items.length)return null;
   var E=_wsrEscM,its=P.items.map(function(r){return {t:r.t||r.u,u:r.u,h:_wsrHostM(r.u),age:_mcpsDateM(r.age),x:r.x||''}}),q=_mcpsQueryM(op,P);
   var rawTxt=String((res&&res.response)||'')+(op&&op.args?('\n\n参数：'+(typeof op.args==='string'?op.args:JSON.stringify(op.args))):'');
+  var cutM=/…\[已截断：原文 (\d+) 字符\]\s*$/.exec(String((res&&res.response)||''));/* 手机端 v915：回传超过保存上限被截断时，清单末尾提示一行（字 Riel） */
   var chev='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',top=its.slice(0,3),rest=its.slice(3);
   var h='<div class="wsr-g">'+top.map(function(r,i){return _mcpsItemM(r,i)}).join('')
     +(rest.length?'<button type="button" class="wsr-more">'+chev+'<span>其余 '+rest.length+' 条</span></button><div class="wsr-rest">'+rest.map(function(r,i){return _mcpsItemM(r,i+3)}).join('')+'</div>':'')
-    +'</div><div class="wsr-g"><button type="button" class="wsr-more">'+chev+'<span>原始数据</span></button><div class="wsr-rest"><div class="mcps-raw">'+E(rawTxt)+'</div></div></div>';
+    +(cutM?'<div class="mcps-cut">'+E('回传超出保存上限，以上为已存部分。')+'</div>':'')+'</div><div class="wsr-g"><button type="button" class="wsr-more">'+chev+'<span>原始数据</span></button><div class="wsr-rest"><div class="mcps-raw">'+E(rawTxt)+'</div></div></div>';
   var d=document.createElement('div');d.className='ws-op-card expandable mcps-card';
   d.innerHTML=WS_ICON.search
     +'<span class="ws-op-text">'+E('已联网搜索'+(q?' · '+q:''))+'</span>'
@@ -15571,6 +15581,29 @@ function _fwPillGoM(w){var P=_fwPS[w];if(!P||!_selMode)return;var n=P.ids.length
   $('fw-pill-t').addEventListener('click',function(e){e.stopPropagation();_fwPillGoM('t')});$('fw-pill-b').addEventListener('click',function(e){e.stopPropagation();_fwPillGoM('b')});
   $('cv-msgs').addEventListener('scroll',_fwPillsQ,{passive:true});window.addEventListener('resize',_fwPillsQ)}catch(e){}})();
 
+(function(){try{
+  var box=document.getElementById('cv-msgs'),cv=document.getElementById('conv');if(!box||!cv||document.getElementById('cv-gobot'))return;
+  var b=document.createElement('button');b.type='button';b.id='cv-gobot';b.setAttribute('aria-label','回到底部');
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
+  box.insertAdjacentElement('afterend',b);
+  var on=false,raf=0,bb=-1;
+  var place=function(){
+    var v=box.offsetParent===cv?cv.clientHeight-box.offsetTop-box.offsetHeight:(cv.getBoundingClientRect().bottom-box.getBoundingClientRect().bottom)*(box.offsetHeight/(box.getBoundingClientRect().height||1));
+    v=Math.round(v);if(v!==bb){bb=v;cv.style.setProperty('--cvbb',v+'px')}};
+  var hideT=0,near=function(){var h=box.clientHeight;return !h||box.scrollHeight-box.scrollTop-h<=h*0.5};
+  var check=function(){raf=0;var h=box.clientHeight;if(!h)return;var d=box.scrollHeight-box.scrollTop-h;
+    if(on?d>h*0.5:d>h){if(hideT){clearTimeout(hideT);hideT=0}if(!on){on=true;place();b.classList.add('show')}return}
+    if(on&&!hideT&&near())hideT=setTimeout(function(){hideT=0;if(on&&near()){on=false;b.classList.remove('show')}},160)};/* 收起等一小会儿再确认：往上翻补旧消息时列表会重排一下，不让键闪 */
+  var q=function(){if(!raf)raf=requestAnimationFrame(check)};
+  box.addEventListener('scroll',q,{passive:true});
+  if(window.ResizeObserver)new ResizeObserver(function(){if(on)place();q()}).observe(box);
+  b.addEventListener('click',function(e){e.stopPropagation();
+    var h=box.clientHeight,red=true;try{red=(typeof _cmoRed!=='function')||_cmoRed()}catch(x){}
+    if(red){box.scrollTop=box.scrollHeight;return}
+    if(box.scrollHeight-h-box.scrollTop>h*2)box.scrollTop=box.scrollHeight-h*2.5;
+    try{box.scrollTo({top:box.scrollHeight,behavior:'smooth'})}catch(x){box.scrollTop=box.scrollHeight}});
+}catch(e){}})();
+
 
 var _msgEd=null;
 function _msgEdSheet(){var sh=$('sheet-msgedit');if(sh)return sh;sh=document.createElement('div');sh.className='sheet';sh.id='sheet-msgedit';
@@ -18126,7 +18159,7 @@ function _orientApply(){try{
   setTimeout(function(){try{if(window.IBNative&&window.IBNative.available){var _bg=$('pres-bg');var _row=_bg&&_bg.closest('.tog');if(_row)_row.style.display=''}}catch(e){}},1200);/* v116-p：壳内显露「后台 Presence（系统级）」开关（桥在文末激活，故延时探测；浏览器 / PWA 保持隐藏） */
 })();
 function _vidQNormM(v){v=String(v==null?'m':v);if(v==='384')return 'l';if(v==='768')return 'h';if(v==='512')return 'm';return (v==='l'||v==='h')?v:'m'}/* 画质档位兼容电脑端备份里的 384/512/768 写法 */
-var IB_VER='v626-p',IB_VER_DATE='2026-12-15';
+var IB_VER='v628-p',IB_VER_DATE='2026-12-15';
 (function _appVerDraw(){var e=document.getElementById('app-ver');if(e)e.textContent='InternalBeyond Mobile '+IB_VER+'（'+IB_VER_DATE+'）'})();
 function _ibVeilHeal(){try{setTimeout(function(){try{var v=document.getElementById('lk-preveil');if(!v||v.classList.contains('off'))return;var lk=document.getElementById('lockscr');if(lk){_lkVeilOff();return}if(localStorage.getItem('ib_lockOn')==='1')return;_lkVeilOff()}catch(e){}},1600)}catch(e){}}/* v246-p：启动完成后仍盖幕的静默自愈 */
 function _lkVeilOff(){try{window._ibVeilOff=true;var v=document.getElementById('lk-preveil');if(v){v.classList.add('off');setTimeout(function(){try{v.remove()}catch(e){}},420)}}catch(e){}}/* fix-r4：预遮罩揭幕（任务 8） */
@@ -30968,6 +31001,7 @@ window.IBCoast={html:html,bind:bind,open:open,close:close,isOpen:function(){retu
 .mcps-full pre.md-cb{margin:6px 0}
 .mcps-raw{margin:0 0 6px;padding:9px 11px;font-family:'Consolas','Courier New',monospace;font-size:.72rem;line-height:1.65;color:var(--tx3);max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-all;background:rgba(10,16,32,0.22);border:1px solid rgba(165,188,230,0.1);border-radius:9px}
 body:not(.theme-infernal) .mcps-raw{background:rgba(246,249,252,0.4);border-color:rgba(196,212,232,0.34);color:#33486b}
+.mcps-cut{font-size:.66rem;line-height:1.5;color:var(--tx2);opacity:.82;letter-spacing:.02em;padding:5px 0 2px}/* 手机端 v915：截断提示，字号颜色照 .wsr-m */
 
 .ws-op-detail.ib-cx-box{padding:3px 11px 6px;max-height:none;overflow:visible}/* 照搜索卡 .wsr-box：不限高，每段输出自己滚动 */
 .ib-cx-st{display:flex;align-items:center;gap:7px;padding:3px 0;min-width:0;cursor:pointer}
@@ -40253,6 +40287,12 @@ try{if(typeof _UV_THEME_KEYS!=='undefined'&&Array.isArray(_UV_THEME_KEYS)){['tz'
 /* ── ② 分区文字色表：键 / 标签 / 变量作用域选择器 / 额外硬编码处（C 正文色、C2 次级、C3 辅助、rgb） ── */
 
 try{if(typeof _UV_GZ!=='undefined'&&Array.isArray(_UV_GZ)){var _rh={};_UV_GZ.forEach(function(z){_rh[z[0]]=1});[['room','背景（铺在背景图上的玻璃 · 目录与设置页）','#ib-none-room',0.82,0.84,'pa'],['roomBar','栏与卡片（顶栏 · 纸条区与衔接条 · 书卡与片卡 · 输入框）','#ib-none-roombar',0.55,0.58,'pa']].forEach(function(z){if(!_rh[z[0]])_UV_GZ.push(z)})}}catch(e){}
+function _tzCardBtnM(C,rgb,L){
+  var cd=null;try{var u=ui(),g=u&&u.gz&&u.gz.call,t=u&&u.callTint,h=/^#[0-9a-f]{6}$/i.test(String(g||''))?g:(/^#[0-9a-f]{6}$/i.test(String(t||''))?t:'');if(h){var a=rgbArr(h);if(a)cd=lum(a)<0.33}}catch(e){}
+  var ok=function(dk){return dk?L>=0.15:L<=0.3};
+  var r='html body .ibcl .l-cb,html body .ibcl .l-lnk,html body .ibcl .e-btn{color:'+C+'!important;background:rgba('+rgb+',.14)!important;border-color:rgba('+rgb+',.45)!important}html body .ibcl .l-cb.yes,html body .ibcl .l-lnk.pri{background:rgba('+rgb+',.32)!important}';
+  if(cd!==null)return ok(cd)?r:'';
+  var o='';[['html body.theme-infernal ',true],['html body:not(.theme-infernal) ',false]].forEach(function(m){if(ok(m[1]))o+=r.split('html body ').join(m[0])});return o}
 var TZ=[
  ['nav','导航抽屉','#drawer',function(C,C2,C3){return 'html #drawer .dw-en,html #drawer .dw-item svg,html #drawer .dwf-ico,html #drawer .dwf-ico svg,html #drawer .dw-foot-btn,html #drawer .dw-user,html #drawer .icon-btn{color:'+C+'!important;stroke:'+C+'!important}html #drawer .dw-cn,html #drawer .dw-brand{color:'+C2+'!important}html #drawer .dw-med,html #drawer .dw-orn{color:'+C3+'!important}'+zcBeat('zcNav','html body:not(.theme-infernal) #drawer .dw-item .dw-cn,html body.theme-infernal #drawer .dw-item .dw-cn{color:'+C2+'!important}')}],/* v285-p：底部两枚按钮与天气行换真实类名 */
  ['top','顶栏 / 聊天顶栏','#topbar,.cv-head',function(C,C2){return 'html #topbar,html #topbar .icon-btn,html #topbar svg,html .cv-head,html .cv-head .icon-btn,html .cv-head svg,html .cv-head .cv-title,html .cv-head .cv-name{color:'+C+'!important}html #topbar .tb-title,html .cv-head .cv-sub{color:'+C2+'!important}'}],
@@ -40276,7 +40316,7 @@ var TZ=[
    return S+'.ibc-name{color:'+C+'!important}'+S+'.ibc-timer,'+S+'.ibc-sub,'+S+'.ibc-top,'+S+'.ibc-en,'+S+'.ibc-ly,'+S+'.ibc-ly-sub,'+S+'.ibc-lyr{color:'+C2+'!important}'
     +S+'.ibc-b{color:'+C+'!important;background:linear-gradient(168deg,rgba('+rgb+',.22),rgba('+rgb+',.1))!important;border-color:rgba('+rgb+',.42)!important}'
     +S+'.ibc-b.end{color:'+fg+'!important;background:linear-gradient(168deg,'+e1+','+e2+')!important;border-color:rgba(255,255,255,.55)!important}'
-    +'html body .ibcl .l-cb,html body .ibcl .l-lnk,html body .ibcl .e-btn{color:'+C+'!important;background:rgba('+rgb+',.14)!important;border-color:rgba('+rgb+',.45)!important}html body .ibcl .l-cb.yes,html body .ibcl .l-lnk.pri{background:rgba('+rgb+',.32)!important}'}],
+    +_tzCardBtnM(C,rgb,lum(c9))}],/* 手机端 v916：通话卡上的按键和卡底太近时不套（见 _tzCardBtnM） */
  ['line','线条 / 未选中按钮（分隔线 · 描边 · 未选中的分段钮与页签）','',function(C,C2,C3,rgb){return 'html body{--line:rgba('+rgb+',.42)!important;--glass-line:rgba('+rgb+',.5)!important}html .uvseg button:not(.on),html .seg3 button:not(.on),html .gtoc-tabs b:not(.on),html .tp-sq:not(.on){border-color:rgba('+rgb+',.45)!important;background:rgba('+rgb+',.08)!important;color:'+C2+'!important}html .uvrow,html .tog,html .f-group{border-bottom-color:rgba('+rgb+',.4)!important}'}],
  ['moments','社交圈 · 动态','.bx-post,.bx-compose,.ibf-compose',function(C,C2,C3){return 'html .bx-post .bx-aname{color:'+C+'!important}html .bx-post .bx-hdl,html .bx-post .bx-lab,html .bx-post .bx-time,html .bx-post .ibn-int{color:'+C3+'!important}'}],
  ['guide','GUIDE 页','#page-guide',function(C,C2,C3,rgb){return 'html #page-guide .g-sec h3{border-bottom-color:rgba('+rgb+',.4)!important}'}],
