@@ -577,7 +577,7 @@ body.theme-infernal .bs-seg{background:rgba(175,195,228,0.08);border-color:var(-
 #cvcal{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;background:radial-gradient(130% 55% at 50% 0%,rgba(var(--b1,114,168,216),.18),transparent 70%),linear-gradient(180deg,#f3f7fd 0%,#e9effa 62%,#e4ebf7 100%);opacity:0;transform:translateY(3%);pointer-events:none;transition:transform 0.26s cubic-bezier(0.32,0.72,0.28,1),opacity 0.22s}/* z 在会话(35)上、sheet(51)与抽屉(60)下：月份速跳的动作单照常盖在日历上 */
 body.theme-infernal #cvcal{background:radial-gradient(130% 55% at 50% 0%,rgba(var(--b1,114,168,216),.16),transparent 70%),linear-gradient(180deg,#111b30 0%,#0d1526 60%,#0a111f 100%)}
 #cvcal[hidden]{display:none}
-#cvcal.open{opacity:1;transform:none;pointer-events:auto}#conv #cvcal .cvcal-head{flex:none;margin:calc(8px + var(--sat)) 10px 0;height:calc(50px*var(--szTop,1));padding:0 6px;border-radius:17px;border-bottom:1px solid var(--glass-line)}#conv #cvcal .cvc-today{flex:none;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--acc);font-family:inherit;font-size:.74rem;padding:6px 12px;margin-right:4px;cursor:pointer}#conv #cvcal .cvcal-body{padding:14px 12px calc(18px + var(--sab))}#conv #cvcal .cvc-card{background:var(--glass);border:1px solid var(--glass-line);border-radius:20px;padding:12px 10px;margin:0 0 12px}#conv #cvcal .cvcal-nav{display:flex;align-items:center;justify-content:center;gap:4px;margin:2px 0 10px}#conv #cvcal .cvc-nb{width:34px;height:34px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--tx2);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}#conv #cvcal .cvc-nb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#conv #cvcal .cvc-ym{flex:1;max-width:180px;border:none;background:none;font-family:var(--disp);font-size:1.02rem;letter-spacing:.06em;color:var(--tx);cursor:pointer;padding:6px 4px}#conv #cvcal .cvc-wh{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0 0 6px;text-align:center;font-size:.66rem;color:var(--tx3)}#conv #cvcal .cvc-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;touch-action:pan-y}#conv #cvcal .cvc-d{aspect-ratio:1/1.1;border:none;border-radius:14px;background:transparent;color:var(--tx);font-family:inherit;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;transition:transform .12s,background-color .2s;-webkit-tap-highlight-color:transparent}#conv #cvcal .cvc-d b{font-size:.92rem;font-weight:500;line-height:1.1}#conv #cvcal .cvc-d i,#conv #cvcal .cvc-mo i{font-style:normal;font-size:.6rem;line-height:1;color:var(--acc)}#conv #cvcal .cvc-d.out{visibility:hidden;cursor:default}#conv #cvcal .cvc-d.no{cursor:default}#conv #cvcal .cvc-d.no b{color:var(--tx3);opacity:.5;font-weight:400}#conv #cvcal .cvc-d.lv1,#conv #cvcal .cvc-mo.lv1{background:rgba(var(--b1,114,168,216),.10)}#conv #cvcal .cvc-d.lv2,#conv #cvcal .cvc-mo.lv2{background:rgba(var(--b1,114,168,216),.18)}#conv #cvcal .cvc-d.lv3,#conv #cvcal .cvc-mo.lv3{background:rgba(var(--b1,114,168,216),.28)}#conv #cvcal .cvc-d.lv4,#conv #cvcal .cvc-mo.lv4{background:rgba(var(--b1,114,168,216),.42)}#conv #cvcal .cvc-d.has:active{transform:scale(.93)}#conv #cvcal .cvc-d.today{box-shadow:inset 0 0 0 1.5px var(--acc)}#conv #cvcal .cvc-d.today b{color:var(--acc)}#conv #cvcal .cvc-d.sel{background:var(--acc)}#conv #cvcal .cvc-d.sel b,#conv #cvcal .cvc-d.sel i{color:#fff}body.theme-infernal #conv #cvcal .cvc-d.sel b,body.theme-infernal #conv #cvcal .cvc-d.sel i{color:#0d1526}#conv #cvcal .cvc-stat{margin:12px 4px 2px;text-align:center;font-size:.74rem;color:var(--tx2)}#conv #cvcal .cvc-yt{font-size:.74rem;color:var(--tx2);margin:0 4px 8px}#conv #cvcal .cvc-months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#conv #cvcal .cvc-mo{border:none;border-radius:12px;background:transparent;color:var(--tx2);font-family:inherit;padding:7px 0 6px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}#conv #cvcal .cvc-mo b{font-size:.74rem;font-weight:500}#conv #cvcal .cvc-mo i{min-height:.62rem}#conv #cvcal .cvc-mo.no b{opacity:.5;font-weight:400}#conv #cvcal .cvc-mo.on{box-shadow:inset 0 0 0 1.5px var(--acc);color:var(--tx)}#conv #cvcal .cvc-tip{margin:2px 10px 0;text-align:center;font-size:.72rem;color:var(--tx3);line-height:1.6}body.ib-reduce #conv #cvcal .cvc-d{transition:none}#cv-hbar{display:none;flex:none;align-items:center;gap:8px;margin:8px 10px calc(10px + var(--sab));padding:6px 6px 6px 10px;border-radius:22px;min-height:50px}#conv.cv-hist:not(.sel-mode) #cv-hbar{display:flex}#conv.cv-hist .cv-input,#conv.cv-hist #cv-attach-strip,#conv.cv-hist #cv-quote-bar,#conv.cv-hist #cv-fwd-bar{display:none!important}#cv-hbar.glass{position:relative;z-index:0;overflow:hidden;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}#cv-hbar.glass::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;-webkit-backdrop-filter:blur(var(--ibBlur,20px)) saturate(1.55);backdrop-filter:blur(var(--ibBlur,20px)) saturate(1.55)}body.ib-reduce #cv-hbar.glass::before{-webkit-backdrop-filter:none;backdrop-filter:none}.cvh-day{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:none;background:none;color:var(--tx2);font-family:inherit;font-size:.86rem;padding:6px 2px;cursor:pointer;text-align:left}.cvh-day svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}.cvh-day span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cvh-go{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--acc);border-radius:999px;background:rgba(var(--b1,114,168,216),.14);color:var(--acc);font-family:inherit;font-size:.82rem;padding:8px 14px;cursor:pointer}.cvh-go svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.cvh-go{position:relative}#cv-hbar.cvh-new .cvh-go::after{content:"";position:absolute;top:2px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--acc)}#cv-hday{display:none;position:absolute;top:calc(8px + var(--sat) + 50px*var(--szCvh,1) + 6px);left:10px;right:10px;margin:0;z-index:7}#conv.cv-hist #cv-hday{display:flex}#cv-hday .cvb-t{border:none;background:none;font-family:inherit;cursor:pointer;padding:6px 2px}#cv-hday .cvb-t i{font-style:normal;color:var(--tx3);margin-left:4px;font-size:.66rem}@keyframes cvHl{0%{box-shadow:0 0 0 0 rgba(var(--b1,114,168,216),0)}20%{box-shadow:0 0 0 4px rgba(var(--b1,114,168,216),.5)}100%{box-shadow:0 0 0 0 rgba(var(--b1,114,168,216),0)}}#cv-msgs .m.cv-hl{animation:cvHl 1.8s ease-out 1}body.ib-reduce #cv-msgs .m.cv-hl{animation:none;outline:2px solid var(--acc);outline-offset:2px}
+#cvcal.open{opacity:1;transform:none;pointer-events:auto}#conv #cvcal .cvcal-head{flex:none;margin:calc(8px + var(--sat)) 10px 0;height:calc(50px*var(--szTop,1));padding:0 6px;border-radius:17px;border-bottom:1px solid var(--glass-line)}#cvcal{--cvHl2:.55;--cvHl3:.8;--cvEdge:rgba(255,255,255,.7)}body.theme-infernal #cvcal{--cvHl2:.07;--cvHl3:.1;--cvEdge:rgba(180,205,245,.16)}#conv #cvcal .cvc-today{flex:none;height:30px;min-width:46px;padding:0 10px;margin-right:6px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--acc);font-family:inherit;font-size:.74rem;cursor:pointer}#conv #cvcal .cvcal-body{padding:14px 12px calc(18px + var(--sab))}#conv #cvcal .cvc-card{border-radius:20px;padding:16px 14px 13px;margin:0 0 12px}#conv #cvcal .cvcal-nav{display:flex;align-items:center;justify-content:flex-start;gap:6px;margin:0 2px 22px}#conv #cvcal .cvc-nb{width:30px;height:30px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--acc);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,var(--cvHl2))}#conv #cvcal .cvc-nb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#conv #cvcal .cvc-nb:active,#conv #cvcal .cvc-today:active{transform:scale(.93)}#conv #cvcal .cvc-ym{flex:1;min-width:0;max-width:none;display:flex;align-items:center;gap:11px;border:none;background:none;padding:0;text-align:left;color:var(--tx);font-family:inherit;letter-spacing:0;cursor:pointer}#conv #cvcal .cvc-num{font:500 2.6rem/.86 var(--serif);color:var(--tx);font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}#conv #cvcal .cvc-st{display:flex;flex-direction:column;gap:6px;border-left:1px solid var(--line);padding:3px 0 3px 11px}#conv #cvcal .cvc-up{font:400 .72rem/1 var(--disp);letter-spacing:.3em;color:var(--tx2);text-transform:uppercase}#conv #cvcal .cvc-yr{font:300 .62rem/1 var(--disp);letter-spacing:.3em;color:var(--tx3)}#conv #cvcal .cvc-wh{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:0 0 8px;text-align:center;font:400 .5rem/1 var(--disp);letter-spacing:.16em;color:var(--tx3)}#conv #cvcal .cvc-wh span{padding-left:.16em}#conv #cvcal .cvc-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;touch-action:pan-y}#conv #cvcal .cvc-d{position:relative;display:block;aspect-ratio:1/1.06;min-width:0;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--tx);font-family:inherit;padding:0;cursor:pointer;transition:transform .12s,background-color .2s;-webkit-tap-highlight-color:transparent}#conv #cvcal .cvc-d b{position:absolute;left:8px;top:8px;font:500 .8rem/1 var(--disp);font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}#conv #cvcal .cvc-d i{position:absolute;right:7px;bottom:7px;font:400 .6rem/1 var(--disp);color:var(--acc);font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}#conv #cvcal .cvc-d.out{visibility:hidden;cursor:default}#conv #cvcal .cvc-d.no{cursor:default}#conv #cvcal .cvc-d.no b{color:var(--tx3);opacity:.6;font-weight:400}#conv #cvcal .lv1{--a:.12}#conv #cvcal .lv2{--a:.24}#conv #cvcal .lv3{--a:.38}#conv #cvcal .lv4{--a:.56}#conv #cvcal .cvc-d.has,#conv #cvcal .cvc-mo:not(.no){background:linear-gradient(155deg,rgba(255,255,255,var(--cvHl2)),rgba(255,255,255,0) 52%),linear-gradient(180deg,rgba(var(--b1,114,168,216),calc(var(--a,.12)*.8)),rgba(var(--b1,114,168,216),calc(var(--a,.12)*1.14)));border-color:var(--cvEdge);box-shadow:inset 0 1px 0 rgba(255,255,255,var(--cvHl3)),0 1px 2px rgba(70,110,170,calc(var(--a,.12)*.24))}#conv #cvcal .cvc-d.has:active{transform:scale(.94)}#conv #cvcal .cvc-d.today{box-shadow:inset 0 0 0 1.5px var(--acc);border-color:transparent}#conv #cvcal .cvc-d.today b{color:var(--acc)}#conv #cvcal .cvc-d.sel{background:var(--acc);border-color:transparent;box-shadow:0 4px 12px rgba(42,107,176,.26)}#conv #cvcal .cvc-d.sel b,#conv #cvcal .cvc-d.sel i{color:#fff}body.theme-infernal #conv #cvcal .cvc-d.sel b,body.theme-infernal #conv #cvcal .cvc-d.sel i{color:#0d1526}#conv #cvcal .cvc-stat{margin:15px 4px 2px;text-align:center;font-size:.74rem;color:var(--tx2)}#conv #cvcal .cvc-yh{display:flex;align-items:center;gap:6px;margin:0 2px 10px 4px;min-height:30px}#conv #cvcal .cvc-yh .sc-t{flex:1;min-width:0;margin:0;font-family:var(--disp);font-weight:300;font-size:.62rem;line-height:1.4;letter-spacing:.28em;color:var(--tx3);text-transform:uppercase}#conv #cvcal .cvc-months{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}#conv #cvcal .cvc-mo{display:flex;align-items:baseline;justify-content:space-between;min-width:0;border:1px solid transparent;border-radius:10px;background:transparent;font-family:inherit;padding:10px 10px 9px;cursor:pointer;-webkit-tap-highlight-color:transparent}#conv #cvcal .cvc-mo b{font:400 .56rem/1 var(--disp);letter-spacing:.16em;color:var(--tx2);text-transform:uppercase}#conv #cvcal .cvc-mo i{font:400 .64rem/1 var(--disp);color:var(--acc);font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}#conv #cvcal .cvc-mo.no b{color:var(--tx3);opacity:.7}#conv #cvcal .cvc-mo.on{box-shadow:inset 0 0 0 1.5px var(--acc);border-color:transparent}#conv #cvcal .cvc-tip{margin:2px 10px 0;text-align:center;font-size:.72rem;color:var(--tx3);line-height:1.6}body.ib-reduce #conv #cvcal .cvc-d{transition:none}#cv-hbar{display:none;flex:none;align-items:center;gap:8px;margin:8px 10px calc(10px + var(--sab));padding:6px 6px 6px 10px;border-radius:22px;min-height:50px}#conv.cv-hist:not(.sel-mode) #cv-hbar{display:flex}#conv.cv-hist .cv-input,#conv.cv-hist #cv-attach-strip,#conv.cv-hist #cv-quote-bar,#conv.cv-hist #cv-fwd-bar{display:none!important}#cv-hbar.glass{position:relative;z-index:0;overflow:hidden;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}#cv-hbar.glass::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;-webkit-backdrop-filter:blur(var(--ibBlur,20px)) saturate(1.55);backdrop-filter:blur(var(--ibBlur,20px)) saturate(1.55)}body.ib-reduce #cv-hbar.glass::before{-webkit-backdrop-filter:none;backdrop-filter:none}.cvh-day{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:none;background:none;color:var(--tx2);font-family:inherit;font-size:.86rem;padding:6px 2px;cursor:pointer;text-align:left}.cvh-day svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}.cvh-day span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cvh-go{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--acc);border-radius:999px;background:rgba(var(--b1,114,168,216),.14);color:var(--acc);font-family:inherit;font-size:.82rem;padding:8px 14px;cursor:pointer}.cvh-go svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.cvh-go{position:relative}#cv-hbar.cvh-new .cvh-go::after{content:"";position:absolute;top:2px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--acc)}#cv-hday{display:none;position:absolute;top:calc(8px + var(--sat) + 50px*var(--szCvh,1) + 6px);left:10px;right:10px;margin:0;z-index:7}#conv.cv-hist #cv-hday{display:flex}#cv-hday .cvb-t{border:none;background:none;font-family:inherit;cursor:pointer;padding:6px 2px}#cv-hday .cvb-t i{font-style:normal;color:var(--tx3);margin-left:4px;font-size:.66rem}@keyframes cvHl{0%{box-shadow:0 0 0 0 rgba(var(--b1,114,168,216),0)}20%{box-shadow:0 0 0 4px rgba(var(--b1,114,168,216),.5)}100%{box-shadow:0 0 0 0 rgba(var(--b1,114,168,216),0)}}#cv-msgs .m.cv-hl{animation:cvHl 1.8s ease-out 1}body.ib-reduce #cv-msgs .m.cv-hl{animation:none;outline:2px solid var(--acc);outline-offset:2px}
 #cvcal .cvcal-head{flex:none;display:flex;align-items:center;gap:8px;padding:calc(10px + var(--sat)) 12px 10px;border-bottom:1px solid var(--glass-line)}
 #cvcal .cvcal-tt{flex:1;min-width:0;text-align:center}
 #cvcal #cvcal-name{font-family:var(--disp);font-weight:300;font-size:0.9rem;letter-spacing:0.16em;color:var(--tx)}
@@ -4280,7 +4280,7 @@ window._ibSplashRun();
         <p><strong>文字分区</strong>：Tone 卡的「全站色调」整套换主色（可自定义）；「全站文字颜色」默认 / 黑 / 白或自定义；「分区文字色」一区一色，次级文字自动派生；Typography 卡管字号与卡片投影。</p>
         <p><strong>气泡分区</strong>：聊天气泡四种材质（液态玻璃、磨砂白 / 黑 / 灰）与气泡文字深浅；「Thinking — 思考链」卡管 Thought process 折叠块的字色、竖线、字号与展开高度，不设时跟随聊天文字色。顶上的「Preview — 气泡预览」和聊天里看到的一样。</p>
         <p><strong>桌面分区</strong>：图标与挂件的材质、自定义图标（明暗各一套）、挂件尺寸、时钟与 Token 挂件、英雄区款式、相遇卡；Bind 卡调抽屉与输入条不透明度、描边与背景模糊，Deco 卡切桌面布局并管理装饰小组件。</p>
-        <p><strong>主题方案与美化码</strong>：Themes 卡把当前主题的整套外观存进 10 个方案槽，一键回切；「美化码」把外观打成一段文字码分享或导入（可撤销）。<strong>恢复默认</strong>把当前主题的外观归位；背景图、自定义图标、气泡工作室、美化包各有自己的还原。</p>
+        <p><strong>主题方案与美化码</strong>：Themes 卡把当前主题的整套外观存进 30 个方案槽，一键回切；「美化码」把外观打成一段文字码分享或导入（可撤销）。<strong>恢复默认</strong>把当前主题的外观归位；背景图、自定义图标、气泡工作室、美化包各有自己的还原。</p>
         <p>手机端主题与视觉偏好独立于电脑端——电脑端不读也不写，随备份原样往返。</p>
       </div>
       <div class="g-sec">
@@ -4584,7 +4584,7 @@ window._ibSplashRun();
 const KEY=&quot;&quot;;/* 可选口令：填了以后地址要写成 https://你的名字.workers.dev/?k=口令&amp;u= */
 const C=(r)=&gt;({&quot;Access-Control-Allow-Origin&quot;:&quot;*&quot;,&quot;Access-Control-Allow-Methods&quot;:&quot;*&quot;,&quot;Access-Control-Allow-Headers&quot;:(r&amp;&amp;r.headers.get(&quot;access-control-request-headers&quot;))||&quot;*&quot;,&quot;Access-Control-Expose-Headers&quot;:&quot;*&quot;});
 export default{async fetch(r){if(r.method===&quot;OPTIONS&quot;)return new Response(null,{status:204,headers:C(r)});const q=new URL(r.url).searchParams,u=q.get(&quot;u&quot;);if(!u)return new Response(&quot;missing u&quot;,{status:400});if(KEY&amp;&amp;q.get(&quot;k&quot;)!==KEY)return new Response(&quot;forbidden&quot;,{status:403});let t;try{t=new URL(u)}catch(e){return new Response(&quot;bad u&quot;,{status:400})}if(ALLOW.length&amp;&amp;!ALLOW.includes(t.hostname))return new Response(&quot;host not allowed&quot;,{status:403});const h=new Headers(r.headers);[&quot;origin&quot;,&quot;referer&quot;,&quot;host&quot;,&quot;cf-connecting-ip&quot;,&quot;x-forwarded-for&quot;,&quot;x-real-ip&quot;,&quot;cf-ray&quot;,&quot;cf-visitor&quot;,&quot;cf-ipcountry&quot;,&quot;cf-worker&quot;].forEach(k=&gt;h.delete(k));const ip=r.headers.get(&quot;cf-connecting-ip&quot;);if(ip){h.set(&quot;X-Real-IP&quot;,ip);h.set(&quot;X-Forwarded-For&quot;,ip)}for(const[a,b]of[[&quot;x-ib-cookie&quot;,&quot;cookie&quot;],[&quot;x-ib-referer&quot;,&quot;referer&quot;],[&quot;x-ib-ua&quot;,&quot;user-agent&quot;]]){const v=h.get(a);if(v!=null){h.set(b,v);h.delete(a)}}const manual=h.get(&quot;x-ib-redirect&quot;)===&quot;manual&quot;;h.delete(&quot;x-ib-redirect&quot;);const p=await fetch(t,{method:r.method,headers:h,body:[&quot;GET&quot;,&quot;HEAD&quot;].includes(r.method)?undefined:r.body,redirect:manual?&quot;manual&quot;:&quot;follow&quot;});const o=new Headers();p.headers.forEach((v,k)=&gt;{if(k!==&quot;set-cookie&quot;)o.append(k,v)});let sc=[];try{sc=typeof p.headers.getSetCookie===&quot;function&quot;?p.headers.getSetCookie():[]}catch(e){}if(!sc.length&amp;&amp;p.headers.get(&quot;set-cookie&quot;))sc=[p.headers.get(&quot;set-cookie&quot;)];if(sc.length)o.set(&quot;X-IB-Set-Cookie&quot;,sc.join(&quot;, &quot;));o.set(&quot;X-IB-Status&quot;,String(p.status));const loc=p.headers.get(&quot;location&quot;);if(loc)o.set(&quot;X-IB-Location&quot;,loc);for(const[k,v]of Object.entries(C(r)))o.set(k,v);return new Response(p.body,{status:(manual&amp;&amp;p.status&gt;=300&amp;&amp;p.status&lt;400)?200:p.status,headers:o})}};</code></p>
-          <p><strong>联网搜索</strong>：同一处内置 Parallel 与 Exa 两张搜索预设，点「添加」即可，AI 需要时会自己搜索（默认先问你）。</p>
+          <p><strong>联网搜索</strong>：同一处内置 Parallel 与 Exa 两张搜索预设，点「添加」即可，AI 需要时会自己搜索（默认先问你）。搜到的结果会显示为联网搜索卡片，点开可看每条来源与摘录，底部可展开「原始数据」。</p>
           <p><strong>生活服务</strong>：同一处还有 <strong>滴滴出行</strong> 与 <strong>高德地图</strong> 两张官方预设。点「添加」自动填好端点，再到 mcp.didichuxing.com（滴滴账号或 App 扫码激活 MCP Key）/ 高德开放平台（Web 服务 Key）领取 Key 填入令牌栏、点「连接」；这两家的 Key 走 URL 查询串，会自动拼接。滴滴给出估价、打车链接、下单、查订单与司机位置、取消以及地点搜索与路线规划（taxi_create_order 会产生真实订单，请开着「调用前询问」，或先用 …/mcp-servers-sandbox 试）；高德给出地理编码、天气、四种路线与地点搜索。注意：这两家是否放行浏览器跨域尚未确定，网页版连不上时改用 App 端。</p>
           <p><strong>连接 GitHub 仓库（MCP 进阶方案）</strong>：只需要读改仓库文件时，用 ICode 页 → GitHub 分区的内置直连即可，无需本方案。以下面向想让 AI 通过 MCP 直接调用 GitHub 接口的进阶用法。</p>
           <p><strong>①</strong> 在 GitHub 生成访问令牌（勾选 repo 权限）。</p>
@@ -4823,7 +4823,7 @@ self.addEventListener(&#x27;fetch&#x27;,function(e){
         <p><strong>文字分区</strong>：Tone 卡的「全站色调」整套更换界面主色（随壁纸、月白 / 石灰 / 墨黑，或末格「自定义」任选一色）；「全站文字颜色」默认 / 黑 / 白之外也可自定义；Typography 卡管字号与「卡片投影」。「Zone Text — 分区文字色」按五组归类（组名同分区玻璃），点组名展开，一区一色，次级文字与图标描边按深浅自动派生：抽屉、顶栏、底栏、桌面、桌面图标、页面标题、卡片、聊天正文、思考链、收藏夹、Blog、社交圈、记忆库、信箱、按钮、选中态、输入框、通话、线条、GUIDE、双方语音条、音乐页、日程页等各一行；日程页那行设了就压过「卡片」。</p>
         <p><strong>气泡分区</strong>：聊天气泡四种材质（液态玻璃、磨砂白 / 黑 / 灰）与气泡文字深浅；「Thinking — 思考链」卡管 Thought process 折叠块的字色、竖线、字号与展开高度，不设时跟随聊天文字色。顶上的「Preview — 气泡预览」和聊天里看到的一样。</p>
         <p><strong>桌面分区</strong>：桌面图标与挂件卡的材质；「Custom Icons — 自定义图标」给每个图标换图（明暗各一套，可逐个或全部还原，随备份往返；Desk 长按进入编辑态也能就地换）；音乐 / 便笺 / 日程挂件的尺寸；独立时钟与 Token 仪表盘挂件；英雄区款式与锁屏时刻的自适应取色；「Meet — 相遇卡」卡管相遇卡挂件的显示、款式与相伴对象；「Bind — 更多绑定」调抽屉、输入条、聊天顶栏、社交圈动态卡的不透明度与模糊、卡片描边、聊天背景模糊；Deco 卡切「分页桌面 / 经典滚动」并管理装饰小组件。英雄区时刻字色可选玻璃字身、实色、强调色、透明与描边。</p>
-        <p><strong>主题方案与美化码</strong>：Themes 卡把当前主题的整套外观（含气泡工作室、通话配色与背景图）存进 10 个方案槽，可起名、一键回切；存取都是独立的一份，之后改颜色不影响存好的方案。「美化码 · 生成 / 导入」把当前主题的外观打成一段文字码分享（不含背景图、自定义图标、字号尺寸、气泡工作室与美化包），导入先看摘要，「应用」整套换掉那个主题的外观（可一键撤销），「存进方案槽」只存不换；码就是数据本身，不经任何服务器。<strong>恢复默认</strong>把当前主题的全部外观参数归位（含套用的美化码与桌面布局）；背景图、自定义图标、气泡工作室、美化包各有自己的还原；交互与动效、陪伴对象、相遇卡开关这类用法设置不随它变。</p>
+        <p><strong>主题方案与美化码</strong>：Themes 卡把当前主题的整套外观（含气泡工作室、通话配色与背景图）存进 30 个方案槽，可起名、一键回切；空槽收在底部一行，点「存入当前」存进第一个空槽。存取都是独立的一份，之后改颜色不影响存好的方案。「美化码 · 生成 / 导入」把当前主题的外观打成一段文字码分享（不含背景图、自定义图标、字号尺寸、气泡工作室与美化包），导入先看摘要，「应用」整套换掉那个主题的外观（可一键撤销），「存进方案槽」只存不换；码就是数据本身，不经任何服务器。<strong>恢复默认</strong>把当前主题的全部外观参数归位（含套用的美化码与桌面布局）；背景图、自定义图标、气泡工作室、美化包各有自己的还原；交互与动效、陪伴对象、相遇卡开关这类用法设置不随它变。</p>
         <p>手机端主题与视觉偏好独立于电脑端——电脑端不读也不写，随备份原样往返。</p>
       </div>
       <div class="g-sec">
@@ -5174,7 +5174,7 @@ self.addEventListener(&#x27;fetch&#x27;,function(e){
 const KEY=&quot;&quot;;/* 可选口令：填了以后地址要写成 https://你的名字.workers.dev/?k=口令&amp;u= */
 const C=(r)=&gt;({&quot;Access-Control-Allow-Origin&quot;:&quot;*&quot;,&quot;Access-Control-Allow-Methods&quot;:&quot;*&quot;,&quot;Access-Control-Allow-Headers&quot;:(r&amp;&amp;r.headers.get(&quot;access-control-request-headers&quot;))||&quot;*&quot;,&quot;Access-Control-Expose-Headers&quot;:&quot;*&quot;});
 export default{async fetch(r){if(r.method===&quot;OPTIONS&quot;)return new Response(null,{status:204,headers:C(r)});const q=new URL(r.url).searchParams,u=q.get(&quot;u&quot;);if(!u)return new Response(&quot;missing u&quot;,{status:400});if(KEY&amp;&amp;q.get(&quot;k&quot;)!==KEY)return new Response(&quot;forbidden&quot;,{status:403});let t;try{t=new URL(u)}catch(e){return new Response(&quot;bad u&quot;,{status:400})}if(ALLOW.length&amp;&amp;!ALLOW.includes(t.hostname))return new Response(&quot;host not allowed&quot;,{status:403});const h=new Headers(r.headers);[&quot;origin&quot;,&quot;referer&quot;,&quot;host&quot;,&quot;cf-connecting-ip&quot;,&quot;x-forwarded-for&quot;,&quot;x-real-ip&quot;,&quot;cf-ray&quot;,&quot;cf-visitor&quot;,&quot;cf-ipcountry&quot;,&quot;cf-worker&quot;].forEach(k=&gt;h.delete(k));const ip=r.headers.get(&quot;cf-connecting-ip&quot;);if(ip){h.set(&quot;X-Real-IP&quot;,ip);h.set(&quot;X-Forwarded-For&quot;,ip)}for(const[a,b]of[[&quot;x-ib-cookie&quot;,&quot;cookie&quot;],[&quot;x-ib-referer&quot;,&quot;referer&quot;],[&quot;x-ib-ua&quot;,&quot;user-agent&quot;]]){const v=h.get(a);if(v!=null){h.set(b,v);h.delete(a)}}const manual=h.get(&quot;x-ib-redirect&quot;)===&quot;manual&quot;;h.delete(&quot;x-ib-redirect&quot;);const p=await fetch(t,{method:r.method,headers:h,body:[&quot;GET&quot;,&quot;HEAD&quot;].includes(r.method)?undefined:r.body,redirect:manual?&quot;manual&quot;:&quot;follow&quot;});const o=new Headers();p.headers.forEach((v,k)=&gt;{if(k!==&quot;set-cookie&quot;)o.append(k,v)});let sc=[];try{sc=typeof p.headers.getSetCookie===&quot;function&quot;?p.headers.getSetCookie():[]}catch(e){}if(!sc.length&amp;&amp;p.headers.get(&quot;set-cookie&quot;))sc=[p.headers.get(&quot;set-cookie&quot;)];if(sc.length)o.set(&quot;X-IB-Set-Cookie&quot;,sc.join(&quot;, &quot;));o.set(&quot;X-IB-Status&quot;,String(p.status));const loc=p.headers.get(&quot;location&quot;);if(loc)o.set(&quot;X-IB-Location&quot;,loc);for(const[k,v]of Object.entries(C(r)))o.set(k,v);return new Response(p.body,{status:(manual&amp;&amp;p.status&gt;=300&amp;&amp;p.status&lt;400)?200:p.status,headers:o})}};</code></p>
-          <p><strong>联网搜索</strong>：同一处还内置 <strong>Parallel</strong> 与 <strong>Exa</strong> 两张联网搜索预设（两家官方公开端点，无需令牌、允许浏览器直连）。点「添加」即自动入列并连接，之后 AI 在对话里需要时会自己调用搜索 / 抓网页工具（默认仍会先询问你是否允许，可在 MCP 卡关掉「调用前询问」）。公开端点有限流，重度使用可到对方官网领取 API key 填入该服务器的令牌栏。</p>
+          <p><strong>联网搜索</strong>：同一处还内置 <strong>Parallel</strong> 与 <strong>Exa</strong> 两张联网搜索预设（两家官方公开端点，无需令牌、允许浏览器直连）。点「添加」即自动入列并连接，之后 AI 在对话里需要时会自己调用搜索 / 抓网页工具（默认仍会先询问你是否允许，可在 MCP 卡关掉「调用前询问」）。搜索成功且结果可识别时，对话里会显示为与原生联网搜索相同的卡片：每条列出标题、网站与摘录，点摘录展开全文，点标题打开网页，图片在展开后可见，底部「原始数据」可查看完整回传与参数。无法识别或失败时仍显示为普通工具卡。公开端点有限流，重度使用可到对方官网领取 API key 填入该服务器的令牌栏。</p>
           <p><strong>生活服务</strong>：同一处还有 <strong>滴滴出行</strong> 与 <strong>高德地图</strong> 两张官方预设。点「添加」自动填好端点，再到 mcp.didichuxing.com（滴滴账号或 App 扫码激活 MCP Key）/ 高德开放平台（Web 服务 Key）领取 Key 填入令牌栏、点「连接」；这两家的 Key 走 URL 查询串，会自动拼接。滴滴给出估价、打车链接、下单、查订单与司机位置、取消以及地点搜索与路线规划（taxi_create_order 会产生真实订单，请开着「调用前询问」，或先用 …/mcp-servers-sandbox 试）；高德给出地理编码、天气、四种路线与地点搜索。注意：这两家是否放行浏览器跨域尚未确定，网页版连不上时改用 App 端。</p>
           <p><strong>连接 GitHub 仓库（MCP 进阶方案）</strong>：只需要读改仓库文件时，用 ICode 页 → GitHub 分区的内置直连即可，无需本方案。以下面向想让 AI 通过 MCP 直接调用 GitHub 接口的进阶用法。</p>
           <p><strong>①</strong> 在 GitHub 生成访问令牌（勾选 repo 权限）。</p>
@@ -5597,7 +5597,7 @@ self.addEventListener(&#x27;fetch&#x27;,function(e){
         
         <div id="uv-themes"></div>
         <button class="btn wide" id="uv-bc-open">美化码 · 生成 / 导入</button><!-- v304-p：美化码（ib-bcode-pack） -->
-        <p class="hint" style="margin:10px 0 0">最多 10 套方案，一键存下并切回当前主题的整套外观（含背景图）。美化码把外观打成一段文字码，发给别人粘贴即可套用。</p>
+        <p class="hint" style="margin:10px 0 0">最多 30 套方案，一键存下并切回当前主题的整套外观（含背景图）。美化码把外观打成一段文字码，发给别人粘贴即可套用。</p>
       </div>
       <!-- v81-m r12：Companion 卡已上移至本区最顶（视觉设置最高处，任务 18） -->
       <input type="file" id="uvbg-file" accept="image/*" hidden>
@@ -6425,25 +6425,23 @@ self.addEventListener(&#x27;fetch&#x27;,function(e){
     </aside>
   </div>
   <div id="cvcal" hidden>
-    <div class="cvcal-head glass">
+    <div class="cvcal-head sub-head glass">
       <button class="icon-btn" id="cvcal-back" aria-label="返回"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="cvcal-tt"><div id="cvcal-name">按日期查看</div><div id="cvcal-sub"></div></div>
+      <div class="cvcal-tt"><div id="cvcal-name">Calendar</div><div id="cvcal-sub"></div></div>
       <button class="cvc-today" id="cvcal-today" type="button">今天</button>
     </div>
     <div class="cvcal-body">
-      <div class="cvc-card">
+      <div class="cvc-card set-card">
         <div class="cvcal-nav">
-          <button class="cvc-nb" id="cvcal-py" type="button" title="上一年" aria-label="上一年"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M20 5l-7 7 7 7"/></svg></button>
+          <button class="cvc-ym" id="cvcal-ym" type="button" title="快速跳转月份"></button>
           <button class="cvc-nb" id="cvcal-pm" type="button" title="上一月" aria-label="上一月"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button class="cvc-ym" id="cvcal-ym" type="button" title="快速跳转月份">—</button>
           <button class="cvc-nb" id="cvcal-nm" type="button" title="下一月" aria-label="下一月"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-          <button class="cvc-nb" id="cvcal-ny" type="button" title="下一年" aria-label="下一年"><svg viewBox="0 0 24 24"><path d="M13 5l7 7-7 7M4 5l7 7-7 7"/></svg></button>
         </div>
-        <div class="cvc-wh"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+        <div class="cvc-wh"><span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span></div>
         <div class="cvc-grid" id="cvcal-grid"></div>
         <p class="cvc-stat" id="cvcal-stat"></p>
       </div>
-      <div class="cvc-card"><div class="cvc-yt" id="cvcal-yt"></div><div class="cvc-months" id="cvcal-months"></div></div>
+      <div class="cvc-card set-card"><div class="cvc-yh"><div class="sc-t" id="cvcal-yt"></div><button class="cvc-nb" id="cvcal-py" type="button" title="上一年" aria-label="上一年"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="cvc-nb" id="cvcal-ny" type="button" title="下一年" aria-label="下一年"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="cvc-months" id="cvcal-months"></div></div>
       <p class="cvc-tip">点日期跳到那一天，在会话里接着往上下翻。左右滑可以换月。</p>
     </div>
   </div>
@@ -8293,11 +8291,12 @@ function _uvThemesDraw(){
   var host=$('uv-themes');if(!host)return;
   var arr=(_mp&&Array.isArray(_mp.themes))?_mp.themes:[];
   host.innerHTML='';
-  for(var i=0;i<10;i++)(function(i){/* v278-p：4 槽扩 10 槽 */
+  var _ord9=[],_fe9=-1,_ne9=0;for(var _k9=0;_k9<30;_k9++){if(arr[_k9])_ord9.push(_k9);else{_ne9++;if(_fe9<0)_fe9=_k9}}if(_fe9>=0)_ord9.push(_fe9);/* 手机端 v912：30 槽；存了的按槽号一行一个，空槽收成最底下一行（存进第一个空槽），全满不出 */
+  _ord9.forEach(function(i){/* v278-p：4 槽扩 10 槽 */
     var t=arr[i]||null;
-    var row=document.createElement('div');row.className='uvt-row';
-    var meta=t?((t.mode==='inf'?'Infernal':'Internal')+' · 存于 '+new Date(t.ts||0).toLocaleDateString('zh-CN')):'空槽';
-    row.innerHTML='<div class="uvt-m"><div class="uvt-t">'+esc((t&&t.name)?t.name:('方案 '+(i+1)))+'</div><div class="uvt-s">'+esc(meta+((t&&t.name)?(' · 槽 '+(i+1)):''))+'</div></div>';/* v291-p：方案名 */
+    var row=document.createElement('div');row.className='uvt-row'+(t?'':' uvt-new');
+    var meta=t?((t.mode==='inf'?'Infernal':'Internal')+' · 存于 '+new Date(t.ts||0).toLocaleDateString('zh-CN')):('还剩 '+_ne9+' 个');
+    row.innerHTML='<div class="uvt-m"><div class="uvt-t">'+esc((t&&t.name)?t.name:(t?('方案 '+(i+1)):'空槽'))+'</div><div class="uvt-s">'+esc(meta+((t&&t.name)?(' · 槽 '+(i+1)):''))+'</div></div>';/* v291-p：方案名 */
     var ops=document.createElement('div');ops.className='uvt-ops';
     if(t){
       var ap=document.createElement('button');ap.className='btn mini';ap.textContent='应用';
@@ -8319,24 +8318,24 @@ function _uvThemesDraw(){
       if(t&&!await confirmDlg('用当前 Visual 设置覆盖「方案 '+(i+1)+'」？','覆盖'))return;
       await loadMP();var u=_mp.ui||{},snap={};
       _UV_THEME_KEYS.forEach(function(k){if(u[k]!=null)snap[k]=_uvClone(u[k])});if(u.callTint!=null)snap.callTint=u.callTint;_UV_THEME_XKEYS.forEach(function(k){if(u[k]!=null)snap[k]=_uvClone(u[k])});_UV_THEME_PKEYS.forEach(function(k){if(u[k]!=null)snap[k]=_uvClone(u[k])});snap._x=3;/* v297-p：_x＝这份方案带补充键，应用时缺的键按「默认」清掉；旧方案没有 _x 则不动这些键 *//* v291-p：通话配色一并入方案 */
-      var th=Array.isArray(_mp.themes)?_mp.themes.slice():[];while(th.length<10)th.push(null);
+      var th=Array.isArray(_mp.themes)?_mp.themes.slice():[];while(th.length<30)th.push(null);
       var _dk9=document.body.classList.contains('theme-infernal');th[i]={ts:Date.now(),mode:_dk9?'inf':'int',ui:snap,name:(t&&t.name)||'',bl:(window._ibBL&&window._ibBL.th)?window._ibBL.th.snap(_dk9?'d':'l'):null};/* v291-p：存下当前主题那套气泡工作室（on / cfg），名字沿用 */
       try{if(window._ibVid)th[i].media=await window._ibVid.themeSnap()}catch(e){}try{if(window._ibIconsSnap){var _ic9=await window._ibIconsSnap();if(_ic9&&(Object.keys(_ic9.light).length||Object.keys(_ic9.dark).length)){await dbPut('apiSettings',{id:'uvicons:'+i,v:1,light:_ic9.light,dark:_ic9.dark,split:_ic9.split});th[i].icons=1}else{th[i].icons=0;try{await dbDelete('apiSettings','uvicons:'+i)}catch(e2){}}}}catch(e){}/* v384-p：当前的自定义图标一起存进这个槽（自己一条 apiSettings 记录，不把 mobilePrefs 撑大） *//* v296-p：当前主题的网站背景 / 聊天背景快照进本机媒体库（不进备份） */
       _mp.themes=th;await saveMP();_uvThemesDraw();toast('已存入方案 '+(i+1));
-      try{var _nn9=(typeof _uvNameDlg==='function')?await _uvNameDlg('给这套方案起个名字',(t&&t.name)||''):null;if(_nn9!==null){await loadMP();var th2=Array.isArray(_mp.themes)?_mp.themes.slice():[];while(th2.length<10)th2.push(null);if(th2[i]){th2[i].name=String(_nn9).trim().slice(0,16);_mp.themes=th2;await saveMP();_uvThemesDraw()}}}catch(e){}/* v291-p：存入 / 覆盖后弹一次起名（留空＝保持） */
+      try{var _nn9=(typeof _uvNameDlg==='function')?await _uvNameDlg('给这套方案起个名字',(t&&t.name)||''):null;if(_nn9!==null){await loadMP();var th2=Array.isArray(_mp.themes)?_mp.themes.slice():[];while(th2.length<30)th2.push(null);if(th2[i]){th2[i].name=String(_nn9).trim().slice(0,16);_mp.themes=th2;await saveMP();_uvThemesDraw()}}}catch(e){}/* v291-p：存入 / 覆盖后弹一次起名（留空＝保持） */
     });
     ops.appendChild(sv);
     if(t){
       var cl=document.createElement('button');cl.className='btn mini';cl.textContent='清除';
       cl.addEventListener('click',async function(){
         if(!await confirmDlg('清除「方案 '+(i+1)+'」？','清除'))return;
-        await loadMP();var th=Array.isArray(_mp.themes)?_mp.themes.slice():[];while(th.length<10)th.push(null);
+        await loadMP();var th=Array.isArray(_mp.themes)?_mp.themes.slice():[];while(th.length<30)th.push(null);
         th[i]=null;_mp.themes=th;await saveMP();_uvThemesDraw();toast('已清除');try{if(window._ibVid&&window._ibVid.sweep)window._ibVid.sweep()}catch(e){}/* v297-p：清方案顺手清它存的背景图 */
       });
       ops.appendChild(cl);
     }
     row.appendChild(ops);host.appendChild(row);
-  })(i);
+  });
 }
 function _uvBind(id,valId,get,set,fmt){
   const el=$(id),lb=$(valId);if(!el)return;
@@ -10819,6 +10818,117 @@ function _mcpBrandCard(b,op,res){/* 品牌主题卡全套：待确认 / 执行�
   try{Array.prototype.forEach.call(d.querySelectorAll('.mcpb-pay'),function(aEl){aEl.addEventListener('click',function(ev){ev.stopPropagation()})})}catch(e){}/* v147-p：#4 点支付按钮不触发卡片展开 */
   if(detail)d.addEventListener('click',function(e){e.stopPropagation();d.classList.toggle('expanded')});
   return d}
+
+function _mcpsCutM(s){return String(s==null?'':s).replace(/\n?…\[已截断：原文 \d+ 字符\]\s*$/,'')}
+function _mcpsSalvageM(s){
+  var q=0,qs=-1,stk=[],docs=[],st=-1,i,c;
+  for(i=0;i<s.length;i++){c=s.charAt(i);
+    if(q){if(c==='\\')i++;else if(c==='"')q=0;continue}
+    if(c==='"'){q=1;qs=i;continue}
+    if(c==='{'||c==='['){if(!stk.length)st=i;stk.push(c==='{'?'}':']');continue}
+    if(c==='}'||c===']'){if(!stk.length)continue;stk.pop();if(!stk.length&&st>=0){docs.push(s.slice(st,i+1));st=-1}}}
+  for(var p=0;p<2;p++)for(i=0;i<docs.length;i++){var j=null;try{j=JSON.parse(docs[i])}catch(e){}if(j&&typeof j==='object'&&(p||Array.isArray(j)||Array.isArray(j.results)))return j}
+  if(st<0||!stk.length)return null;
+  var ok=function(x){return (x&&typeof x==='object')?x:null};
+  if(q&&qs>st){var e=s.length,b=0;while(e-b-1>qs&&s.charAt(e-b-1)==='\\')b++;if(b%2)e--;
+    var mk=/"(\w+)"\s*:\s*$/.exec(s.slice(Math.max(st,qs-80),qs));
+    if(!(mk&&/^(url|link|href|source_url|id)$/i.test(mk[1]))){try{var t=ok(JSON.parse(s.slice(st,e)+'"'+stk.slice().reverse().join('')));if(t)return t}catch(x){}}}
+  var safe=-1,k2=[];q=0;
+  for(i=st;i<s.length;i++){c=s.charAt(i);
+    if(q){if(c==='\\')i++;else if(c==='"')q=0;continue}
+    if(c==='"'){q=1;continue}
+    if(c==='{'||c==='['){k2.push(c==='{'?'}':']');continue}
+    if(c==='}'||c===']'){k2.pop();if(k2.length)safe=i+1;continue}
+    if(c===','&&k2.length)safe=i}
+  if(safe<=st)return null;
+  k2=[];q=0;for(i=st;i<safe;i++){c=s.charAt(i);if(q){if(c==='\\')i++;else if(c==='"')q=0;continue}if(c==='"'){q=1;continue}if(c==='{'||c==='[')k2.push(c==='{'?'}':']');else if(c==='}'||c===']')k2.pop()}
+  try{return ok(JSON.parse(s.slice(st,safe)+k2.reverse().join('')))}catch(x){return null}}
+function _mcpsJsonM(t){/* 整串 → 围栏里的 → 第一对括号 → 双层编码再解一层 → 截断补齐 */
+  var s=String(t==null?'':t).trim(),j=null;if(!s)return null;
+  s=s.replace(/^```[a-zA-Z]*\s*/,'').replace(/```\s*$/,'').trim();
+  try{j=JSON.parse(s)}catch(e){
+    var fb=s.match(/```(?:json)?\s*([\s\S]*?)```/i);if(fb){try{j=JSON.parse(fb[1].trim())}catch(e2){}}
+    if(j==null){var mj=s.match(/\{[\s\S]*\}|\[[\s\S]*\]/);if(mj){try{j=JSON.parse(mj[0])}catch(e3){}}}}
+  for(var d=0;d<2&&typeof j==='string';d++){try{j=JSON.parse(j)}catch(e4){break}}
+  if(!j||typeof j!=='object'){var b0=s.search(/[{[]/);j=b0>=0?_mcpsSalvageM(s.slice(b0)):null}
+  return (j&&typeof j==='object')?j:null}
+function _mcpsItemsM(j){
+  if(!j||typeof j!=='object')return null;
+  var cur=j,arr=null;
+  for(var d=0;d<4&&cur&&typeof cur==='object';d++){if(Array.isArray(cur)){arr=cur;break}if(Array.isArray(cur.results)){arr=cur.results;break}
+    cur=(cur.data&&typeof cur.data==='object')?cur.data:((cur.result&&typeof cur.result==='object')?cur.result:null)}
+  if(!arr||!arr.length)return null;
+  var str=function(x){return typeof x==='string'?x.trim():''},out=[];
+  arr.forEach(function(r){if(!r||typeof r!=='object'||Array.isArray(r))return;
+    var t=str(r.title).replace(/\s+/g,' '),u=str(r.url);if(!t&&!u)return;
+    var ls=[Array.isArray(r.excerpts)?r.excerpts:[],Array.isArray(r.highlights)?r.highlights:[],[r.snippet],[r.summary],[r.description],[r.text]],x=[];
+    for(var k=0;k<ls.length&&!x.length;k++)ls[k].forEach(function(v){v=str(v);if(v&&x.indexOf(v)<0)x.push(v)});
+    out.push({t:t,u:u,age:str(r.publish_date||r.published_date||r.publishedDate||r.date),x:x.join('\n\n')})});
+  return out.length?{q:str(j.query),items:out}:null}
+function _mcpsExaM(t){
+  var L=String(t==null?'':t).replace(/\r\n?/g,'\n').split('\n'),out=[],cur=null,prev='',fence=false;
+  for(var i=0;i<L.length;i++){var tl=L[i].trim(),m;
+    if(/^(```|~~~)/.test(tl))fence=!fence;
+    if(!fence&&(m=/^Title:\s*(.*)$/.exec(tl))&&(!cur||prev==='---')){
+      var k=i+1;while(k<L.length&&!L[k].trim())k++;var mu=k<L.length?/^URL:\s*(\S+)/.exec(L[k].trim()):null;
+      if(mu){if(cur)out.push(cur);cur={t:(m[1].trim()==='N/A'?'':m[1].trim()),u:mu[1],age:'',x:[],hd:true};i=k;prev='';continue}}
+    if(cur){var mm;
+      if(cur.hd){
+        if((mm=/^Published(?:\s*Date)?:\s*(.*)$/i.exec(tl))){cur.age=mm[1];prev=tl;continue}
+        if(/^Author:/i.test(tl)){prev=tl;continue}
+        if((mm=/^(Highlights|Text|Summary):\s*(.*)$/i.exec(tl))){cur.hd=false;if(mm[2])cur.x.push(mm[2]);prev=tl;continue}
+        if(!tl)continue;cur.hd=false}
+      cur.x.push(L[i])}
+    if(tl)prev=tl}
+  if(cur)out.push(cur);
+  out=out.map(function(c){var x=c.x.slice();while(x.length&&(!x[x.length-1].trim()||x[x.length-1].trim()==='---'))x.pop();return {t:c.t,u:c.u,age:c.age,x:x.join('\n').trim()}}).filter(function(c){return /^https?:\/\//i.test(c.u)});
+  return out.length?{q:'',items:out}:null}
+function _mcpsDateM(s){s=String(s||'').trim();var m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s);if(m)return m[1]+'年'+(+m[2])+'月'+(+m[3])+'日';try{return _wsrAgeM(s)}catch(e){return s}}
+function _mcpsPlainM(x){/* 摘录收着时的三行：去掉 Markdown 记号和标签，压成一段纯文字 */
+  return String(x||'').replace(/\r\n?/g,'\n').replace(/^\s*(```|~~~).*$/gm,'').replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]+)\]\([^)\s]*\)/g,'$1')
+    .replace(/<[^>\n]{1,200}>/g,' ').replace(/^\s{0,3}#{1,6}\s+/gm,'').replace(/^\s*>\s?/gm,'').replace(/^\s*([-*+]|\d+[.)])\s+/gm,'')
+    .replace(/^\s*\|?[\s:|-]+\|[\s:|-]*$/gm,'').replace(/\*\*|__|~~|`/g,'').replace(/\s*\|\s*/g,' ').replace(/\s+/g,' ').trim().slice(0,600)}
+function _mcpsQueryM(op,P){var q='';
+  try{var a=op&&op.args;if(typeof a==='string')a=JSON.parse(a);if(a&&typeof a==='object'&&!Array.isArray(a)){
+    if(typeof a.query==='string')q=a.query;else if(Array.isArray(a.search_queries)&&typeof a.search_queries[0]==='string')q=a.search_queries[0];else if(typeof a.objective==='string')q=a.objective}}catch(e){}
+  if(!q&&P&&P.q)q=P.q;return String(q||'').replace(/\s+/g,' ').trim()}
+function _mcpsItemM(r,i){var E=_wsrEscM,web=/^https?:\/\//i.test(r.u),meta=[E(r.h),E(r.age)].filter(Boolean).join(' · '),pv=_mcpsPlainM(r.x);
+  var hd='<span class="wsr-t">'+E(r.t)+'</span><span class="wsr-m"><span>'+meta+'</span></span>',href=web?' href="'+E(r.u)+'" target="_blank" rel="noopener noreferrer"':'';
+  return '<div class="wsr-it mcps-it"><span class="wsr-itm">'+(web?'<a class="mcps-hd"'+href+'>'+hd+'</a>':'<span class="mcps-hd">'+hd+'</span>')
+    +(pv?'<span class="wsr-c mcps-c" data-i="'+i+'"><span class="mcps-pv">'+E(pv)+'</span></span>':'')+'</span>'
+    +(web?'<a class="mcps-go"'+href+' tabindex="-1" aria-hidden="true"><svg class="wsr-go" viewBox="0 0 12 12"><path d="M4 2.5h5.5V8M9.2 2.8 2.5 9.5"/></svg></a>':'')+'</div>'}
+function _mcpSrchCardM(nm,op,res){
+  var sp=String(nm||'').split('.');if(sp.length<3||sp[0]!=='mcp')return null;
+  var who=_mcpSearchOfAlias(sp[1]);if(!who||!/search/i.test(sp.slice(2).join('.')))return null;
+  var raw=_mcpsCutM(res&&res.response),ex=/^\s*Title:[^\n]*\n\s*URL:\s*https?:/i.test(raw),P=null;
+  try{P=ex?_mcpsExaM(raw):_mcpsItemsM(_mcpsJsonM(raw))}catch(e){P=null}
+  if(!P){try{P=ex?_mcpsItemsM(_mcpsJsonM(raw)):_mcpsExaM(raw)}catch(e){P=null}}
+  if(!P||!P.items||!P.items.length)return null;
+  var E=_wsrEscM,its=P.items.map(function(r){return {t:r.t||r.u,u:r.u,h:_wsrHostM(r.u),age:_mcpsDateM(r.age),x:r.x||''}}),q=_mcpsQueryM(op,P);
+  var rawTxt=String((res&&res.response)||'')+(op&&op.args?('\n\n参数：'+(typeof op.args==='string'?op.args:JSON.stringify(op.args))):'');
+  var chev='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',top=its.slice(0,3),rest=its.slice(3);
+  var h='<div class="wsr-g">'+top.map(function(r,i){return _mcpsItemM(r,i)}).join('')
+    +(rest.length?'<button type="button" class="wsr-more">'+chev+'<span>其余 '+rest.length+' 条</span></button><div class="wsr-rest">'+rest.map(function(r,i){return _mcpsItemM(r,i+3)}).join('')+'</div>':'')
+    +'</div><div class="wsr-g"><button type="button" class="wsr-more">'+chev+'<span>原始数据</span></button><div class="wsr-rest"><div class="mcps-raw">'+E(rawTxt)+'</div></div></div>';
+  var d=document.createElement('div');d.className='ws-op-card expandable mcps-card';
+  d.innerHTML=WS_ICON.search
+    +'<span class="ws-op-text">'+E('已联网搜索'+(q?' · '+q:''))+'</span>'
+    +'<span class="ws-op-tag">'+E((who==='pl'?'Parallel':'Exa')+' · '+its.length+' 条结果')+'</span>'
+    +'<svg class="ws-op-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'
+    +'<div class="ws-op-detail mop-body mcps-box">'+h+'</div>';
+  d._mcpsX=its.map(function(r){return r.x});
+  d.addEventListener('click',function(e){e.stopPropagation();_wsrKeepM(d,function(){d.classList.toggle('expanded')})});
+  var bx=d.querySelector('.mcps-box');
+  bx.addEventListener('click',function(e){e.stopPropagation();
+    var mo=e.target.closest('.wsr-more');if(mo){_wsrKeepM(d,function(){mo.classList.toggle('on');if(mo.nextElementSibling)mo.nextElementSibling.classList.toggle('on')});return}
+    var a=e.target.closest('a');if(a){var it=a.closest('.wsr-it');if(it)_wsrFlashM(it);return}/* 网页照原生搜索卡那样开（a target=_blank） */
+    var c=e.target.closest('.mcps-c');if(!c)return;
+    var sel='';try{sel=String(window.getSelection?window.getSelection():'')}catch(x){}if(sel)return;/* 正在选字时不收放 */
+    _wsrKeepM(d,function(){var on=!c.classList.contains('on');
+      if(on&&!c._full){var f=document.createElement('span'),x=d._mcpsX[+c.getAttribute('data-i')]||'';f.className='mcps-full mdr';try{f.innerHTML=mdRenderHtml(x,false)}catch(er){f.textContent=x}c.appendChild(f);c._full=f}
+      c.classList.toggle('on',on)})});
+  try{if(window._ibMcpImg)window._ibMcpImg.decorate(d,res)}catch(e9){}/* 工具卡下方的图：收在卡里，点开卡才露（见 .mcps-card） */
+  return d}
 function wsOpCard(op,res){
   const meta=WS_META[op.type]||['',op.type];
   const d=document.createElement('div');
@@ -10836,6 +10946,7 @@ function wsOpCard(op,res){
     const nm=op.name||(res&&res.name)||'工具';
     const _bb=_mcpBrandOfTool(nm);/* v130 需求①：麦当劳/瑞幸走品牌主题卡，出错回退通用卡 */
     if(_bb){try{return _mcpBrandCard(_bb,op,res)}catch(eB){}}
+    if(res&&res.ok===true&&!res.pendingConfirm&&!res.running){try{const _sc=_mcpSrchCardM(nm,op,res);if(_sc)return _sc}catch(eS){}}/* 手机端 v914：MCP 联网搜索成功＝原生联网搜索卡的样子，认不出照旧走下面的通用卡 */
     title='调用工具 · '+nm;
     if(res&&res.pendingConfirm){cls=' pending';sub='待确认 · 允许后才会执行'}/* v95-m 任务5④ */
     else if(res&&res.running){cls=' pending';sub='执行中…'}
@@ -11091,6 +11202,11 @@ function _cxResM(s,b){try{var c=(b&&b.content)||{},ty=String(c.type||'');
   if(Array.isArray(c.content))c.content.forEach(function(x){var id=x&&x.file_id&&String(x.file_id);if(id&&s.f.indexOf(id)<0)s.f.push(id)});
   s.s=(s.rc!=null&&s.rc!==0)?'err':'ok'}catch(e){s.s='ok'}}
 function _cxCutM(x,nl,nc){x=String(x||'').replace(/\s+$/,'');if(!x)return{t:''};var a=x.split('\n'),t=a.slice(0,nl).join('\n'),om=Math.max(0,a.length-nl);if(t.length>nc){var k=t.slice(0,nc);om+=t.slice(nc).split('\n').length-1;t=k+'…'}return{t:t,om:om}}
+function _srchMergeM(m,s,cfg){
+  if(!m||!s)return false;var ch=false;
+  if(Array.isArray(s)&&s.length){var q=_srchKeepM(s);if(q.length){m.wsSearches=(Array.isArray(m.wsSearches)?m.wsSearches:[]).concat(q).slice(0,12);ch=true}}
+  if(s._cx){var r=_cxKeepM(s._cx,s._cid||(cfg&&cfg.id));if(r){var R=m.cxRun;if(!R||!Array.isArray(R.steps)){m.cxRun=r}else{if(!R.cid)R.cid=r.cid;r.steps.forEach(function(x){if(R.steps.length<40)R.steps.push(x)});var fs=Array.isArray(R.files)?R.files:(R.files=[]),sn={};fs.forEach(function(f){if(f&&f.id)sn[f.id]=1});r.files.forEach(function(f){if(f&&!sn[f.id]&&fs.length<12){sn[f.id]=1;fs.push(f)}})}ch=true}}
+  return ch}
 function _cxKeepM(list,cid){var seen={},st=[],fs=[],fsn={};(Array.isArray(list)?list:[]).forEach(function(s){if(!s||s.sf||s.u||seen[s.id])return;seen[s.id]=1;if(st.length>=40)return;
     var o={k:s.k||'other',t:String(s.t||'').slice(0,200),s:s.s||'ok'};var a=_cxCutM(s.i,60,4000),b=_cxCutM(s.o,60,4000),c=_cxCutM(s.e,30,1500);
     if(a.t)o.i=a.t;if(b.t){o.o=b.t;if(b.om)o.om=b.om}if(c.t)o.e=c.t;if(s.rc!=null)o.rc=s.rc;if(s.ec)o.ec=String(s.ec).slice(0,40);st.push(o);
@@ -11146,7 +11262,7 @@ async function _cxFetchM(m){if(!m||!m.id||!m.cxRun||_cxFetchOn.has(m.id))return;
     var j={};try{j=await r.r.json()}catch(e){}
     f.n=String(j.filename||f.id).replace(/[\\\/]/g,'_').slice(0,160);f.mt=String(j.mime_type||'');f.sz=+j.size_bytes||0;f.s='ok';
     if(/^image\//i.test(f.mt)){if(f.sz>3e6){f.w='big'}else{var c=await _cxGetM(cfg,'/'+encodeURIComponent(f.id)+'/content');if(c.ok){try{var bl=await c.r.blob();f.d=await _cxB64M(new Blob([bl],{type:f.mt}))}catch(e){}}}}}
-  if(ch)await _cxSaveMsgM(m)}
+  if(ch)await _cxSaveMsgM(m);_cxFetchOn.delete(m.id);if((m.cxRun.files||[]).some(function(f){return f&&f.s==='pend'}))setTimeout(function(){_cxFetchM(m)},0)}
 async function _cxBlobM(m,f){if(f.d){var b=_cxDuBlobM(f.d);if(b)return{ok:true,b:b}}var cfg=_cxCfgM(m);if(!cfg)return{ok:false,w:'api'};
   var c=await _cxGetM(cfg,'/'+encodeURIComponent(f.id)+'/content');if(!c.ok)return c;try{return{ok:true,b:await c.r.blob()}}catch(e){return{ok:false,w:'net'}}}
 function _cxWhyM(f){var U=_IB_CX_UI;return f.w==='api'?U.f_why_api:(f.w==='net'?U.f_why_net:(f.w==='big'?_cxFmtM(U.f_why_big,{size:icFmtSize(f.sz||0)}):_cxFmtM(U.f_why_http,{code:f.c||'?'})))}
@@ -13236,10 +13352,10 @@ function _splitNoteLiveM(raw){
   return{thinking:note,reply:reply.replace(/\s+$/,'')};
 }
 function _parseNoteM(raw){/* 收尾：没有纸条就原样不动 */
-  raw=String(raw||'');
-  if(!/<(?:sweet_heart|inner_voice)\b/i.test(raw))return{thinking:'',reply:raw};
-  var p=_splitNoteLiveM(raw+'\n');
-  return{thinking:(p.thinking||'').trim(),reply:(p.reply||'').trim()};
+  raw=String(raw||'');var _mk9=_wsMaskM(raw),c=_mk9.c;
+  if(!/<(?:sweet_heart|inner_voice)\b/i.test(c))return{thinking:'',reply:raw};
+  var p=_splitNoteLiveM(c+'\n');
+  return{thinking:_mk9.put((p.thinking||'').trim()),reply:_mk9.put((p.reply||'').trim())};
 }
 
 const _ST_TAGS='ws_score|ws_help|ws_create|ws_edit|ws_read|ws_project|ws_run|ws_tool|ws_gen_image|ws_make_docx|ws_make_pdf|ws_make_xlsx|ws_ask|ws_post|ws_comment|ws_music|ws_weather|ws_sig|ws_mem_write|ws_blog_write|ws_blog_edit|ws_trip_note|ws_trip|ws_sticker|ws_mem_search|ws_cal_add|ws_cal_edit|ws_cal_del|ws_cal_meet|ws_cal_list|ws_beyond_view|ws_repost|ws_loc|ws_phone|ws_payreq|ws_beyond_inbox|ws_search|ws_ctx|cal_note|mem_create|mem_update|mem_delete|ws_call|ws_delete|ibvoice|ws_[a-z][a-z0-9_]*';/* v81-m r7：+ws_sig；v72-m：+Beyond/播放器/天气；v74-m r5：+记忆库写入/检索 */
@@ -13473,8 +13589,8 @@ function _chatMaxTokensRawM(cfg,pa){
 }
 function _apdOnM(cfg){try{if(!cfg||cfg.promptCache===false)return false;var f=null;try{f=localStorage.getItem('ib_sentHist')}catch(e){}if(f==='0')return false;if(_cfgFmtM(cfg)!=='openai')return false;if(f==='1')return true;var ep=String(cfg.endpoint||'');if(_dsThinkOffM(cfg,ep,cfg.model))return true;if(cfg.provider==='openai')return true;if(/(^|\/\/|\.)api\.x\.ai(\/|:|$)/i.test(ep))return true;return /(^|\/\/|\.)api\.openai\.com(\/|:|$)/i.test(ep)}catch(e){return false}}
 /* v384-p：主题方案的导出段：{slots:[10 个槽], icons:{槽号:图标快照}} */
-async function _ibThemesPackM(strict){try{await loadMP();if(strict&&!_mpFromDb)throw new Error('mobilePrefs');var sl=(Array.isArray(_mp.themes)?_mp.themes:[]).slice(0,10);if(!sl.filter(Boolean).length)return null;var ic={};for(var i=0;i<sl.length;i++){if(sl[i]&&sl[i].icons){try{var r=await dbGet('apiSettings','uvicons:'+i);if(r)ic[i]={light:r.light||{},dark:r.dark||{},split:!!r.split}}catch(e){if(strict)throw e}}}return {v:1,slots:sl,icons:ic}}catch(e){if(strict)throw e;return null}}/* 手机端 v881：导出时传 strict，读不出来就抛，不再悄悄少一段 */
-async function _ibThemesUnpackM(tm){var n=0;try{await loadMP();var cur=Array.isArray(_mp.themes)?_mp.themes.slice():[];while(cur.length<10)cur.push(null);var inc=(tm&&Array.isArray(tm.slots))?tm.slots:[];for(var i=0;i<inc.length&&i<10;i++){var t=inc[i];if(!t)continue;var j=-1;if(t.name){for(var k=0;k<10;k++){if(cur[k]&&cur[k].name&&cur[k].name===t.name){j=k;break}}}if(j<0){if(!cur[i])j=i;else{for(var k2=0;k2<10;k2++){if(!cur[k2]){j=k2;break}}}}if(j<0)continue;cur[j]=JSON.parse(JSON.stringify(t));var ic=tm.icons&&tm.icons[i];if(ic){try{await dbPut('apiSettings',{id:'uvicons:'+j,v:1,light:ic.light||{},dark:ic.dark||{},split:!!ic.split});cur[j].icons=1}catch(e){}}else cur[j].icons=0;n++}_mp.themes=cur;await saveMP();try{if(typeof _uvThemesDraw==='function')_uvThemesDraw()}catch(e){}}catch(e){}return n}
+async function _ibThemesPackM(strict){try{await loadMP();if(strict&&!_mpFromDb)throw new Error('mobilePrefs');var sl=(Array.isArray(_mp.themes)?_mp.themes:[]).slice(0,30);if(!sl.filter(Boolean).length)return null;var ic={};for(var i=0;i<sl.length;i++){if(sl[i]&&sl[i].icons){try{var r=await dbGet('apiSettings','uvicons:'+i);if(r)ic[i]={light:r.light||{},dark:r.dark||{},split:!!r.split}}catch(e){if(strict)throw e}}}return {v:1,slots:sl,icons:ic}}catch(e){if(strict)throw e;return null}}/* 手机端 v881：导出时传 strict，读不出来就抛，不再悄悄少一段 */
+async function _ibThemesUnpackM(tm){var n=0;try{await loadMP();var cur=Array.isArray(_mp.themes)?_mp.themes.slice():[];while(cur.length<30)cur.push(null);var inc=(tm&&Array.isArray(tm.slots))?tm.slots:[];for(var i=0;i<inc.length&&i<30;i++){var t=inc[i];if(!t)continue;var j=-1;if(t.name){for(var k=0;k<30;k++){if(cur[k]&&cur[k].name&&cur[k].name===t.name){j=k;break}}}if(j<0){if(!cur[i])j=i;else{for(var k2=0;k2<30;k2++){if(!cur[k2]){j=k2;break}}}}if(j<0)continue;cur[j]=JSON.parse(JSON.stringify(t));var ic=tm.icons&&tm.icons[i];if(ic){try{await dbPut('apiSettings',{id:'uvicons:'+j,v:1,light:ic.light||{},dark:ic.dark||{},split:!!ic.split});cur[j].icons=1}catch(e){}}else cur[j].icons=0;n++}_mp.themes=cur;await saveMP();try{if(typeof _uvThemesDraw==='function')_uvThemesDraw()}catch(e){}}catch(e){}return n}
 function _dsThinkOffM(cfg,ep,model){try{if(cfg&&cfg.provider==='deepseek')return true;if(/deepseek\.com/i.test(String(ep||'')))return true;var m9=String(model||'').toLowerCase();m9=m9.slice(m9.lastIndexOf('/')+1);return /^deepseek[-_.]/.test(m9)}catch(e){return false}}
 function _errLooksMaxTokM(s){return /max_?tokens|max_completion_tokens|max_output_tokens|maxOutputTokens|output\s*(token\s*)?limit|输出(长度|token)?上限/i.test(String(s||''))}
 function _errWantsCompletionParamM(s){s=String(s||'');return /max_completion_tokens/i.test(s)&&/max_tokens/i.test(s)&&/not\s+support|unsupported|instead|use\b|不支持|请使用|改用/i.test(s)}
@@ -13741,7 +13857,7 @@ async function callAI(cfg,hist,sys,onDelta,signal,pa){
     let at='',ak='',_sErr9='';
     const _onD9=(t,k)=>{
       at+=t;ak+=k;
-      if(_noteM){const p=_splitNoteLiveM(at);onDelta(p.reply,p.thinking)}/* v805：纸条写法只放纸条，服务商自带的思考不放 */else if(_tagThink){const p=(_tkAny?_splitThinkAnyLive:_splitThinkLive)(at);onDelta(p.reply,(ak&&p.thinking)?(ak+'\n'+p.thinking):(p.thinking||ak))}
+      if(_noteM){const _mk8=_wsMaskM(at),p=_splitNoteLiveM(_mk8.c);onDelta(_mk8.put(p.reply),_mk8.put(p.thinking))}/* 手机端 v900：流式直播同上：文件正文里的纸条字样不挖 *//* v805：纸条写法只放纸条，服务商自带的思考不放 */else if(_tagThink){const p=(_tkAny?_splitThinkAnyLive:_splitThinkLive)(at);onDelta(p.reply,(ak&&p.thinking)?(ak+'\n'+p.thinking):(p.thinking||ak))}
       else onDelta(at,ak.replace(/^\s+/,''));/* v69-m t11：pre-wrap 下头部空白=大段空隙，掐掉 */
     },_onR9=function(j){_grabU(j);_srM.feed(j);if(_rw9)_rw9.feed(j);if(!_sErr9)_sErr9=_sseErrM(j)};
     await readSSE(res,fmt,_onD9,_onR9);
@@ -13765,15 +13881,16 @@ async function callAI(cfg,hist,sys,onDelta,signal,pa){
   let j=await res.json();
   _grabU(j);_srM.full(j);if(_rw9)_rw9.full(j);
   const full=extractFull(fmt,j);
-  if(fmt==='anthropic'&&_aB&&_rw9){let _pn8=0,_acc8=[],_lc8=null,_bs8=_aB;try{_bs8=JSON.parse(body)}catch(e){}const _uA8={i:0,o:0,cr:0,cw:0};/* 手机端 v891：pause_turn（非流式同上） */
+  if(fmt==='anthropic'&&_aB&&_rw9){let _pn8=0,_acc8=[],_lc8=null,_bs8=_aB,_e8='';const _sp8=function(){var t=full.t||'',k=full.k||'';try{if(_noteM){var p=_parseNoteM(t);return [p.reply,p.thinking]}if(_tagThink){var q=(_tkAny?_parseThinkAny:_parseThinking)(t);if(q.thinking)return [q.reply,(k?k+'\n':'')+q.thinking]}}catch(e){}return [t,k]};try{_bs8=JSON.parse(body)}catch(e){}const _uA8={i:0,o:0,cr:0,cw:0};/* 手机端 v891：pause_turn（非流式同上） */
     while(String((j&&j.stop_reason)||'')==='pause_turn'&&_pn8<5&&!(signal&&signal.aborted)){_pn8++;_acc8=_acc8.concat(_rw9.blocks());const _ct8=_rw9.ctr();if(_ct8){_lc8=_ct8;_cxCtrPutM(pa,_ct8)}
       const _b8=Object.assign({},_bs8,{messages:_bs8.messages.concat([{role:'assistant',content:_acc8}])});if(_lc8&&_lc8.id)_b8.container=_lc8.id;
       _uA8.i+=_u.i;_uA8.o+=_u.o;_uA8.cr+=_u.cr;_uA8.cw+=_u.cw;_u.i=_u.o=_u.cr=_u.cw=0;_rw9=_anthRawM();
-      const _r8=await _apiPostM(url,headers,JSON.stringify(_b8),signal);if(!_r8.ok){const _t8=await _r8.text().catch(()=>'');throw new Error('HTTP '+_r8.status+(_t8?'：'+_t8.slice(0,160):''))}
-      j=await _r8.json();_grabU(j);_srM.full(j);_rw9.full(j);const _f8=extractFull(fmt,j);full.t=(full.t||'')+(_f8.t||'');if(_f8.k)full.k=(full.k?full.k+'\n':'')+_f8.k}
+      let _r8=null;try{_r8=await _apiPostM(url,headers,JSON.stringify(_b8),signal)}catch(e){if(signal&&signal.aborted){try{const _o8=_sp8();onDelta(_o8[0],_o8[1])}catch(e2){}throw e}_e8=String((e&&e.message)||e).slice(0,160);break}if(!_r8.ok){const _t8=await _r8.text().catch(()=>'');_e8='HTTP '+_r8.status+(_t8?'：'+_t8.slice(0,160):'');break}
+      let _j8=null;try{_j8=await _r8.json()}catch(e){if(signal&&signal.aborted){try{const _o8=_sp8();onDelta(_o8[0],_o8[1])}catch(e2){}throw e}_e8=String((e&&e.message)||e).slice(0,160);break}j=_j8;_grabU(j);_srM.full(j);_rw9.full(j);const _f8=extractFull(fmt,j);full.t=(full.t||'')+(_f8.t||'');if(_f8.k)full.k=(full.k?full.k+'\n':'')+_f8.k}
     if(_pn8){_u.i+=_uA8.i;_u.o+=_uA8.o;_u.cr+=_uA8.cr;_u.cw+=_uA8.cw}
     try{var _cz8=_rw9.ctr();if(_cz8)_cxCtrPutM(pa,_cz8)}catch(e){}
-    if(String((j&&j.stop_reason)||'')==='pause_turn'&&!(signal&&signal.aborted)){try{onDelta(full.t||'',full.k||'')}catch(e){}const _xe8=new Error('pause_turn');_xe8.ibIntr=1;throw _xe8}}/* 接满 5 次还没做完：已写的先交出去，按中途断开存 */
+    if(_e8){try{const _o8=_sp8();onDelta(_o8[0],_o8[1])}catch(e){}const _xe7=new Error(_e8);_xe7.ibIntr=1;throw _xe7}/* 手机端 v900：已写的先交出去，按回复中途断开存（同流式） */
+    if(String((j&&j.stop_reason)||'')==='pause_turn'&&!(signal&&signal.aborted)){try{const _o8=_sp8();onDelta(_o8[0],_o8[1])}catch(e){}const _xe8=new Error('pause_turn');_xe8.ibIntr=1;throw _xe8}}/* 接满 5 次还没做完：已写的先交出去，按中途断开存 */
   if(_noteM){const p=_parseNoteM(full.t||'');full.k=p.thinking;full.t=p.reply}else if(_tagThink){const p=(_tkAny?_parseThinkAny:_parseThinking)(full.t||'');if(p.thinking){full.k=(full.k?full.k+'\n':'')+p.thinking;full.t=p.reply}}
   full.k=(full.k||'').replace(/^\s+/,'');/* v69-m t11 */
   if(_u.seen){try{_tkRecord(cfg,{i:_u.i,cr:_u.cr,cw:_u.cw,o:_u.o})}catch(e){}}
@@ -13871,7 +13988,7 @@ async function sendMsg(){
   if(_quote)um.quote={name:_quote.name,text:_quote.text};if(window._ibFwdPend)um.fwd=Object.assign({},window._ibFwdPend);/* 手机端 v752：转发记录随这条定稿 */
   if(_pendFiles.length)um.files=_pendFiles.map(f=>({fileId:f.fileId,name:f.name,size:f.size,text:f.text}));
   if(_pendLink&&_pendLink.url)um.link=_pendLink;try{const _sx9=window.IBSecretos?IBSecretos.peek(cfg):'';if(_sx9){um.secretos=_sx9;if(IBSecretos.mem&&IBSecretos.mem()){um.sctMem=1;um.sctCtx=1}}}catch(e){}/* v327-p */
-  try{await dbPut('chatMessages',um)}catch(e){delete _sendBusyM[_sb9];toast('本地保存失败');return}
+  try{await dbPut('chatMessages',um)}catch(e){delete _sendBusyM[_sb9];try{if(window._ibUvDropM)window._ibUvDropM(um)}catch(e2){}toast('本地保存失败');return}
   _presTouch();/* v49g-m：发消息即视为活跃 */
   msgs0.push(um);
   const _same0=(_activeCfg===cfg&&_activeThread===thr0&&_msgs===msgs0);/* v327-p：没切窗才画气泡 */
@@ -14253,11 +14370,11 @@ async function continueTruncatedMsgM(msgId,pillEl){
   const old=String(m.content||'');
   const sys=(cfg.systemPrompt||'').trim()+'\n\n'+_WS_INSTR_BLOCK.replace(/^\n+/,'');
   const hist=[{role:'assistant',content:old},{role:'user',content:_WS_CONT_PROMPT_M}];
-  let piece='',fin='',_ctT9='',_ctI9=null;
+  let piece='',fin='',_ctT9='',_ctI9=null;const _sl9=[],_cxk9=String(m.friendId||'').indexOf('group_')===0?'':_keyOf(cfg.id,String(m.threadId||''));/* 手机端 v900：续写这一轮的联网搜索 / 云电脑记录收进 _sl9（断了也在）；带对话键，云电脑接着用这段对话那一台 */
   try{
     await loadMP();
     const r=await callAIC(_cfgFmtM(cfg)==='anthropic'?cfg:Object.assign({},cfg,{thinkingEnabled:false}),hist,sys,
-      t=>{_ctT9=t||'';if(t&&t.length>=120)live.textContent=_wsDedupSeamM(old,t)},null,mpAi(cfg));
+      t=>{_ctT9=t||'';if(t&&t.length>=120)live.textContent=_wsDedupSeamM(old,t)},null,Object.assign({},mpAi(cfg),{_srchLog:_sl9,_cxk:_cxk9}));
     piece=_wsDedupSeamM(old,r.t||'');fin=r.fin||'';
   }catch(e){
     if(!(e&&e.name==='AbortError')&&_ctT9.trim()){piece=_wsDedupSeamM(old,_ctT9);fin='';_ctI9=_intrOfM(e)}else{
@@ -14273,7 +14390,7 @@ async function continueTruncatedMsgM(msgId,pillEl){
     if(btn){btn.disabled=false;btn.textContent='▸ 继续生成'}
     toast('没有续写出新内容');return;
   }
-  m.content=old+piece;
+  m.content=old+piece;try{_srchMergeM(m,_sl9,cfg)}catch(e){}/* 手机端 v900：续写这一轮的卡和导出文件并进这条消息（原来丢了） */
   if(_finTruncM(fin))m.truncated=true;else delete m.truncated;delete m.interrupted;if(_ctI9){m.truncated=true;m.interrupted=_ctI9}/* 手机端 v882：续写成功就不再是中途断开的；续写又断了重新记 *//* 还截断就留着药丸，可以接着点 */
   try{await dbPut('chatMessages',m)}catch(e){toast('保存失败');return}
   const i=_msgs.findIndex(x=>x.id===msgId);
@@ -14599,8 +14716,9 @@ function _wsCloseTailM(c){
     return c.slice(0,c.length-tl.length).replace(/\s+$/,'')+'\n</ws_'+tg+'>'+tl;
   }catch(e){return c}
 }
-async function _appendWorkspaceStepM(cfg,rootAm,text,usage){
+async function _appendWorkspaceStepM(cfg,rootAm,text,usage,srch){
   text=String(text||'').trim();if(!rootAm||!text)return rootAm;
+  try{_srchMergeM(rootAm,srch,cfg)}catch(e){}/* 手机端 v900：srch＝这一步 callAIC 返回的记录：联网搜索、云电脑步骤和导出文件并进同一条消息 */
   rootAm.content=(String(rootAm.content||'').trim()?_wsCloseTailM(String(rootAm.content||'')).replace(/\s+$/,'')+'\n\n':'')+text;
   if(usage){const _pu=rootAm.usage||{i:0,o:0,cr:0,cw:0};rootAm.usage={i:(_pu.i||0)+(usage.i||0),o:(_pu.o||0)+(usage.o||0),cr:(_pu.cr||0)+(usage.cr||0),cw:(_pu.cw||0)+(usage.cw||0),x:(usage.i||0)+(usage.cr||0)+(usage.cw||0)}/* 手机端 v734：x＝最后一步实际发出去的输入（上下文统计条用；累加的 i/cr/cw 是几步加起来的账） */}/* v99-m 任务10：工作区多步合并进同一个气泡时 token 也要逐步累加，否则这条气泡只记第一轮，与台账差出整整几轮用量 */
   try{await dbPut('chatMessages',rootAm)}catch(e){}
@@ -14637,7 +14755,7 @@ async function _runToolLoopStateM(st){
     if(_fed9){try{_fed9.commit().catch(function(){})}catch(e9){}}try{_ibEphStripM(st.h)}catch(e9){}/* 上一轮挂的工具图下一轮不再重发 *//* fix-m①：本轮续答送达且有效，结果落“已回传”标 */
     if(st.wsMode){
       /* 工作区任务：后台可多次请求模型，但对用户只维护一个 AI 气泡/一条数据库消息。 */
-      await _appendWorkspaceStepM(st.cfg,st.rootAm,t2,u2);
+      await _appendWorkspaceStepM(st.cfg,st.rootAm,t2,u2,s2);
       st.lastAm=st.rootAm;
     }else{
       let _mh9=null;try{_mh9=_memHitCarryM(st.lastAm)}catch(e){}/* v318-p：Gazing Back 挂到这一轮最后一条回复上，回想到的并进去 */
@@ -16174,7 +16292,7 @@ function _amInstrBlock(cfg){/* v90-m 拍板③：指令措辞统一为电脑端�
     +'- brief_history（简史）：'+u+'的来路，几句话讲得完的经历线——哪里人、读过什么、换过什么工作、关系里的几个大节点。这是概括；其中任何一次具体事件写记忆库，不写这里。\n'
     +'- long_term_background（长期底色）：反复出现、经过多次对话验证的模式——性格、价值观、说话方式、反复出现的困扰或愿望，也就是'+u+'的长期画像。只看到一次的不写；写的时候带上「多次」的证据。\n'
     +'- user_instructions（指令）：'+u+'明确要求你做或不做的事（叫法、语气、不许提的话题、回复长短）。只收明确说过的，不收你的推测；每次都要照做的，标 always。\n'
-    +'优先级决定它什么时候出现在你眼前：always＝每一轮都在（全档≤5条，写入和改动都会先请'+u+'确认）｜normal＝聊到相关的事才会想起｜low＝很少用到的细节。分类看它是什么，优先级看它什么时候该出现。\n'/* v317-p */
+    +'优先级决定它什么时候出现在你眼前：always＝每一轮都在（全档≤50条，写入和改动都会先请'+u+'确认）｜normal＝聊到相关的事才会想起｜low＝很少用到的细节。分类看它是什么，优先级看它什么时候该出现。\n'/* v317-p */
     +'写入原则：提炼而非转录，一条只写一件事，一两句、百来字以内，独立可读。写到一百多字说明里面不止一件事，拆开各写一条。不写闲聊、不稳定的情绪表态、重复信息。每轮至多3次操作，多数对话无需操作。\n'
     +'写成以后想得起的样子：normal 和 low 只在话题碰到它时才会浮上来，所以写进具体的名字、地点、物件、说法（「她吃火锅从不点香菜」好过「她有饮食偏好」）；写性格或价值观时，附上让你得出它的那件事。\n'
     +'写你看到的，不写你推出来的：'+u+'只提过一次的写「提过」，不要升级成「一向」「热爱」；不替'+u+'下诊断、贴标签。\n'
@@ -18008,7 +18126,7 @@ function _orientApply(){try{
   setTimeout(function(){try{if(window.IBNative&&window.IBNative.available){var _bg=$('pres-bg');var _row=_bg&&_bg.closest('.tog');if(_row)_row.style.display=''}}catch(e){}},1200);/* v116-p：壳内显露「后台 Presence（系统级）」开关（桥在文末激活，故延时探测；浏览器 / PWA 保持隐藏） */
 })();
 function _vidQNormM(v){v=String(v==null?'m':v);if(v==='384')return 'l';if(v==='768')return 'h';if(v==='512')return 'm';return (v==='l'||v==='h')?v:'m'}/* 画质档位兼容电脑端备份里的 384/512/768 写法 */
-var IB_VER='v621-p',IB_VER_DATE='2026-12-13';
+var IB_VER='v626-p',IB_VER_DATE='2026-12-15';
 (function _appVerDraw(){var e=document.getElementById('app-ver');if(e)e.textContent='InternalBeyond Mobile '+IB_VER+'（'+IB_VER_DATE+'）'})();
 function _ibVeilHeal(){try{setTimeout(function(){try{var v=document.getElementById('lk-preveil');if(!v||v.classList.contains('off'))return;var lk=document.getElementById('lockscr');if(lk){_lkVeilOff();return}if(localStorage.getItem('ib_lockOn')==='1')return;_lkVeilOff()}catch(e){}},1600)}catch(e){}}/* v246-p：启动完成后仍盖幕的静默自愈 */
 function _lkVeilOff(){try{window._ibVeilOff=true;var v=document.getElementById('lk-preveil');if(v){v.classList.add('off');setTimeout(function(){try{v.remove()}catch(e){}},420)}}catch(e){}}/* fix-r4：预遮罩揭幕（任务 8） */
@@ -19258,7 +19376,7 @@ async function searchChatM(q){
 }
 
 
-var _cvcalMap=null,_cvcalTotal=0,_cvcalY=0,_cvcalM=0;
+var _cvcalMap=null,_cvcalTotal=0,_cvcalY=0,_cvcalM=0;var _CVC_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];/* 手机端 v902：日历页的英文月名 */
 async function _cvcalBuild(){
   const fid=_activeCfg&&_activeCfg.id,tid=_activeThread?_activeThread.id:null;
   const map=new Map();let n=0;
@@ -19351,11 +19469,11 @@ function _cvLv(c,mx){return c>=mx*0.75?4:c>=mx*0.45?3:c>=mx*0.2?2:1}
 function _cvcalYear(){/* v345-p：全年速览：十二个月的条数，深浅同日期格，点月份切过去 */
   const box=$('cvcal-months'),yt=$('cvcal-yt');if(!box)return;const ag=[0,0,0,0,0,0,0,0,0,0,0,0];let tot=0;
   if(_cvcalMap)_cvcalMap.forEach((n,k)=>{if(+k.slice(0,4)===_cvcalY){ag[+k.slice(5,7)-1]+=n;tot+=n}});
-  const mx=Math.max(1,...ag);if(yt)yt.textContent=_cvcalY+' 年'+(tot?('，共 '+tot+' 条'):'，没有聊天记录');
-  box.innerHTML=ag.map((n,i)=>'<button type="button" class="cvc-mo'+(n?' lv'+_cvLv(n,mx):' no')+(i===_cvcalM?' on':'')+'" data-m="'+i+'"><b>'+(i+1)+' 月</b><i>'+(n||'')+'</i></button>').join('')}
+  const mx=Math.max(1,...ag);if(yt)yt.textContent='Year '+_cvcalY+(tot?(' — 共 '+tot+' 条'):' — 没有聊天记录');
+  box.innerHTML=ag.map((n,i)=>'<button type="button" class="cvc-mo'+(n?' lv'+_cvLv(n,mx):' no')+(i===_cvcalM?' on':'')+'" data-m="'+i+'"><b>'+_CVC_EN[i].slice(0,3)+'</b><i>'+(n||'')+'</i></button>').join('')}
 function cvcalDraw(){
   const g=$('cvcal-grid');if(!g)return;
-  $('cvcal-ym').textContent=_cvcalY+' 年 '+(_cvcalM+1)+' 月';
+  $('cvcal-ym').innerHTML='<b class="cvc-num">'+pad2(_cvcalM+1)+'</b><span class="cvc-st"><span class="cvc-up">'+_CVC_EN[_cvcalM]+'</span><span class="cvc-yr">'+_cvcalY+'</span></span>';$('cvcal-ym').setAttribute('aria-label',_cvcalY+' 年 '+(_cvcalM+1)+' 月');/* 手机端 v902：大数字月份 + 英文月名 / 年份 */
   const lead=new Date(_cvcalY,_cvcalM,1).getDay(),days=new Date(_cvcalY,_cvcalM+1,0).getDate(),tk=ymd(new Date()),sel=_cvHist?_cvHistDay:'';
   let mSum=0,mx=0,top=0;const cs=[];
   for(let d=1;d<=days;d++){const k=_cvcalY+'-'+pad2(_cvcalM+1)+'-'+pad2(d),c=_cvcalMap?(_cvcalMap.get(k)||0):0;cs.push([k,c]);mSum+=c;if(c>mx){mx=c;top=d}}
@@ -30837,6 +30955,20 @@ window.IBCoast={html:html,bind:bind,open:open,close:close,isOpen:function(){retu
 .ws-sup{font-family:var(--sys);font-size:.68em;font-weight:500;line-height:0;vertical-align:.56em;color:var(--acc);padding:6px 2px 6px 1px;margin:-6px 0;cursor:pointer;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
 .ib-srch-live .ws-op-tag:empty{display:none}
 
+.ws-op-detail.mcps-box{padding:3px 11px 4px;max-height:none;overflow:visible}
+.mcps-card:not(.expanded) .ws-op-imgs{display:none}
+.mcps-it{cursor:default}
+.mcps-hd{display:block;min-width:0;color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mcps-go{flex:none;display:block;color:inherit;-webkit-tap-highlight-color:transparent}
+.mcps-c{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mcps-c .mcps-pv{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.mcps-c.on .mcps-pv,.mcps-c .mcps-full{display:none}
+.mcps-c.on .mcps-full{display:block}
+.mcps-full h2,.mcps-full h3,.mcps-full h4{margin:6px 0 3px}
+.mcps-full pre.md-cb{margin:6px 0}
+.mcps-raw{margin:0 0 6px;padding:9px 11px;font-family:'Consolas','Courier New',monospace;font-size:.72rem;line-height:1.65;color:var(--tx3);max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-all;background:rgba(10,16,32,0.22);border:1px solid rgba(165,188,230,0.1);border-radius:9px}
+body:not(.theme-infernal) .mcps-raw{background:rgba(246,249,252,0.4);border-color:rgba(196,212,232,0.34);color:#33486b}
+
 .ws-op-detail.ib-cx-box{padding:3px 11px 6px;max-height:none;overflow:visible}/* 照搜索卡 .wsr-box：不限高，每段输出自己滚动 */
 .ib-cx-st{display:flex;align-items:center;gap:7px;padding:3px 0;min-width:0;cursor:pointer}
 .ib-cx-st.nod{cursor:default}
@@ -39503,7 +39635,7 @@ window._ctxLedgerM={begin:begin,noteSave:noteSave,readLast:readLast,reportM:repo
       +'<div class="f-group"><label>谁来总结 <span class="lb-note">（用 TA 本人的 API，只看 TA 能看见的）</span></label><div class="sel"><select id="as-cfg"></select></div></div>'
       +'<div class="as-row"><div class="f-group"><label>时间范围</label><div class="sel"><select id="as-days"><option value="7">最近一周</option><option value="30" selected>最近一个月</option><option value="90">最近三个月</option><option value="180">最近半年</option><option value="365">最近一年</option></select></div></div>'
       +'<div class="f-group"><label>写成哪一类</label><div class="sel"><select id="as-cat"></select></div></div></div>'
-      +'<div class="as-row"><div class="f-group"><label>权重</label><div class="sel"><select id="as-prio"><option value="normal" selected>normal</option><option value="low">low</option><option value="always">always（至多 3 条）</option></select></div></div></div>'
+      +'<div class="as-row"><div class="f-group"><label>权重</label><div class="sel"><select id="as-prio"><option value="normal" selected>normal</option><option value="low">low</option><option value="always">always（至多 50 条）</option></select></div></div></div>'
       +'<div class="as-chk">带上提示词与关系信息（人设、关系、你的昵称与简介）<span class="sw2 on" id="as-ctx"></span></div><div class="as-chk">带上对话摘要<span class="sw2 on" id="as-sum"></span></div><div class="as-chk">带上这段时间的日志（TA 要有日志权限）<span class="sw2" id="as-blog"></span></div>'
       +'<div class="as-prog" id="as-prog" hidden><div class="as-ph"><span class="as-pl" id="as-pl"></span><span class="as-pe" id="as-pe">00:00</span></div><div class="as-bar" id="as-pb"></div><div class="as-pm"><span id="as-pm1"></span><span class="as-pm2" id="as-pm2"></span></div><div class="as-pt" id="as-pt"></div></div>'
       +'<div class="f-group" id="as-out" hidden><label>TA 写的条目 <span class="lb-note">（可改）</span></label><textarea id="as-txt" rows="6"></textarea><div class="as-note" id="as-note"></div></div>'
@@ -40448,8 +40580,8 @@ async function apply(p){if(!p||!p.cnt)throw new Error('码里没有能用的外�
   try{localStorage.setItem(UK,JSON.stringify({m:to?'inf':'int',prev:was?'inf':'int',ui:snap(),n:p.n||'',ts:Date.now()}))}catch(e){}/* 切到目标主题之后、写之前记下那个主题原来那套 */
   write(p.ui);await saveMP();after();return true}
 async function undo(){var r=undoRec();if(!r)return false;await loadMP();var to=r.m==='inf';if(to!==isDark())applyTheme(to);write(pick(r.ui).ui);await saveMP();if((r.prev==='inf')!==isDark())applyTheme(r.prev==='inf');after();try{localStorage.removeItem(UK)}catch(e){}return true}
-async function toSlot(p){if(!p||!p.cnt)throw new Error('码里没有能用的外观项');await loadMP();var th=Array.isArray(_mp.themes)?_mp.themes.slice():[];while(th.length<10)th.push(null);
-  var i=-1;for(var k=0;k<10;k++){if(!th[k]){i=k;break}}if(i<0)return -1;
+async function toSlot(p){if(!p||!p.cnt)throw new Error('码里没有能用的外观项');await loadMP();var th=Array.isArray(_mp.themes)?_mp.themes.slice():[];while(th.length<30)th.push(null);
+  var i=-1;for(var k=0;k<30;k++){if(!th[k]){i=k;break}}if(i<0)return -1;
   var u=mpUi()||{},ui=JSON.parse(JSON.stringify(p.ui));Object.keys(SIZE).forEach(function(k){if(u[k]!=null)ui[k]=u[k]});ui._x=1;
   th[i]={ts:Date.now(),mode:p.m,ui:ui,name:p.n||'导入的美化',bl:null};_mp.themes=th;await saveMP();try{_uvThemesDraw()}catch(e){}return i}
 async function copyText(v,ta){try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(v);return true}}catch(e){}
@@ -40505,7 +40637,7 @@ function open(){css();var old=document.getElementById('ib-bc-ov');if(old)old.rem
     if(a==='paste'){try{var t=await navigator.clipboard.readText();if(t){q('#bc-in').value=t;check()}else toast('剪贴板是空的')}catch(err){toast('读不到剪贴板——长按下面的框粘贴');q('#bc-in').focus()}return}
     if(a==='apply'){if(!cur)return;var p=cur;if(!await confirmDlg('套用「'+(p.n||'未命名')+'」（'+mName(p.m)+'）？会切到这个主题并换掉它的整套外观，之后可以一键撤销。','应用'))return;
       try{await apply(p);undoDraw();toast('已应用「'+(p.n||'未命名')+'」')}catch(err){toast('应用失败：'+String(err&&err.message||err).slice(0,60))}return}
-    if(a==='slot'){if(!cur)return;try{var i=await toSlot(cur);toast(i<0?'十个方案槽都满了——先在主题方案里清掉一个':('已存进方案 '+(i+1)+'，在主题方案里点「应用」即可'))}catch(err){toast('存入失败：'+String(err&&err.message||err).slice(0,60))}return}
+    if(a==='slot'){if(!cur)return;try{var i=await toSlot(cur);toast(i<0?'三十个方案槽都满了——先在主题方案里清掉一个':('已存进方案 '+(i+1)+'，在主题方案里点「应用」即可'))}catch(err){toast('存入失败：'+String(err&&err.message||err).slice(0,60))}return}
     if(a==='undo'){if(!await confirmDlg('撤销上一次导入，换回导入前那一套？','撤销'))return;try{toast((await undo())?'已换回导入前那一套':'没有可撤销的导入');undoDraw()}catch(err){toast('撤销失败')}return}
   });
   return ov}
@@ -41837,6 +41969,11 @@ function save(um,j){var M=MED();if(!M){delete SAVING[j.id];tst(CP.t_save);return
   var rec={id:j.id,kind:'video',me:1,live:j.p.k==='live'?1:0,mime:j.p.mime||'video/mp4',blob:j.p.blob,size:(j.p.blob&&j.p.blob.size)||0,dur:j.p.dur||0,w:j.p.w||0,h:j.p.h||0,created:um.timestamp||Date.now(),fid:um.friendId||'',msgId:um.id,poster:j.cover,frames:[]};
   return M.put(rec).then(function(){delete SAVING[j.id];return true},function(){delete SAVING[j.id];tst(CP.t_save);return false}).then(function(ok){try{D.querySelectorAll('.uv-card[data-vid="'+j.id+'"]').forEach(function(el){el.classList.toggle('vg-gone',!ok)})}catch(e){}return ok})}
 
+
+W._ibUvDropM=function(um){try{(um&&Array.isArray(um.vids)?um.vids:[]).forEach(function(v){if(!v||!v.vid)return;Promise.resolve(SAVING[v.vid]).then(function(){var M=MED();return M?M.del(v.vid):null}).catch(function(){})})}catch(e){}};
+
+W._ibUvMovedM=function(map,list){try{var M=MED();if(!M||!map)return;(list||[]).forEach(function(m){if(!m||!Array.isArray(m.vids))return;m.vids.forEach(function(v){if(!v||!v.vid)return;Promise.resolve(SAVING[v.vid]).then(function(){return M.get(v.vid)}).then(function(r){if(r&&r.msgId&&map[r.msgId]){r.msgId=map[r.msgId];return M.put(r)}}).catch(function(){})})})}catch(e){}};
+
 /* ── 给 TA：正文后面那一行 ── */
 W._ibUvNoteM=function(m,noV){if(!m||!Array.isArray(m.vids)||!m.vids.length)return '';var ims=Array.isArray(m.images)?m.images:[];
   var at=function(i){var n=0;for(var k=0;k<i&&k<ims.length;k++){var x=ims[k];if(x&&(x.dataUrl||x.url))n++}return n+1};
@@ -41845,11 +41982,10 @@ W._ibUvNoteM=function(m,noV){if(!m||!Array.isArray(m.vids)||!m.vids.length)retur
   m.vids.forEach(function(v){if(!v)return;var nv0=noV||!has(v);if(v.k==='live'){kl++;var s0=at(v.i);L.push(nv0?fill(CP.m_live0,{U:U,D:r1(v.dur),K:kl}):fill(nL>1?CP.m_live_k:CP.m_live,{U:U,K:kl,S:s0,A:s0+1,B:s0+v.n-1,D:r1(v.dur),N:v.n-1}))}
     else{kv++;var a0=at(v.i);L.push(nv0?fill(CP.m_vid0,{U:U,D:Math.max(1,Math.round(v.dur||0)),K:kv}):fill(nV>1?CP.m_vid_k:CP.m_vid,{U:U,K:kv,D:Math.max(1,Math.round(v.dur||0)),N:v.n,A:a0,B:a0+v.n-1,T:(v.ts||[]).map(mmss).join('、')}))}});
   return L.join('\n')};
-/* 历史里的图太多时，先从最早那条拿掉视频的帧（封面 / 静止那张留着） */
-W._ibUvCapM=function(out,src){try{var tot=0;out.forEach(function(o){tot+=(o&&o.images&&o.images.length)||0});if(tot<=CAP)return;var fr={},any=false;
-  (src||[]).forEach(function(m){if(!m||!Array.isArray(m.vids)||!Array.isArray(m.images))return;m.vids.forEach(function(v){for(var k=v.i+1;k<v.i+v.n;k++){var x=m.images[k],u=x&&(x.dataUrl||x.url);if(u){fr[u]=1;any=true}}})});
-  if(!any)return;
-  for(var i=0;i<out.length&&tot>CAP;i++){var o=out[i];if(!o||!o.images||!o.images.length)continue;var keep=[],cut=0;o.images.forEach(function(u){if(tot-cut>CAP&&fr[u])cut++;else keep.push(u)});if(cut){o.images=keep;tot-=cut;if(o._own)o._own=Math.max(0,o._own-cut)}}}catch(e){}};
+
+W._ibUvCapM=function(out,src){try{var tot=0;out.forEach(function(o){tot+=(o&&o.images&&o.images.length)||0});if(tot<=CAP)return;var grp=[];
+  (src||[]).forEach(function(m){if(!m||!Array.isArray(m.vids)||!Array.isArray(m.images))return;var fr={},n=0;m.vids.forEach(function(v){for(var k=v.i+1;k<v.i+v.n;k++){var x=m.images[k],u=x&&(x.dataUrl||x.url);if(u&&!fr[u]){fr[u]=1;n++}}});if(n)grp.push(fr)});
+  for(var g=0;g<grp.length&&tot>CAP;g++){var fr=grp[g];for(var i=0;i<out.length;i++){var o=out[i];if(!o||!o.images||!o.images.length)continue;var keep=[],cut=0;o.images.forEach(function(u){if(fr[u])cut++;else keep.push(u)});if(cut){o.images=keep;tot-=cut;if(o._own)o._own=Math.max(0,o._own-cut)}}}}catch(e){}};
 
 /* ── 画：气泡里跳过的下标、气泡外的卡 ── */
 W._ibUvSkipM=function(m){if(!m||!Array.isArray(m.vids)||!m.vids.length)return null;var o={},n=0;m.vids.forEach(function(v){if(!v)return;for(var k=v.i;k<v.i+v.n;k++){o[k]=1;n++}});return n?o:null};
