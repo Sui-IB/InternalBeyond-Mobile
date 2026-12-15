@@ -638,6 +638,81 @@ body:not(.theme-infernal) .ws-op-text b{color:#0a1e42}
 .ws-op-detail{display:none;width:100%;margin-top:6px;padding:9px 11px;font-family:'Consolas','Courier New',monospace;font-size:0.72rem;line-height:1.65;color:var(--tx3);max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-all;background:rgba(10,16,32,0.22);border:1px solid rgba(165,188,230,0.1);border-radius:9px}
 body:not(.theme-infernal) .ws-op-detail{background:rgba(246,249,252,0.4);border-color:rgba(196,212,232,0.34);color:#33486b}
 .ws-op-card.expanded .ws-op-detail{display:block}
+/* 可读搜索卡收起时一并隐藏图片，展开时沿用原有布局。其他工具卡的图片显示方式不变。 */
+.ws-op-imgfold:not(.expanded) .ws-op-imgs{display:none}
+/* 搜索长卡就地操作（单例操作栏）：紧凑单行 —— 左「正在阅读 · 工具名」（≤340px 隐藏辅助文案，名称可省略但 data-ws-tool 保留完整名），
+   右「可读视图 / 原始结果 / 收起 ↑」按文字定宽胶囊；::before 纵向把有效触控扩到 ~44px（横向不外扩，相邻点击区不重叠） */
+.ws-sr-dock{position:fixed;left:10px;right:10px;z-index:44;display:none;align-items:center;gap:6px;padding:6px 8px;box-sizing:border-box;border-radius:13px;background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid var(--glass-line);box-shadow:0 -2px 18px rgba(25,45,80,0.14)}
+.ws-sr-dock.on{display:flex}
+.ws-sr-dock .ws-sr-dleft{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.66rem;color:var(--tx2)}
+.ws-sr-dock .ws-sr-dname{font-weight:600}
+.ws-sr-dock .ws-sr-dbtns{flex:0 0 auto;display:flex;gap:5px;align-items:center}
+.ws-sr-dock .ws-sr-dbtn{flex:none;position:relative;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--soft);color:var(--tx2);font-family:inherit;font-size:0.64rem;line-height:1.15;white-space:nowrap;border-radius:999px;padding:9px 10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ws-sr-dock .ws-sr-dbtn::before{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
+.ws-sr-dock .ws-sr-dbtn.on{color:var(--acc);border-color:rgba(var(--b1),0.55);background:rgba(var(--b1),0.12)}
+body.theme-infernal .ws-sr-dock .ws-sr-dbtn.on{background:rgba(114,168,216,0.14)}
+@media (max-width:340px){.ws-sr-dock .ws-sr-dpre{display:none}}
+/* 输入模式（软键盘弹起）时操作栏改挂真实视觉视口顶部：只换锚点，形状与三钮语义不变。
+   视觉视口连一栏都容不下（分屏/极端压缩）时整块安全隐藏：不可见、不可误触，恢复空间后自动回来。 */
+.ws-sr-dock.is-top{box-shadow:0 2px 18px rgba(25,45,80,0.18)}
+.ws-sr-dock.is-off{visibility:hidden!important;pointer-events:none!important}
+@media (max-width:340px){.ws-sr-dock.is-top .ws-sr-dleft{display:none}}
+@media (max-width:300px){.ws-sr-dock.is-top .ws-sr-dbtn{padding:8px 6px;font-size:0.6rem}}
+/* MCP 搜索工具结果可读视图（Parallel / Exa 成功回传且识别出搜索结果时，仅出现在展开区）
+   组织方式＝「按结果展开」：每条结果一行（序号＋标题＋箭头），点开才看正文；序号列宽与列间距是变量，
+   摘要区与展开正文共用同一组值，正文一级内容因此与标题文字列左边缘同位。 */
+.ws-sr-wrap{display:none;width:100%;margin-top:6px}
+.ws-op-card.expanded .ws-sr-wrap{display:block}
+.ws-sr-tabs{display:flex;gap:6px;margin-bottom:8px}
+.ws-sr-tab{border:1px solid var(--line);background:var(--soft);color:var(--tx2);font-size:0.64rem;font-family:inherit;border-radius:999px;padding:3px 11px;cursor:pointer;letter-spacing:0.03em;-webkit-tap-highlight-color:transparent}
+.ws-sr-tab.on{color:var(--acc);border-color:rgba(var(--b1),0.55);background:rgba(var(--b1),0.12)}
+body.theme-infernal .ws-sr-tab.on{background:rgba(114,168,216,0.14)}
+.ws-sr-read{font-size:0.72rem;line-height:1.7;color:var(--tx2)}/* 内容没有展示预算，这里也不开内滚动窗口，随页面滚动 */
+.ws-sr-q{font-size:0.68rem;color:var(--tx3);margin-bottom:6px;word-break:break-all}
+/* 每条结果：序号列固定宽（1. 与 10. 占同一份布局空间，标题起点不随位数抖动）＋标题列＋箭头列 */
+.ws-sr-item{--sr-idxw:1.55rem;--sr-gap:7px;--sr-pad:2px;border-bottom:1px dashed var(--line)}
+.ws-sr-item:last-child{border-bottom:none}
+.ws-sr-item>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:var(--sr-idxw) minmax(0,1fr) auto;
+  column-gap:var(--sr-gap);align-items:start;align-content:center;min-height:44px;padding:6px var(--sr-pad);box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.ws-sr-item>summary::-webkit-details-marker{display:none}
+/* 序号：普通文字「1.」「2.」（无底色/无边框/无描边），等宽数字＋右对齐让句点落在同一条竖线上 */
+.ws-sr-idx{align-self:start;text-align:right;white-space:nowrap;font-size:0.78rem;font-weight:400;line-height:1.5;color:var(--tx2);font-variant-numeric:tabular-nums}
+.ws-sr-bmain{display:block;min-width:0}
+.ws-sr-title{display:block;font-size:0.78rem;font-weight:600;color:var(--tx);line-height:1.5;word-break:break-word}
+/* 来源行：紧跟标题。收起态是灰字纯文本（不可点、无下划线、无箭头）；展开态原位换成链接色实线下划线文字＋一个小 ↗，
+   两态字号/字重/位置/行高一致，切换不跳位置。 */
+.ws-sr-host{display:block;margin-top:1px;font-size:0.64rem;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws-sr-link{color:var(--acc);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.ws-sr-link:visited{color:var(--acc)}
+.ws-sr-link:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+.ws-sr-src-t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}/* 下划线只落在域名文字上 */
+.ws-sr-src-ar{display:inline-block;margin-left:3px;font-size:0.58rem;line-height:1;opacity:0.6;text-decoration:none}/* inline-block：文本装饰不向原子行内级后代传播，箭头底下不画线 */
+.ws-sr-bchev{display:flex;align-items:center;height:calc(0.78rem * 1.5);color:var(--tx3);opacity:0.7}
+.ws-sr-bchev svg{width:13px;height:13px;display:block;transition:transform 0.25s}
+.ws-sr-item[open]>summary .ws-sr-bchev svg{transform:rotate(90deg)}
+/* 展开正文左起点＝序号列宽＋列间距（再补上 summary 的横向内边距），与标题文字列左缘同位；
+   三个值都取自 .ws-sr-item 上的变量，标题与正文不各维护一份偏移。Markdown 内部的列表/引用/代码缩进原样保留 */
+.ws-sr-body{margin:2px 0 0 calc(var(--sr-pad) + var(--sr-idxw) + var(--sr-gap));padding:0 var(--sr-pad) 6px 0}
+.ws-sr-dash{border-top:1px dashed var(--line);margin:6px 0 4px}
+/* 正文标题的字体体系：.mdr 的 h2/h3/h4 默认走 'Noto Serif SC' 衬线，与工具卡的字体风格不一致。
+   只在可读区正文容器内把字族改回 inherit（与同段正文完全同一栈），并按实际可用宽度给回可辨的字号阶梯；
+   全局 .mdr 与代码字体、链接色、引用斜体语义一律不覆盖。 */
+.ws-sr-body h2,.ws-sr-body h3,.ws-sr-body h4{font-family:inherit;font-weight:600;letter-spacing:0.01em;line-height:1.45}
+.ws-sr-body h2{font-size:1.18em}/* mdRenderHtml 的标题从 h2 起（# → h2，最多到 h4），h1 不会出现 */
+.ws-sr-body h3{font-size:1.08em}
+.ws-sr-body h4{font-size:1em}
+.ws-sr-snip{font-size:0.7rem;color:var(--tx2);line-height:1.7;margin-top:4px;word-break:break-word}
+.ws-sr-snip .ws-sr-list{margin:3px 0;padding-left:1.1em}/* 列表按行首缩进还原层级，缩进比 .mdr 默认更收，手机上三级列表仍放得下 */
+.ws-sr-snip .ws-sr-list li{margin:2px 0;line-height:1.65}
+.ws-sr-snip .ws-sr-gap{height:5px}/* 原文里的空行 → 段落之间的可见间距（不新增文字） */
+.ws-sr-cut,.ws-sr-none,.ws-sr-inc,.ws-sr-torn{font-size:0.66rem;color:var(--tx3);padding:2px 2px 2px 0}
+.ws-sr-cap{font-size:0.6rem;color:var(--tx3);margin:0 2px 6px;letter-spacing:0.03em}
+.ws-sr-raw{font-family:'Consolas','Courier New',monospace;font-size:0.68rem;line-height:1.6;color:var(--tx3);max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-all;background:rgba(10,16,32,0.22);border:1px solid rgba(165,188,230,0.1);border-radius:9px;padding:9px 10px}
+body:not(.theme-infernal) .ws-sr-raw{background:rgba(246,249,252,0.4);border-color:rgba(196,212,232,0.34);color:#33486b}
+.ws-sr-code{margin-top:6px;font-size:0.68rem;color:var(--tx2)}/* 代码直接展示：没有折叠入口 */
+.ws-sr-pre{margin:0;padding:8px 10px;border-radius:9px;border:1px solid rgba(165,188,230,0.18);background:rgba(10,16,32,0.22);color:var(--tx2);overflow-x:auto;overflow-y:auto;white-space:pre;max-width:100%;box-sizing:border-box}/* 长代码只在自身盒内横向滚动，不撑破页面 */
+body:not(.theme-infernal) .ws-sr-pre{background:rgba(246,249,252,0.45);border-color:rgba(196,212,232,0.45);color:#33486b}
+.ws-sr-pre code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.64rem;line-height:1.65}
 .ws-op-detail-actions{display:none;width:100%;margin-top:6px;gap:8px}
 .ws-op-detail-
 
@@ -8980,7 +9055,9 @@ const DOCKS={
   data:[{k:'io',t:'备份',i:'io'},{k:'tk',t:'Token',i:'usage'},{k:'sum',t:'总览',i:'sum'},{k:'note',t:'说明',i:'note'},{k:'back',t:'API',i:'api',act:'gotoapi'}]/* v49h-m：备份为默认页，总览挪至第三 */
 };
 let currentPage='profile',_sec={};
-function drawer(open){$('drawer').classList.toggle('open',open);$('drawer-scrim').classList.toggle('show',open);if(open){try{_tbUserDraw()}catch(e){}}}
+function drawer(open){$('drawer').classList.toggle('open',open);$('drawer-scrim').classList.toggle('show',open);if(open){try{_tbUserDraw()}catch(e){}}
+  if(window._wsSrdDock)window._wsSrdDock.sync();
+}
 $('menu-btn').addEventListener('click',()=>drawer(true));
 $('drawer-scrim').addEventListener('click',()=>drawer(false));
 try{IC.star='<path d="M12 3.5l2.47 5.36 5.86.62-4.36 3.98 1.2 5.77L12 16.3l-5.17 2.93 1.2-5.77-4.36-3.98 5.86-.62z"/>'}catch(e){}/* v196-p：下栏收藏夹用星星 */
@@ -10819,6 +10896,954 @@ function _mcpBrandCard(b,op,res){/* 品牌主题卡全套：待确认 / 执行�
   try{Array.prototype.forEach.call(d.querySelectorAll('.mcpb-pay'),function(aEl){aEl.addEventListener('click',function(ev){ev.stopPropagation()})})}catch(e){}/* v147-p：#4 点支付按钮不触发卡片展开 */
   if(detail)d.addEventListener('click',function(e){e.stopPropagation();d.classList.toggle('expanded')});
   return d}
+/* MCP 搜索结果可读视图（Parallel / Exa）——纯展示层：
+   只读 wsResults.response 做解析，不改写回传内容、不改动传给模型的任何文本。 */
+function _mcpSrchSafeUrl(u){/* 外部链接只放行 http/https；javascript: 等危险 scheme 不当链接 */
+  try{const p=new URL(String(u==null?'':u).trim());if(p.protocol!=='http:'&&p.protocol!=='https:')return '';return p.href}catch(e){return ''}
+}
+function _mcpSrchHost(u){try{return new URL(String(u==null?'':u)).hostname.replace(/^www\./,'')}catch(e){return ''}}
+function _mcpSrchScan(t){/* 词法扫描：收集完整顶层 JSON 文档文本＋最后完整值边界（供截断补齐）；跳过字符串/转义 */
+  const s=String(t==null?'':t);
+  let st='code',stack=[],docs=[],start=-1,lastSafe=-1;
+  for(let i=0;i<s.length;i++){
+    const c=s[i];
+    if(st==='str'){if(c==='\\'){i++;continue}if(c==='"')st='code';continue}
+    if(c==='"'){st='str';continue}
+    if(c==='{'||c==='['){if(!stack.length)start=i;stack.push(c==='{'?'}':']');continue}
+    if(c==='}'||c===']'){if(!stack.length)continue;stack.pop();if(!stack.length&&start>=0){docs.push(s.slice(start,i+1));start=-1}if(stack.length>=1)lastSafe=i+1;continue}
+    if(c===','){if(stack.length>=1)lastSafe=i;continue}
+  }
+  st='code';stack=[];
+  for(let i=0;i<lastSafe;i++){
+    const c=s[i];
+    if(st==='str'){if(c==='\\'){i++;continue}if(c==='"')st='code';continue}
+    if(c==='"'){st='str';continue}
+    if(c==='{'||c==='[')stack.push(c==='{'?'}':']');
+    else if(c==='}'||c===']')stack.pop();
+  }
+  return {docs:docs,lastSafe:lastSafe,closers:stack.reverse().join('')}
+}
+function _srchPathOf(s,target){/* 截断归属：返回 s 中 target 位置（一个字符串值的起始引号）在 JSON 结构里的路径，
+   形如 ['results',3,'excerpts',1]。只按结构扫、不读任何内容，归属判定因此不靠「文字看起来像摘要」这类猜测。
+   数组帧记下标（逗号处自增），对象帧记当前键；栈里压的是容器，不含目标值本身。 */
+  const st=[];let i=0;
+  while(i<target){
+    const c=s.charAt(i);
+    if(c===' '||c==='\t'||c==='\r'||c==='\n'){i++;continue}
+    if(c===','){const f=st[st.length-1];if(f&&f.t==='a')f.idx++;i++;continue}
+    if(c==='{'){st.push({t:'o',key:'',idx:0});i++;continue}
+    if(c==='['){st.push({t:'a',key:'',idx:0});i++;continue}
+    if(c==='}'||c===']'){st.pop();i++;continue}
+    if(c===':'){i++;continue}
+    if(c==='"'){
+      let j=i+1;
+      while(j<target){const d=s.charAt(j);if(d==='\\'){j+=2;continue}if(d==='"')break;j++}
+      let k=j+1;while(k<target&&' \t\r\n'.indexOf(s.charAt(k))>=0)k++;
+      if(s.charAt(k)===':'){const f=st[st.length-1];if(f&&f.t==='o')f.key=s.slice(i+1,j);i=k+1;continue}
+      i=j+1;continue;
+    }
+    i++;                                        /* 数字与 true/false/null：逐字符跳过即可 */
+  }
+  return st.map(function(f){return f.t==='a'?f.idx:f.key});
+}
+function _mcpSrchSalvage(t,meta){/* Parallel 回传超 12K 被 _ibCut 截断（JSON 断在字符串中），
+   且 _extract 合并多 content 块后文本含多个 JSON 文档。抢救规则：
+   ① 有完整顶层文档时取首个（优先带 results 数组的）；② 单文档被截断时在最后完整值边界补齐括号。
+   只保留字节完整的单元，不编造内容；抢救不出返回 null（调用方回退原始展示）。 */
+  const s=String(t==null?'':t).replace(/\n?…\[已截断：原文 \d+ 字符\]\s*$/,'').trim();
+  if(!/^[{[]/.test(s))return null;
+  const sc=_mcpSrchScan(s);
+  for(let pass=0;pass<2;pass++){
+    for(let i=0;i<sc.docs.length;i++){
+      let j=null;try{j=JSON.parse(sc.docs[i])}catch(e){}
+      if(j&&typeof j==='object'&&(pass===1||Array.isArray(j)||Array.isArray(j.results)))return j;
+    }
+  }
+  if(sc.lastSafe<0||!sc.closers)return null;
+  /* 切点落在字符串内部时，把已经读到的前缀闭合、再补齐未闭合的括号。
+     这段前缀是已保存的真实字节（不编造、不补字），能多救回一条是一条；补不上再退回「只保留完整值」。 */
+  const _torn=function(){
+    let end=s.length,bs=0;
+    for(let k=end-1;k>=0&&s.charAt(k)==='\\';k--)bs++;
+    if(bs%2===1)end--;                       /* 末尾是孤立反斜杠：转义被切断，丢到它之前 */
+    const st=[],MAP={'{':'}','[':']'};let q=false;
+    for(let k=0;k<end;k++){
+      const c=s.charAt(k);
+      if(q){if(c==='\\'){k++;continue}if(c==='"')q=false;continue}
+      if(c==='"'){q=true;continue}
+      if(c==='{'||c==='[')st.push(MAP[c]);
+      else if(c==='}'||c===']')st.pop();
+    }
+    if(!q)return null;                       /* 切点不在字符串里，不走这条路 */
+    /* 被截断的若是 url 字段，恢复出来的链接不可用（来源会指错），此时不做恢复 */
+    let qPos=-1;
+    for(let k=end-1;k>=0;k--){
+      if(s.charAt(k)==='"'&&!(function(){let b=0;for(let j=k-1;j>=0&&s.charAt(j)==='\\';j--)b++;return b%2}())){qPos=k;break}
+    }
+    const mKey=qPos>0?/"(\w+)"\s*:\s*$/.exec(s.slice(Math.max(0,qPos-80),qPos)):null;
+    if(mKey&&/^(url|link|href|source_url)$/i.test(mKey[1]))return null;
+    try{const j=JSON.parse(s.slice(0,end)+'"'+st.reverse().join(''));if(!j||typeof j!=='object')return null;if(meta)meta.torn={path:_srchPathOf(s,qPos)};/* 只有走到这里才算「切点在字符串里」，路径随结果一起交出去 */return j}catch(e){return null}
+  };
+  const jt=_torn();if(jt)return jt;
+  try{const j=JSON.parse(s.slice(0,sc.lastSafe)+sc.closers);return (j&&typeof j==='object')?j:null}catch(e){return null}
+}
+function _mcpSrchUnwrap(t,meta){/* JSON 提取：整串 → 围栏块 → 首个括号块；双层编码的字符串再解一层；
+   均失败走截断/多文档抢救（_mcpSrchSalvage）；不做全局反斜杠/换行替换（不伪造 JSON） */
+  let s=String(t==null?'':t).trim();if(!s)return null;
+  s=s.replace(/^```[a-zA-Z]*\s*/,'').replace(/```\s*$/,'').trim();
+  let j=null;
+  try{j=JSON.parse(s)}catch(e){
+    const fb=s.match(/```(?:json)?\s*([\s\S]*?)```/i);if(fb){try{j=JSON.parse(fb[1].trim())}catch(eF){}}
+    if(j==null){const mJ=s.match(/\{[\s\S]*\}|\[[\s\S]*\]/);if(mJ){try{j=JSON.parse(mJ[0])}catch(e2){}}}
+  }
+  for(let d=0;d<2&&typeof j==='string';d++){try{j=JSON.parse(j)}catch(e3){break}}
+  if(j==null){const _sv5=_mcpSrchSalvage(s,meta);if(_sv5!==null)j=_sv5}
+  return (j&&typeof j==='object')?j:null
+}
+function _mcpSrchCodeLineM(s){/* 保守的代码行判定（只认明确信号，避免误伤自然语言）：
+   注释标记、强代码关键字、控制流关键字跟 ( 、标识符紧邻 ( 且行内还有 ; = { 等代码信号、
+   孤立闭合符行、以 ; } 收行、以 { 收行且带 ( 或 = 。裸调用开头（如
+   「Array.from() is a static method」这类技术说明）与行尾单个 { 不再误判。
+   判定对象是保留 Markdown 的原始行（行内代码/链接不再预先剥离）。
+   关键字开头还须同时带语句级信号（以 ; { } 收行、含赋值、或 return/throw 后跟裸标识符），
+   否则「return 的值是空」「if (用户已登录) 则显示首页」这类说明性正文会被误删。 */
+  const t=String(s||'').trim();
+  if(!t)return false;
+  /* Markdown 标题（含 {#anchor}）与列表项不是代码——真实回传里「## Why Composition API? {#…}」
+     会因行尾 } 被误判成代码行。误判会让正文被折进代码框，所以先排除。 */
+  if(/^#{1,6}\s/.test(t))return false;
+  if(/^([*+-]|\d+\.)\s+\S/.test(t))return false;
+  if(/^(\/\/|\/\*|\*\/)/.test(t))return true;
+  if(/^(const|let|var|function|return|import|export|throw|await|async)\b/.test(t)&&(/[;{}]\s*$/.test(t)||/=[^=]/.test(t)||/^(return|throw)\s+[A-Za-z_$][\w$.]*\s*$/.test(t)))return true;
+  if(/^(if|for|while|switch|try|catch|finally)\s*\(/.test(t)&&/[;{}()]\s*$/.test(t))return true;
+  if(/^[A-Za-z_$][\w$.]*\(/.test(t)&&/[;={]/.test(t))return true;
+  if(/^[\]\}\);,]+\s*$/.test(t))return true;
+  if(/;\s*$/.test(t)&&!/&[a-zA-Z#][a-zA-Z0-9#]*;\s*$/.test(t))return true;   /* 分号收行（HTML 实体以 ; 结尾不误伤） */
+  if(/\}\s*$/.test(t))return true;
+  if(/\{\s*$/.test(t)&&/[=(]/.test(t))return true;                          /* 左花收行且带 ( 或 = —— 函数体/块头 */
+  return false
+}
+function _srchFenceOf(ln){/* 围栏行解析——去行首空白后连续 ≥3 个同类字符才算围栏，返回 {ch,num,info}。
+   反引号围栏的 info 里若再含反引号（行内代码 ```a``` 之类）不认，避免把正文当围栏。
+   `~~~` 与 ``` 不是同一个结束标记（ch 不同则永不互相闭合）。 */
+  const s=String(ln==null?'':ln).replace(/^[ \t]+/,'');
+  const ch=s.charAt(0);
+  if(ch!=='`'&&ch!=='~')return null;
+  let n=0;while(n<s.length&&s.charAt(n)===ch)n++;
+  if(n<3)return null;
+  const info=s.slice(n).replace(/^[ \t]+/,'').replace(/[ \t]+$/,'');
+  if(ch==='`'&&info.indexOf('`')>=0)return null;
+  return {ch:ch,num:n,info:info}
+}
+function _srchTagView(ln){/* 识别用规范化视图——只压掉标签内部空白（`< div  @ click = "x" >` → `<div @click="x">`）。
+   仅用于判断「是不是结构化 HTML」，绝不写回原文、绝不参与展示。 */
+  return String(ln==null?'':ln)
+    .replace(/<[ \t]+/g,'<')
+    .replace(/<\/[ \t]+/g,'</')
+    .replace(/[ \t]*=[ \t]*/g,'=')
+    .replace(/[ \t]+>/g,'>')
+}
+function _srchTagInit(ln){/* 该行是否为代码式标签行（规范化后以 < 或 </ 起首且紧跟标签名） */
+  const t=_srchTagView(ln).replace(/^[ \t]+/,'');
+  if(t.charAt(0)!=='<')return false;
+  let k=1;if(t.charAt(1)==='/')k=2;
+  return /[A-Za-z0-9]/.test(t.charAt(k)||'')
+}
+function _srchTagsPaired(lines){/* 严格栈配对——必须全部闭合且至少有一对开闭，才算可信 HTML 片段。
+   只有开标签、只有文字、或错配嵌套一律返回 false（宁可当正文，不误折叠）。 */
+  const VOID={area:1,base:1,br:1,col:1,embed:1,hr:1,img:1,input:1,link:1,meta:1,param:1,source:1,track:1,wbr:1};
+  const st=[];let pairs=0;
+  for(let li=0;li<lines.length;li++){
+    const s=_srchTagView(lines[li]);
+    let i=0;
+    for(;;){
+      const a=s.indexOf('<',i);if(a<0)break;
+      const b=s.indexOf('>',a+1);if(b<0)break;
+      const inner=s.slice(a+1,b);i=b+1;
+      if(!inner)continue;
+      const c0=inner.charAt(0);
+      if(c0==='!'||c0==='?')continue;
+      const closing=(c0==='/');
+      let p=closing?1:0,nm='';
+      while(p<inner.length&&/[A-Za-z0-9-]/.test(inner.charAt(p))){nm+=inner.charAt(p);p++}
+      if(!nm)continue;
+      nm=nm.toLowerCase();
+      if(closing){if(!st.length||st[st.length-1]!==nm)return false;st.pop();pairs++}
+      else if(inner.charAt(inner.length-1)!=='/'&&!VOID[nm])st.push(nm);
+    }
+  }
+  return st.length===0&&pairs>0
+}
+function _srchHtmlGroup(lines,i){/* ≥3 行连续（不被空行打断）且开闭配对可信的 HTML 组；返回 {end} 或 null。
+   单行、两行一律不折叠；只有开标签的「标签清单式正文」因配对失败也保持正文。 */
+  if(!_srchTagInit(lines[i]))return null;
+  const GROUP_MAX=40;
+  let j=i;
+  while(j<lines.length&&(j-i)<GROUP_MAX&&lines[j].trim()&&_srchTagInit(lines[j]))j++;
+  if(j-i<3)return null;
+  if(!_srchTagsPaired(lines.slice(i,j)))return null;
+  /* 行尾带自然语言说明的组不算「独立代码式行」——最后一个 > 之后仍有非空白文本即拒绝，
+     避免「<div> 这一节先介绍…」这类带解释的正文被折成代码。只看结构、不设字符阈值，也不碰 _srchTagInit。 */
+  for(let k=i;k<j;k++){
+    const sv=_srchTagView(lines[k]),lb=sv.lastIndexOf('>');
+    if(lb>=0&&sv.slice(lb+1).trim()!=='')return null
+  }
+  return {end:j}
+}
+function _srchFenceFor(body){/* 为代码块挑一个不会被内容行误闭合的围栏标记；都不行则返回 null（该块按省略处理） */
+  const cands=['```','~~~','````','~~~~'];
+  for(let ci=0;ci<cands.length;ci++){
+    const f=cands[ci],ch=f.charAt(0),need=f.length;let ok=true;
+    for(let i=0;i<body.length;i++){
+      const s=String(body[i]).replace(/^[ \t]+/,'');
+      if(s.charAt(0)!==ch)continue;
+      let n=0;while(n<s.length&&s.charAt(n)===ch)n++;
+      if(n>=need){ok=false;break}
+    }
+    if(ok)return f
+  }
+  return null
+}
+function _srchLooksCode(body){/* 仅用于「未闭合围栏」——body 是否像代码。
+   闭合围栏与成组 HTML 不走这里（它们的结构已可信）；判据只复用既有两把尺子：
+   _mcpSrchCodeLineM（语句级代码行）与 _srchTagInit（含空格化标签行），再补一个「符号起首 / 箭头」。
+   要求「代码行数过半」才认，宁可当正文；不引入新语法体系，也不以「含中文」为排除条件。 */
+  let nb=0,hit=0;
+  for(let i=0;i<body.length;i++){
+    const t=String(body[i]==null?"":body[i]).trim();
+    if(!t)continue;
+    nb++;
+    if(_mcpSrchCodeLineM(t)||_srchTagInit(t)||/^[)\]}]|=>/.test(t))hit++;
+  }
+  return nb>0&&hit*2>nb
+}
+function _srchTitleNorm(s){/* 标题只做空白规范化（连续空白折成一个空格、去首尾），不截断、不加省略号——
+   _ibCut 那类「…[已截断：原文 N 字符]」是给正文/回传用的技术标记，放进标题会变成标题的一部分。
+   完整标题交给 .ws-sr-title 的 word-break 换行显示；查询词也走这里，空白口径保持一致。 */
+  return String(s==null?'':s).replace(/\s+/g,' ').trim()
+}
+function _mcpSrchSnippet(t){/* 摘要展示整理（只影响可读视图文本；wsResults.response 与原始结果视图永不参与）。
+   Markdown 原文保留，交卡片层用 mdRenderHtml 安全渲染，不在此做行内剥离。
+   代码不删除、不折叠：围栏（``` / ~~~，互不混用结束标记）与 ≥3 行成组且开闭配对可信的
+   HTML 片段都作为独立代码片段交给卡片直显；连续裸代码行也成块保留，空行原样留在块内。
+   可读视图没有展示预算——工具卡保存了多少可识别内容就展示多少（正文、代码、块数都不设上限）。
+   缺结束标记只标「片段可能不完整」，不补造任何文本。
+   仍负责剔除整行没有内容的噪声：表格单元格围栏残留、base64 残片、围栏外的裸语言词。 */
+  const LANG_RE=/^(js|javascript|ts|typescript|jsx|tsx|css|html|xml|json|json5|py|python|bash|sh|zsh|shell|java|kt|c|cc|cpp|c\+\+|cs|go|rust|php|rb|ruby|swift|sql|yaml|yml|toml|ini|diff|md|markdown|text|txt)$/i;
+  /* 表格单元格围栏残留——整行只有围栏标记与管道（无语言、无内容），Vue 2 文档 |``` … ``` | 形态 */
+  const PIPE_FENCE_RE=/^\s*\|?\s*```[a-zA-Z0-9_+-]*\s*\|?\s*$/;
+  /* 整行二进制残片——base64 填充尾＋右括号（Parallel 摘录从数据 URI 中部切入产生） */
+  const B64_TAIL_RE=/^[A-Za-z0-9+/]{6,}={1,2}\)$/;
+  /* 用来区分「来源本身全空白」与「有效内容」 */
+  const _txt=function(x){return String(x==null?'':x).trim()!==''};
+  const lines=String(t==null?'':t).replace(/\r\n?/g,'\n').split('\n');
+  /* ① 切 token：正文行 / 代码块（围栏、成组 HTML、连续裸代码行）。代码行原文进 body，一格空白都不改。 */
+  const toks=[];
+  let run=null;                                     /* 连续的裸代码行缓冲 */
+  const pushCode=function(lang,body,inc){toks.push({k:'c',lang:lang,body:body,inc:inc})};
+  const flushRun=function(){
+    if(!run)return;
+    const b=run.body.slice();run=null;
+    while(b.length&&!b[b.length-1].trim())b.pop();  /* 尾部空行不进代码块 */
+    if(b.some(_txt))pushCode('',b,false);
+  };
+  for(let i=0;i<lines.length;i++){
+    const ln=lines[i];
+    if(PIPE_FENCE_RE.test(ln)&&ln.indexOf('|')>=0){flushRun();continue}
+    const fo=_srchFenceOf(ln);
+    if(fo){
+      flushRun();
+      let j=i+1,body=[],closed=false;
+      for(;j<lines.length;j++){
+        const fj=_srchFenceOf(lines[j]);
+        if(fj&&fj.ch===fo.ch&&fj.num>=fo.num&&!fj.info){closed=true;break}
+        body.push(lines[j]);
+      }
+      if(!closed&&!_srchLooksCode(body)){continue}  /* 未闭合且不像代码：按正文处理，不吞中文说明 */
+      pushCode((fo.info||'').toLowerCase(),body,!closed);
+      i=closed?j:lines.length;
+      continue
+    }
+    const txt=ln.trim();
+    /* 空行：代码块内部原样留在块内；正文里的空行作为段落分隔留在输出流中 */
+    if(!txt){if(run)run.body.push('');else toks.push({k:'p',v:''});continue}
+    if(B64_TAIL_RE.test(txt)){flushRun();continue}
+    /* 裸语言标记＋下一个非空行是围栏开始 → 围栏外的格式残留 */
+    if(LANG_RE.test(txt)){
+      let nxt='';
+      for(let j=i+1;j<lines.length;j++){if(lines[j].trim()){nxt=lines[j].trim();break}}
+      const fn=nxt?_srchFenceOf(nxt):null;
+      if(fn&&!fn.info){flushRun();continue}
+    }
+    const hg=_srchHtmlGroup(lines,i);
+    if(hg){flushRun();pushCode('html',lines.slice(i,hg.end),false);i=hg.end-1;continue}
+    if(_mcpSrchCodeLineM(txt)){if(!run)run={body:[]};run.body.push(ln);continue}
+    flushRun();
+    toks.push({k:'p',v:ln.replace(/[ \t]+$/,'')});   /* 保留行首缩进——列表层级靠它还原，识别仍用 trim 后的文本 */
+  }
+  flushRun();
+  /* ② 拼装：正文原样输出；代码块重新包上围栏，卡片层据此按代码直显（不再有折叠入口），不做任何裁切 */
+  const out=[];
+  for(let ti=0;ti<toks.length;ti++){
+    const tk=toks[ti];
+    if(tk.k==='p'){out.push(tk.v);continue}
+    /* 首尾空行只是排版噪声，不占行数也不影响内容；中间空行原样保留 */
+    const body=tk.body.slice();
+    while(body.length&&!body[0].trim())body.shift();
+    while(body.length&&!body[body.length-1].trim())body.pop();
+    if(!body.length)continue;                       /* 全空白围栏不生成空代码块 */
+    const fence=_srchFenceFor(body);
+    if(!fence){                                     /* 挑不出安全围栏：退回正文展示，绝不丢弃 */
+      for(let bi=0;bi<body.length;bi++){const bv=body[bi].trim();if(bv)out.push(bv)}
+      continue
+    }
+    out.push(fence+(tk.inc?'^':'')+(tk.lang||'')+'\n'+body.join('\n')+'\n'+fence);
+  }
+  /* 首尾空行只是排版噪声（段落间距由卡片层负责），中间空行原样交给卡片 */
+  while(out.length&&!out[0].trim())out.shift();
+  while(out.length&&!out[out.length-1].trim())out.pop();
+  return out.join('\n')
+}
+function _mcpSearchParse(txt){/* 搜索结果识别：results 数组（或顶层数组）且条目带 title/url 才认；
+   认不出返回 null，调用方保持原始展示。菜单/订单/地图等非搜索 JSON 不在此认。 */
+  const meta={};                                     /* 只在本函数内流转的展示层元数据，不进 entries、不进保存协议 */
+  const j=_mcpSrchUnwrap(txt,meta);if(!j)return null;
+  const lvls=[];let cur=j;
+  for(let dp=0;dp<4;dp++){
+    if(!cur||typeof cur!=='object'||Array.isArray(cur))break;
+    lvls.push(cur);
+    const nx=(cur.data!==undefined&&cur.data!==null)?cur.data:((cur.result!==undefined&&cur.result!==null)?cur.result:undefined);
+    if(!nx||typeof nx!=='object')break;cur=nx;
+  }
+  let arr=Array.isArray(j)?j:null;
+  for(let li=lvls.length-1;li>=0&&!arr;li--){if(Array.isArray(lvls[li].results))arr=lvls[li].results}
+  if(!arr||!arr.length)return null;
+  /* 截断归属：以下三条同时成立才谈得上「这一条摘要被截断了」——
+     ① 抢救走的是「切点在字符串里」那条路（meta.torn 只在 _torn 成功时才有）；
+     ② 该字段是解析器真正会读的摘要字段（excerpts 数组项，或 snippet／summary／text／description）；
+     ③ 路径上的结果数组与被采纳的 arr 是同一个对象，且该条在 arr 里的下标就是这里记的下标。
+     整卡被截断但落点不在摘要字段（标题、url、publish_date…）时这里留空，调用方只剩整卡级提示。 */
+  let torn=null;
+  (function(){
+    const p=meta.torn&&meta.torn.path;if(!p||!p.length)return;
+    const n=p.length,SARR={excerpts:1},SSTR={snippet:1,summary:1,text:1,description:1};
+    let field='',arrIdx=-1,rawPos=-1;
+    if(n>=3&&typeof p[n-1]==='number'&&typeof p[n-2]==='string'&&SARR[p[n-2]]&&typeof p[n-3]==='number'){field=p[n-2];arrIdx=p[n-1];rawPos=n-3}
+    else if(n>=2&&typeof p[n-1]==='string'&&SSTR[p[n-1]]&&typeof p[n-2]==='number'){field=p[n-1];rawPos=n-2}
+    if(rawPos<0)return;
+    let node=j;
+    for(let k=0;k<rawPos;k++){if(node==null||typeof node!=='object')return;node=node[p[k]]}
+    if(node!==arr)return;                            /* 路径指的不是被采纳的那个结果数组：不猜 */
+    torn={rawIdx:p[rawPos],field:field,arrIdx:arrIdx};
+  })();
+  const items=[];
+  for(let i=0;i<arr.length;i++){
+    const r=arr[i];if(!r||typeof r!=='object'||Array.isArray(r))continue;
+    const title=(typeof r.title==='string')?r.title.trim():'';
+    const url=(typeof r.url==='string')?r.url.trim():'';
+    if(!title&&!url)continue;
+    const snips=[];
+    const _seen={};
+    const _tornHere=!!(torn&&torn.rawIdx===i);
+    let _tornIn=-1;                                /* 被截断字段真正落到 snips 的哪一段；没落进去就留空 */
+    const _push6=function(x,isTorn){/* 不再限制每条的摘录条数；同一段内容重复出现只收一次 */
+      if(typeof x!=='string'||!x.trim())return;
+      const key=x.trim();if(_seen[key])return;_seen[key]=1;
+      const _s6=_mcpSrchSnippet(x);if(!_s6)return;
+      snips.push(_s6);
+      if(isTorn)_tornIn=snips.length-1;            /* 去重或整理后没进展示，就不标 */
+    };
+    if(Array.isArray(r.excerpts))r.excerpts.forEach(function(x,ai){_push6(x,_tornHere&&torn.field==='excerpts'&&ai===torn.arrIdx)});
+    ['snippet','summary','text','description'].forEach(function(k){_push6(r[k],_tornHere&&torn.field===k)});
+    items.push({title:_srchTitleNorm(title),url:url,snips:snips,cut:_tornIn});
+  }
+  if(!items.length)return null;
+  return {query:(typeof j.query==='string')?j.query.trim():'',items:items}
+}
+function _mcpSrchTextParse(txt){/* Exa web_search_exa 文本回传的受控解析（展示层）。
+   官方骨架（exa-mcp-server src/tools/webSearch.ts 现行源码）：每条结果输出 Title:／URL:／Published:／Author:
+   四行，正文 Highlights:（数组按 \n 拼接）或 Text: 二选一；多条结果之间用 "\n\n---\n\n" 连接。
+   分条判据（防正文误分）：独立 --- 行（整行只有三个连字符、不在代码围栏内、前一行是空行）之后
+   首个非空行是 Title: 行、且再下一个非空行是 http(s) 的 URL: 行 —— 三条同时成立才开新条目。
+   正文里的 Markdown 分隔线、围栏内的伪分隔符与伪 Title:／URL:、以及无分隔符的伪条目都不分条；
+   URL 非 http(s) 的候选块不算条目，也不并入上一条正文（不合并不同来源的正文）。
+   已知歧义：正文里同时出现独立 --- 行且其后紧跟 Title:／URL: 时与真实条目边界不可区分（官方格式使然），
+   按官方格式视为新条目；围栏未闭合（截断）时其后一律不分条。
+   归一化为 _mcpSearchParse 同构条目（Published／Author 两行只用于切分头区，不解析、不展示）；
+   认不出返回 null，调用方保持原始卡片。 */
+  let s=String(txt==null?'':txt);
+  if(!s)return null;
+  s=s.replace(/\n?…\[已截断：原文 \d+ 字符\]\s*$/,'');/* 12K 截断标记是本机注记，不进可读视图 */
+  const lines=s.replace(/\r\n?/g,'\n').split('\n');
+  const N=lines.length;
+  /* ① 围栏状态：``` ／ ~~~ 围栏内的 --- 与 Title:／URL: 一律不算结构。
+     围栏行判定复用 _srchFenceOf，与 _mcpSrchSplit 的正文分段同一套语义：
+     反引号围栏 info 里再含反引号（行内代码 ```a``` 之类）不算围栏行；结束行须同字符、不短于开始行、且无 info。 */
+  const inF=new Array(N);let fo=null;
+  for(let i=0;i<N;i++){
+    const f=_srchFenceOf(lines[i]);
+    if(!fo){inF[i]=!!f;if(f)fo=f;continue}
+    inF[i]=true;
+    if(f&&f.ch===fo.ch&&f.num>=fo.num&&!f.info)fo=null;
+  }
+  /* ② 候选条目头：Title: 行＋紧随的非空 URL: 行；ok 表示该 URL 通过 http(s) 白名单 */
+  const hdr=function(i){
+    if(i<0||i>=N||inF[i])return null;
+    const mt=/^Title:\s*(.*)$/.exec(lines[i].trim());
+    if(!mt)return null;
+    for(let j=i+1;j<N;j++){
+      const t=lines[j].trim();
+      if(!t)continue;
+      const mu=/^URL:\s*(\S+)/.exec(t);
+      if(!mu)return null;
+      const u=mu[1].trim();
+      return {title:mt[1].trim(),ui:j,url:u,ok:/^https?:\/\//i.test(u)};
+    }
+    return null;
+  };
+  /* ③ 结构点：首个可靠条目头开块；之后只在「空行＋独立 --- 行＋紧随候选头」处分条；
+     URL 非法的候选头只作收口屏障（cut），不当条目、也不让它的正文并入上一条 */
+  const ev=[];
+  for(let i=1;i<N;i++){
+    if(inF[i]||lines[i].trim()!=='---'||lines[i-1].trim()!=='')continue;
+    let j=i+1;while(j<N&&!lines[j].trim())j++;
+    const h=hdr(j);
+    if(h)ev.push({i:j,kind:h.ok?'open':'cut',sep:i});
+  }
+  for(let i=0;i<N;i++){const h=hdr(i);if(h&&h.ok){ev.push({i:i,kind:'open'});break}}
+  ev.sort((a,b)=>a.i-b.i);
+  const evs=[];
+  for(let e=0;e<ev.length;e++){if(e&&ev[e].i===ev[e-1].i)continue;evs.push(ev[e])}
+  const items=[];
+  for(let e=0;e<evs.length;e++){
+    if(evs[e].kind!=='open')continue;
+    const st=evs[e].i,end=(e+1<evs.length)?(evs[e+1].sep===undefined?evs[e+1].i:evs[e+1].sep):N;/* 上界止于分隔行本身，不含分隔行与空行 */
+    const h=hdr(st);if(!h||!h.ok)continue;
+    /* ④ 头区字段：Published／Author 可缺、可无顺序，遇 Highlights:／Text: 或未知行即止（不猜字段） */
+    let bi=-1,bSame='';
+    for(let k=h.ui+1;k<end;k++){
+      const t=lines[k].trim();if(!t)continue;
+      let m;
+      if((m=/^Highlights:\s*(.*)$/.exec(t))){bi=k;bSame=m[1];break}
+      if((m=/^Text:\s*(.*)$/.exec(t))){bi=k;bSame=m[1];break}
+      if(!/^(Published|Author):/.test(t))break;      /* 头区只有这两行；其余行即正文开始，不猜字段 */
+    }
+    /* ⑤ 正文：Highlights 体或 Text 体，上界止于下一结构点（不跨条），原样交给摘要整理函数 */
+    const body=[];
+    if(bi>=0){
+      if(bSame)body.push(bSame);
+      for(let k=bi+1;k<end;k++)body.push(lines[k]);
+    }
+    const snips=[];
+    const bodyText=body.join('\n');
+    if(bodyText.trim()){const _s10=_mcpSrchSnippet(bodyText);if(_s10)snips.push(_s10)}
+    const tt=(h.title&&h.title!=='N/A')?h.title:'';/* 官方缺标题时输出 N/A，不当标题展示 */
+    items.push({title:_srchTitleNorm(tt),url:h.url,snips:snips});
+  }
+  if(!items.length)return null;
+  return {query:'',items:items}
+}
+function _mcpSrchQueryOf(op,srch){/* 查询词以工具实参里真实存在的字段为准（query 字符串或 Parallel 真实的 search_queries 数组首元素），
+   回传顶层 query 兜底；都取不到返回空（不显示） */
+  let q='';
+  if(op&&op.args){try{const a=JSON.parse(op.args);if(a&&typeof a==='object'&&!Array.isArray(a)){
+    if(typeof a.query==='string')q=a.query.trim();
+    else if(Array.isArray(a.search_queries)&&typeof a.search_queries[0]==='string')q=a.search_queries[0].trim();
+  }}catch(e){}}
+  if(!q)q=(srch&&srch.query)||'';
+  return _srchTitleNorm(String(q||''))
+}
+function _mcpSrchSplit(s){/* 把摘要串切成有序片段（正文 / 代码），供卡片逐段渲染。
+   代码片段带 inc＝来源片段缺结束围栏（渲染层据此标注「片段可能不完整」）。
+   未闭合围栏也照切，绝不补造结束标记；片段内容不做任何长度裁切。 */
+  const lines=String(s==null?'':s).split('\n');
+  const segs=[];let buf=[];
+  const flush=function(){if(!buf.length)return;const t=buf.join('\n');buf=[];if(t.trim())segs.push({t:'p',s:t})};
+  for(let i=0;i<lines.length;i++){
+    const fo=_srchFenceOf(lines[i]);
+    if(!fo){buf.push(lines[i]);continue}
+    flush();
+    let j=i+1,body=[],closed=false;
+    for(;j<lines.length;j++){
+      const fj=_srchFenceOf(lines[j]);
+      if(fj&&fj.ch===fo.ch&&fj.num>=fo.num&&!fj.info){closed=true;break}
+      body.push(lines[j]);
+    }
+    segs.push({t:'c',s:body.join('\n'),inc:!closed||(!!fo.info&&fo.info.charAt(0)==='^')});
+    i=closed?j:lines.length;
+  }
+  flush();
+  return segs
+}
+function _srchCodeBlock(g){/* 代码直接展示：没有独立的折叠入口，点开结果就看到完整代码。
+   代码一律 textContent，不拼可执行 HTML；长行只在 .ws-sr-pre 自己盒内横向滚动，不撑破页面。 */
+  const box=document.createElement('div');box.className='ws-sr-code';
+  const pre=document.createElement('pre');pre.className='ws-sr-pre';
+  const code=document.createElement('code');code.textContent=g.s;
+  pre.appendChild(code);box.appendChild(pre);
+  if(g.inc){const n=document.createElement('div');n.className='ws-sr-inc';n.textContent='片段可能不完整';box.appendChild(n)}/* 缺结束标记只说事实，不补造文本 */
+  return box
+}
+function _srchMdNoEmptyCode(h){/* 只抹掉本卡片输出里的空行内代码框：Exa 抽取会把 `<script setup>` 这类尖括号文字
+   整段吞掉，只留一对反引号（真实回传实证）；.md-il 有边框和内边距，空内容会变成一个误导性的空白框。
+   改的是 mdRenderHtml 交出来的串，全局渲染器与全局 Markdown 样式都不动；
+   被吞掉的文字在回传里已经不存在，「原始结果」里同样看不到，因此不做任何补字。 */
+  return String(h).replace(/<code class="md-il">\s*<\/code>/g,'')
+}
+function _srchMdInline(t){/* 列表项文字：复用全站 inline 渲染（链接/加粗/行内代码），剥掉它包的外层 <p> */
+  const s=String(t==null?'':t);
+  let h=_srchMdNoEmptyCode(mdRenderHtml(s,false));/* 渲染器抛错就让它冒到卡片层统一回退纯文本，不在这里重复兜底 */
+  h=String(h).replace(/^\s*<p>/,'').replace(/<\/p>\s*$/,'');
+  if(/<\/?(ul|ol|li|p|table|h[1-4]|blockquote|hr|pre)\b/i.test(h))return esc(s);/* 意外出块级结构：退回纯文本，不嵌套坏结构 */
+  return h
+}
+function _srchMdListHtml(run){/* run：[{indent,ordered,text}] → 嵌套 ul/ol 的 HTML 串（层级由缩进大小决定）
+   每一层帧都记 holder＝该层列表所在的那个数组（root.lists，或某个列表项的 lists）。
+   同层切换 ul/ol 时新列表必须挂回 holder。列表对象只有 {tag,items}、没有 lists，
+   挂到「上一层的列表对象」上既不进 items 也不进 root.lists，render() 永远读不到——
+   顶层切换恰好落在 root 上，所以只有嵌套层级会露馅；补一个空 lists 只会把报错换成静默丢条目。 */
+  const root={tag:'',items:[],lists:[]};
+  const frames=[{indent:-1,tag:'',node:root,holder:root.lists}];
+  for(let i=0;i<run.length;i++){
+    const it=run[i],tag=it.ordered?'ol':'ul';
+    while(frames.length>1&&it.indent<frames[frames.length-1].indent)frames.pop();
+    let f=frames[frames.length-1];
+    if(it.indent>f.indent){
+      const list={tag:tag,items:[]};
+      /* 更深 → 挂到上一个条目下；摘录从更深缩进切入（本层还没有条目）→ 挂到本层所在的容器，就地开列表 */
+      const holder=f.node.items.length?f.node.items[f.node.items.length-1].lists:f.holder;
+      holder.push(list);
+      f={indent:it.indent,tag:tag,node:list,holder:holder};frames.push(f);
+    }else if(f.tag!==tag){
+      const list={tag:tag,items:[]};
+      f.holder.push(list);                                                         /* 同层换类型 → 同一容器里的兄弟列表 */
+      f={indent:it.indent,tag:tag,node:list,holder:f.holder};frames[frames.length-1]=f;
+    }
+    f.node.items.push({text:it.text,lists:[]});
+  }
+  const render=function(l){
+    let h='<'+l.tag+' class="ws-sr-list">';
+    for(let i=0;i<l.items.length;i++){
+      h+='<li>'+_srchMdInline(l.items[i].text);
+      for(let k=0;k<l.items[i].lists.length;k++)h+=render(l.items[i].lists[k]);
+      h+='</li>';
+    }
+    return h+'</'+l.tag+'>'
+  };
+  let out='';
+  for(let i=0;i<root.lists.length;i++)out+=render(root.lists[i]);
+  return out
+}
+function _srchMdBody(t){/* 正文片段 → HTML：空行分块，块内列表按缩进嵌套，其余整段交 mdRenderHtml */
+  const parts=String(t==null?'':t).split(/\n[ \t]*\n+/);
+  const LIST_LINE=/^(\s*)([-*+]|\d+[.)])[ \t]+/;
+  let out='',first=true;
+  for(let pi=0;pi<parts.length;pi++){
+    const b=parts[pi];
+    if(!b.trim())continue;
+    if(!first)out+='<div class="ws-sr-gap" aria-hidden="true"></div>';/* 原文空行 → 段落间距 */
+    first=false;
+    const lines=b.split('\n');
+    let i=0;
+    while(i<lines.length){
+      if(LIST_LINE.test(lines[i])){
+        const run=[];
+        while(i<lines.length){
+          const mm=/^(\s*)([-*+]|\d+[.)])[ \t]+([\s\S]*)$/.exec(lines[i]);
+          if(!mm)break;
+          run.push({indent:mm[1].replace(/\t/g,'  ').length,ordered:/\d/.test(mm[2]),text:mm[3]});
+          i++;
+        }
+        out+=_srchMdListHtml(run);
+        continue;
+      }
+      let j=i;
+      while(j<lines.length&&!LIST_LINE.test(lines[j]))j++;
+      const chunk=lines.slice(i,j).join('\n');
+      if(chunk.trim()){
+        out+=_srchMdNoEmptyCode(mdRenderHtml(chunk,false));/* 抛错冒到卡片层回退纯文本（单点兜底，不重复） */
+      }
+      i=j;
+    }
+  }
+  return out
+}
+/* ── 搜索长卡的定位：卡顶相对 #cv-msgs 顶的偏移（负数＝卡头已滚到阅读区上方＝正在读卡片中段）。
+   防离屏与续读共用这两个函数，切换视图时只调用 _wsSrchPlace() 一次，不开第二条滚动通道。 */
+function _wsSrchRelTop(card){
+  var h=document.getElementById('cv-msgs');
+  if(!h||!h.isConnected||!card||!card.isConnected||!h.contains(card))return null;
+  return card.getBoundingClientRect().top-h.getBoundingClientRect().top
+}
+/* wantRel 为数字＝把卡顶放回该相对位置（续读）；为 null＝只做防离屏：新视图起点仍在阅读区就不动，
+   已滚出才按收起时的同一公式把卡头带回。夹取后卡片整体落出阅读区（记录来自更高的旧布局）同样退回兜底。 */
+function _wsSrchPlace(card,wantRel){
+  var h=document.getElementById('cv-msgs');
+  if(!h||!h.isConnected||!card||!card.isConnected||!h.contains(card))return;
+  var hr=h.getBoundingClientRect(),max=h.scrollHeight-h.clientHeight;
+  function rel(){return card.getBoundingClientRect().top-hr.top}
+  function put(r){h.scrollTop=Math.max(0,Math.min(h.scrollTop+rel()-r,max))}
+  if(wantRel!==null){
+    put(wantRel);
+    var r=card.getBoundingClientRect();
+    if(r.top<hr.bottom&&r.bottom>hr.top)return;/* 夹取后仍看得见：不再做第二次修正 */
+  }
+  var pr=card.querySelector('.ws-sr-read'),pw=card.querySelector('.ws-sr-rawpane');
+  var pane=(pr&&pr.style.display!=='none')?pr:((pw&&pw.style.display!=='none')?pw:null);
+  if(!pane||pane.getBoundingClientRect().top>=hr.top)return;
+  put((parseFloat(getComputedStyle(h).paddingTop)||0)-8);
+}
+function _mcpSrchCardM(rawDetail,srch,q,respTxt){/* 展开区：按结果展开的可读视图 ＋ 原始结果切换；全部 DOM 拼装，不可信文本一律 textContent。
+   respTxt＝工具卡实际保存的 res.response（不含参数）：12K 截断提示只认它，不从拼了参数的 rawDetail 里匹配。
+   编号只用本卡内的顺序（i+1）：每张工具卡各自 1…N，不从上一张卡接续，同一张卡内也不因来源域名重置。 */
+  const box=document.createElement('div');box.className='ws-sr-wrap';
+  /* 点击边界画在可读区根上：结果标题、正文、来源链接、切换钮的点击到此为止，
+     不再冒泡到工具卡根节点去切换 expanded（点开某条结果不会把整张卡关掉）。 */
+  box.addEventListener('click',function(ev){ev.stopPropagation()});
+  const tabs=document.createElement('div');tabs.className='ws-sr-tabs';
+  const bR=document.createElement('button');bR.type='button';bR.className='ws-sr-tab on';bR.textContent='可读视图';
+  const bW=document.createElement('button');bW.type='button';bW.className='ws-sr-tab';bW.textContent='原始结果';
+  tabs.appendChild(bR);tabs.appendChild(bW);box.appendChild(tabs);
+  const paneR=document.createElement('div');paneR.className='ws-sr-read';
+  if(q){const ql=document.createElement('div');ql.className='ws-sr-q';ql.textContent='查询：'+q;paneR.appendChild(ql)}
+  const shown=srch.items;/* 不再限制可读条数，保存了多少条就展示多少条 */
+  shown.forEach(function(it,i){
+    const d=document.createElement('details');d.className='ws-sr-item';
+    const sum=document.createElement('summary');
+    /* 序号＝本卡内的真实顺序，普通文字「1.」「2.」：无底色、无边框、无描边 */
+    const idx=document.createElement('span');idx.className='ws-sr-idx';idx.textContent=(i+1)+'.';
+    sum.appendChild(idx);
+    const main=document.createElement('span');main.className='ws-sr-bmain';
+    const tt=document.createElement('span');tt.className='ws-sr-title';tt.textContent=(it.title||it.url||'（无标题）');
+    main.appendChild(tt);
+    const safe=_mcpSrchSafeUrl(it.url);              /* 只放行 http/https，取规范化后的 href */
+    const hostTxt=safe?_mcpSrchHost(safe):'';        /* 域名只从安全地址里取：没有安全 http(s) 地址就整行不出现，也不拿原始 url 兜底 */
+    let hostWrap=null;
+    if(hostTxt){hostWrap=document.createElement('span');hostWrap.className='ws-sr-host';main.appendChild(hostWrap)}
+    sum.appendChild(main);
+    const cb=document.createElement('span');cb.className='ws-sr-bchev';
+    cb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+    sum.appendChild(cb);
+    d.appendChild(sum);
+    /* 来源行：同一节点两态重绘。收起＝灰字纯文本（不可点）；展开＝本体链接色＋常驻实线下划线＋一个小 ↗。
+       域名文字单独包一层 .ws-sr-src-t，下划线只画在文字上、不延伸到箭头底下；
+       没有可靠 http(s) 地址时两态都只显示不可点的文字，不造链接。 */
+    function paint(open){
+      if(!hostWrap)return;
+      hostWrap.textContent='';
+      if(!open){hostWrap.textContent=hostTxt;return}/* 收起态：灰字纯文本，不可点（走到这里的条目一定有安全地址） */
+      const a=document.createElement('a');
+      a.className='ws-sr-link';a.href=safe;a.target='_blank';a.rel='noopener noreferrer';
+      const tx=document.createElement('span');tx.className='ws-sr-src-t';tx.textContent=hostTxt;a.appendChild(tx);
+      const ar=document.createElement('span');ar.className='ws-sr-src-ar';ar.textContent='↗';a.appendChild(ar);
+      hostWrap.appendChild(a);/* 点来源只开网页，不折叠本条、也不收外层卡——冒泡由可读区根的统一边界截止 */
+    }
+    /* 点标题行时先按「即将翻转后」的状态同步重绘：原生 toggle 事件是异步派发的，
+       只靠它会让来源行晚一拍才换样式；toggle 仍保留作兜底（程序化改 open 时同样会重绘）。
+       点在来源链接上时浏览器不会翻转 open（链接是交互内容），所以那种点击不预判、也不重绘。 */
+    sum.addEventListener('click',function(ev){
+      if(ev.target&&ev.target.closest&&ev.target.closest('a'))return;
+      paint(!d.open);
+    });
+    d.addEventListener('toggle',function(){paint(d.open)});
+    const body=document.createElement('div');body.className='ws-sr-body mdr';
+    const dk=document.createElement('div');dk.className='ws-sr-dash';body.appendChild(dk);/* 虚线在来源行与正文之间 */
+    let _segs=0;
+    it.snips.forEach(function(s,si){
+      _mcpSrchSplit(s).forEach(function(g){
+        _segs++;
+        if(g.t==='c'){body.appendChild(_srchCodeBlock(g));return}
+        const sp=document.createElement('div');sp.className='ws-sr-snip mdr';
+        try{sp.innerHTML=_srchMdBody(g.s)}catch(e){sp.textContent=g.s}
+        body.appendChild(sp);
+      });
+      /* 只有解析层确认「这一条的这个摘要在保存时被切断」时才加，位置紧跟该段摘要之后 */
+      if(si===it.cut){const tn=document.createElement('div');tn.className='ws-sr-torn';
+        tn.textContent='本条摘要在保存时被截断，以上仅为已保存的部分内容。';body.appendChild(tn)}
+    });
+    /* 没有可显示正文时只陈述事实（回传里这一条没有正文），不归因为「被存储截断」——
+       _segs===0 既可能是回传本来就没摘录，也可能是截断，单条无法区分。 */
+    if(!_segs){const non=document.createElement('div');non.className='ws-sr-none';non.textContent='（回传里这一条没有正文，可打开来源网页查看。）';body.appendChild(non)}
+    d.appendChild(body);
+    d.open=(i===0);                                   /* 首条默认展开，其余收起 */
+    paint(d.open);
+    paneR.appendChild(d);
+  });
+  /* 卡片级截断提示只依据「工具卡实际保存的 response」——参数不参与，避免参数里的字样误触发；
+     它只说整体回传被本地保存上限截断，不指认某一条。 */
+  if(/…\[已截断：原文 \d+ 字符\]/.test(String(respTxt||''))){const cutn=document.createElement('div');cutn.className='ws-sr-cut';cutn.textContent='工具结果已达到本地保存上限，部分内容未保留。可打开来源网页查看。';paneR.appendChild(cutn)}
+  box.appendChild(paneR);
+  const paneW=document.createElement('div');paneW.className='ws-sr-rawpane';paneW.style.display='none';
+  const cap=document.createElement('div');cap.className='ws-sr-cap';cap.textContent='原始详情 · '+rawDetail.length+' 字符（回传＋参数）· 与工具卡所存内容一致';paneW.appendChild(cap);
+  const pre=document.createElement('div');pre.className='ws-sr-raw';pre.textContent=rawDetail;paneW.appendChild(pre);
+  box.appendChild(paneW);
+  /* 可读视图的阅读位置：顶部 tab 与底部操作栏都走到这里，所以记录／恢复只此一处。
+     原始视图的内部滚动由 .ws-sr-raw 自己保留（切走时 DOM 不重建），不复制第二份进度。 */
+  let readOffset=null;
+  function pick(read){
+    var was=paneR.style.display!=='none';
+    bR.classList.toggle('on',read);bW.classList.toggle('on',!read);
+    if(read===was)return;/* 点已选中的视图：不记进度、不定位、不滚动 */
+    var card=(box.closest&&box.closest('.ws-op-card'))||box;
+    if(was)readOffset=_wsSrchRelTop(card);/* 切走前先量：可读区一换，原位置就量不回来了 */
+    paneR.style.display=read?'':'none';paneW.style.display=read?'none':'';
+    _wsSrchPlace(card,read?readOffset:null);/* 回可读＝续读原位；切原始＝防离屏 */
+  }
+  bR.addEventListener('click',function(){pick(true)});/* 冒泡由可读区根的统一边界截止，这里不各自再拦 */
+  bW.addEventListener('click',function(){pick(false)});
+  return box
+}
+/* ═══ 搜索长卡就地操作：阅读 Exa/Parallel 可读卡时，输入框上方的单例操作栏 ═══
+   左「正在阅读 · 工具名」，右「可读视图 / 原始结果 / 收起 ↑」。
+   工具名与卡标题同源（wsOpCard 落在 data-ws-tool，同一表达式 op.name||(res&&res.name)||'工具'），不从 DOM 反推；
+   视图切换复用卡片自身的 .ws-sr-tab（pick()），选中态每次从顶部 tab 实读，不存第二份 activeView；
+   收起＝最小滚动修正（卡头仍在视口不动；已滚出则把本卡标题带回、直接到位），只操作当前阅读的那张卡；
+   出现＝卡头滚出阅读区且卡身仍占可视区 ≥25%；离开范围 / 收起 / 抽屉打开即隐藏。
+   输入框聚焦（软键盘）不隐藏：改贴真实视觉视口顶部，并按同一块物理可见区判定当前卡（calcF2Active /
+   calcS1Fallback）—— 键盘弹起时布局视口不动、只有 visualViewport 整体下移，原先「聚焦即隐藏」在 Edge 上
+   会导致切到原始结果后没有任何可达入口切回可读视图。非输入模式仍走原 active()。 */
+var _wsSrdDock=(function(){
+  var bar=null,hostEl=null,cur=null,kb=false,tick=0,pendRaf=0,pendIdle=0,barHCss=0;
+  function mk(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+  function host(){return document.getElementById('cv-msgs')}
+  function tabsOf(card){return card.querySelectorAll('.ws-sr-tabs .ws-sr-tab')}
+  function srchCards(){
+    var h=host();if(!h||!h.isConnected)return [];
+    return [].slice.call(h.querySelectorAll('.ws-op-card.expanded')).filter(function(c){return !!c.querySelector('.ws-sr-wrap')});
+  }
+  function inZone(h,card){
+    var hr=h.getBoundingClientRect(),r=card.getBoundingClientRect();
+    return r.top<hr.top+4&&r.bottom>hr.top+hr.height*0.25;
+  }
+  function active(){
+    var h=host();if(!h)return null;
+    var hr=h.getBoundingClientRect(),best=null,bs=0;
+    srchCards().forEach(function(c){
+      var r=c.getBoundingClientRect();
+      var vis=Math.min(r.bottom,hr.bottom)-Math.max(r.top,hr.top);
+      if(vis<=0)return;
+      var sc=vis/hr.height;
+      if(sc>bs){bs=sc;best=c}
+    });
+    return best&&inZone(h,best)?best:null;
+  }
+  /* ── 输入模式（软键盘弹起）专用的几何与选卡 ──
+     软键盘不改布局视口，只改 visualViewport：此时 active()/inZone()
+     仍认为卡头在阅读区顶部，而用户真实能看到的位置早已变了。输入模式改用「真实视觉阅读区」，非输入模式一行不改。
+     坐标换算：DOMRect 是 body zoom 之后的坐标，visualViewport.offsetTop/height 不是 ⇒ 必须 ×zoom；
+     style.top 又是未缩放的布局坐标 ⇒ 最终 ÷zoom。 */
+  function zoomOf(){
+    var z=parseFloat(getComputedStyle(document.body).zoom);
+    return (isFinite(z)&&z>0)?z:1;
+  }
+  function visualBox(){
+    var vv=window.visualViewport;
+    if(vv&&isFinite(vv.offsetTop)&&isFinite(vv.height))return {top:vv.offsetTop,bottom:vv.offsetTop+vv.height,h:vv.height,ok:true};
+    var h=document.documentElement.clientHeight||innerHeight;
+    return {top:0,bottom:h,h:h,ok:false};
+  }
+  function barHeightCss(zoom){/* 操作栏未缩放高度：隐藏时 rect 高为 0，沿用上一次实测值（UI 尺寸缓存，不是卡片缓存） */
+    if(bar){var bh=bar.getBoundingClientRect().height;if(bh>0)barHCss=bh/(zoom>0?zoom:1)}
+    return barHCss>0?barHCss:46;
+  }
+  function readBand(h){/* 有效阅读区＝#cv-msgs 实际矩形 ∩ 视觉视口实际可见范围，再扣掉操作栏占用的遮挡带 */
+    var zoom=zoomOf(),vb=visualBox();
+    var hr=h.getBoundingClientRect();
+    var bt=Math.max(hr.top,vb.top*zoom),bb=Math.min(hr.bottom,vb.bottom*zoom);
+    if(!(bb-bt>0))return null;
+    var occ=(barHeightCss(zoom)+6)*zoom;/* 遮挡带只由操作栏高度决定，与它当前是否显示无关 ⇒ 显隐不会反过来改判定 */
+    if(!(bb-bt-occ>0))return null;
+    return {t:bt,b:bb,top:bt+occ,h:bb-bt-occ,zoom:zoom};
+  }
+  /* 输入模式的正常判据：卡头已离开有效阅读区顶部，且卡身在该区内的可见高度占**有效阅读区高度** ≥25%。
+     分母是有效阅读区高度、不是卡片总高度（超长卡不会因为总高度太大被判成「没在读」）。 */
+  function calcF2Active(h,band){
+    var best=null,bestVis=0,bestTop=0;
+    srchCards().forEach(function(c){
+      var r=c.getBoundingClientRect();
+      var vis=Math.min(r.bottom,band.b)-Math.max(r.top,band.top);
+      if(!(vis>0)||r.top>=band.top+4||vis/band.h<0.25)return;
+      if(!best||vis>bestVis+0.5||(Math.abs(vis-bestVis)<=0.5&&r.top<bestTop)){best=c;bestVis=vis;bestTop=r.top}
+    });
+    return best;
+  }
+  /* 短卡兜底（正常判据的补充，不能替代它）：正常判据落空、但卡片自身的顶部 tab 已被顶到视觉视口之外
+     （手指确实点不到）时，用同一个单例栏把回切入口接回来。全部条件同时成立才用；
+     卡片只剩几像素可见就不算——不为看不见的卡留栏。不缓存卡片、不记「上次点的卡」。 */
+  function calcS1Fallback(h,band){
+    var minVis=24*band.zoom,best=null,bestVis=0,bestTop=0;
+    srchCards().forEach(function(c){
+      if(!c.isConnected)return;
+      var tabs=c.querySelector('.ws-sr-tabs');
+      if(!tabs)return;
+      var r=c.getBoundingClientRect();
+      var vis=Math.min(r.bottom,band.b)-Math.max(r.top,band.top);
+      if(vis<minVis||r.top>=band.top+4)return;
+      if(tabs.getBoundingClientRect().bottom>band.t+1)return;/* tab 还点得到：不需要兜底 */
+      if(!best||vis>bestVis+0.5||(Math.abs(vis-bestVis)<=0.5&&r.top<bestTop)){best=c;bestVis=vis;bestTop=r.top}
+    });
+    return best;
+  }
+  function inputActive(){/* kb=true 的唯一取值入口：正常判据优先，落空才兜底，都落空就不显示 */
+    var h=host();if(!h||!h.isConnected)return null;
+    var band=readBand(h);
+    if(!band)return null;
+    return calcF2Active(h,band)||calcS1Fallback(h,band);
+  }
+  /* 定位：非输入模式＝贴输入框上方；输入模式＝贴真实视觉视口顶部。
+     顶栏仍可见时落在顶栏下方，顶栏已离屏时落在视觉视口安全顶部——取两者较大者；
+     不能再写成 head.bottom+6+offsetTop（会双重偏移）。 */
+  function place(inp){
+    if(!bar||!inp)return;
+    function bottomMode(){/* 失焦回底部；顶栏隐藏/量不到也退回同一处，不用任何硬编码高度 */
+      bar.classList.remove('is-top');bar.classList.remove('is-off');
+      bar.style.top='auto';
+      bar.style.bottom=Math.max(0,document.documentElement.clientHeight-inp.getBoundingClientRect().top+8)+'px';
+    }
+    if(!kb)return bottomMode();
+    var head=document.querySelector('#conv .cv-head'),hb=0,headOk=false;
+    if(head){var hr=head.getBoundingClientRect();hb=hr.bottom;headOk=hr.height>0&&getComputedStyle(head).display!=='none'&&head.offsetParent!==null}
+    if(!headOk)return bottomMode();
+    var zoom=zoomOf(),vb=visualBox();
+    var bh=bar.getBoundingClientRect().height||barHeightCss(zoom);
+    var bandTop=vb.top*zoom,bandBottom=vb.bottom*zoom;
+    var want=Math.max(hb,bandTop)+6;
+    bar.classList.remove('is-off');
+    if(vb.ok){
+      var room=bandBottom-bandTop;
+      if(room>0&&room<bh+4){bar.classList.add('is-off');return}/* 连一栏都容不下：不显示，避免留下看不见却能误触的区域 */
+      var maxTop=bandBottom-bh-2;
+      if(maxTop>bandTop+1&&want>maxTop)want=maxTop;/* 不让操作栏越过视觉视口底部 */
+    }
+    var cssTop=want/zoom;
+    bar.classList.add('is-top');
+    bar.style.bottom='auto';
+    bar.style.top=cssTop+'px';
+    var got=bar.getBoundingClientRect().top;/* 回读一次闭环补偿：换算口径不同就就地校正，不新增调度 */
+    if(isFinite(got)&&Math.abs(got-want)>2)bar.style.top=(cssTop+(want-got)/zoom)+'px';
+  }
+  function ensure(){
+    if(bar&&bar.isConnected)return bar;
+    bar=mk('div','ws-sr-dock');
+    bar.innerHTML='<div class="ws-sr-dleft"><span class="ws-sr-dpre">正在阅读 · </span><b class="ws-sr-dname"></b></div><div class="ws-sr-dbtns"></div>';
+    var row=bar.querySelector('.ws-sr-dbtns');
+    var bR=mk('button','ws-sr-dbtn on','可读视图');bR.type='button';bR.setAttribute('data-ws-dv','read');
+    var bW=mk('button','ws-sr-dbtn','原始结果');bW.type='button';bW.setAttribute('data-ws-dv','raw');
+    var bC=mk('button','ws-sr-dbtn','收起 ↑');bC.type='button';bC.setAttribute('data-ws-dv','col');
+    row.appendChild(bR);row.appendChild(bW);row.appendChild(bC);
+    bR.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();view(true)});
+    bW.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();view(false)});
+    bC.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();collapse()});
+    document.body.appendChild(bar);
+    return bar;
+  }
+  function syncView(card){
+    var ts=tabsOf(card);
+    if(ts.length<2||!bar)return;
+    var readOn=ts[0].classList.contains('on');
+    bar.querySelector('[data-ws-dv="read"]').classList.toggle('on',readOn);
+    bar.querySelector('[data-ws-dv="raw"]').classList.toggle('on',!readOn);
+  }
+  function view(read){
+    var c=cur||(kb?inputActive():active());if(!c)return;
+    var ts=tabsOf(c);if(ts.length<2)return;
+    (read?ts[0]:ts[1]).click();/* 复用卡片自身的 pick()（视图状态、切换后的定位都在里头），不复制状态机、不另做滚动 */
+    syncView(c);
+  }
+  function collapse(){
+    var c=cur||(kb?inputActive():active()),h=hostEl||host();
+    if(!c||!h)return;
+    var hr=h.getBoundingClientRect(),r0=c.getBoundingClientRect();
+    var padTop=parseFloat(getComputedStyle(h).paddingTop)||0;
+    var headVisible=r0.top>=hr.top+2&&r0.top<=hr.bottom-120;
+    c.classList.remove('expanded');
+    if(!headVisible){/* 卡头已滚出才修正滚动，直接到位（不做长动画） */
+      var target=h.scrollTop+(r0.top-hr.top)-padTop+8;
+      target=Math.max(0,Math.min(target,h.scrollHeight-h.clientHeight));
+      h.scrollTop=target;
+    }
+    sync();
+  }
+  function sync(){
+    if(!bar)ensure();
+    var h=host();
+    if(h!==hostEl){/* 容器被换时解旧绑新，滚动监听不累积 */
+      if(hostEl)hostEl.removeEventListener('scroll',onScroll);
+      hostEl=h||null;
+      if(hostEl)hostEl.addEventListener('scroll',onScroll,{passive:true});
+    }
+    var inp=document.querySelector('#conv .cv-input');
+    var drw=document.getElementById('drawer');/* 抽屉层级（41）低于操作栏（44），打开期间必须整块退出，否则压不住也挡不住点击 */
+    var c=null;
+    if(document.body.classList.contains('on-conv')&&!(drw&&drw.classList.contains('open'))
+      &&inp&&inp.offsetParent!==null
+      &&hostEl&&hostEl.isConnected&&hostEl.getBoundingClientRect().height>0)c=kb?inputActive():active();
+    cur=c;
+    bar.classList.toggle('on',!!c);
+    if(c){
+      var nm=c.getAttribute('data-ws-tool')||'工具';
+      var nEl=bar.querySelector('.ws-sr-dname');
+      nEl.textContent=nm;nEl.title=nm;
+      syncView(c);
+    }
+    if(inp)place(inp);/* 两种模式都在这里收敛：离开输入模式时不会留下过期的 top / bottom */
+  }
+  function onScroll(){if(tick)return;tick=requestAnimationFrame(function(){tick=0;sync()})}
+  document.addEventListener('click',function(ev){/* 顶部 tab 被点后底部跟着走（capture：wrap 的 stopPropagation 拦不到） */
+    if(ev.target&&ev.target.closest&&ev.target.closest('#cv-msgs .ws-sr-tabs'))setTimeout(sync,0);
+  },true);
+  /* 布局变化后的重定位：rAF 合流（有限合并）＋140ms 空闲终态补算——连续事件结束后一定停在正确位置，
+     不会因为丢最后一帧留在旧位置。只注册一次、不轮询；每次都按当前状态重算，不盲用过期结果。 */
+  function requestSync(){
+    if(pendRaf)return;
+    pendRaf=requestAnimationFrame(function(){
+      pendRaf=0;sync();
+      if(pendIdle)clearTimeout(pendIdle);
+      pendIdle=setTimeout(function(){pendIdle=0;sync()},140);
+    });
+  }
+  try{
+    if(window.visualViewport){
+      window.visualViewport.addEventListener('resize',requestSync,{passive:true});
+      window.visualViewport.addEventListener('scroll',requestSync,{passive:true});
+    }
+    window.addEventListener('orientationchange',requestSync,{passive:true});
+  }catch(e){}
+  /* 主题 / 顶栏样式 / 五区尺寸 / 页面缩放 / 安全区都由 body·html 的 class、style 或 head 内 <style> 表达 */
+  try{
+    var _mo=new MutationObserver(requestSync);
+    _mo.observe(document.body,{attributes:true,attributeFilter:['class','style']});
+    _mo.observe(document.documentElement,{attributes:true,attributeFilter:['class','style']});
+    _mo.observe(document.head,{childList:true});
+    var _hd=document.querySelector('#conv .cv-head');
+    if(_hd)_mo.observe(_hd,{attributes:true,attributeFilter:['class','style']});
+  }catch(e){}
+  document.addEventListener('focusin',function(ev){
+    if(ev.target&&ev.target.closest&&ev.target.closest('#conv .cv-input')){kb=true;sync();requestSync()}
+  });
+  document.addEventListener('focusout',function(ev){/* 焦点在输入框内部移动不算失焦 */
+    setTimeout(function(){var a=document.activeElement;kb=!!(a&&a.closest&&a.closest('#conv .cv-input'));sync();requestSync()},80);
+  });
+  /* 输入中按「操作栏按钮」或「搜索卡自身的 .ws-sr-tab」时，阻止 pointerdown 的默认焦点转移
+     （默认行为会把焦点从输入框移走 → focusout → 键盘收起）。只 preventDefault：不阻止 click、
+     不叠加 touchstart、不手动派发 click、不主动 focus()；键盘激活、无焦点与普通正文不受影响。 */
+  document.addEventListener('pointerdown',function(ev){
+    if(!kb||ev.pointerType==='keyboard')return;
+    var t=ev.target;
+    if(!t||!t.closest)return;
+    if(!t.closest('.ws-sr-dbtn')){
+      var tab=t.closest('.ws-sr-tab');
+      if(!tab)return;
+      var card=tab.closest('.ws-op-card');
+      if(!card||!card.querySelector('.ws-sr-wrap'))return;/* 只认搜索卡里的 tab，别处一律不管 */
+    }
+    var a=document.activeElement;
+    if(a&&a.closest&&a.closest('#conv .cv-input'))ev.preventDefault();
+  },true);
+  window.addEventListener('resize',function(){onScroll()});
+  sync();
+  return {sync:sync};
+})();
 function wsOpCard(op,res){
   const meta=WS_META[op.type]||['',op.type];
   const d=document.createElement('div');
@@ -10831,6 +11856,7 @@ function wsOpCard(op,res){
     d.innerHTML=(WS_ICON.help||WS_ICON.read)+'<span class="ws-op-text"><b>'+esc(ttl)+'</b> · 工作区完整教程<br><span style="opacity:0.65;font-size:0.9em">'+esc(note)+'</span></span>';
     return d;
   }
+  let _srch=null,_srchQ='';/* 仅 Parallel / Exa 成功回传且识别出搜索结果时非空 */
   let title=meta[1],sub='',detail='',cls='';
   if(op.type==='tool'){
     const nm=op.name||(res&&res.name)||'工具';
@@ -10842,6 +11868,18 @@ function wsOpCard(op,res){
     else if(res&&typeof res.ok==='boolean'){sub=res.ok?'成功':'失败';if(!res.ok)cls=' warn';detail=String(res.response||res.detail||'')}
     else sub='已发起（结果未回传）';
     if(op.args)detail=(detail?detail+'\n\n':'')+'参数：'+op.args;
+    if(res&&res.ok===true&&!res.pendingConfirm&&!res.running){
+      const _sp=String(nm||'').split('.');
+      if(_mcpSearchOfAlias(_sp[1])){
+        /* 按回传形态决定先试哪条解析——Exa 官方文本（以 Title:/URL: 开头）先走文本，
+           否则正文里的 ```json 示例会被 JSON 分支抢占，把文档示例显示成搜索结果 */
+        const _rt=String(res.response||'');
+        const _txFirst=/^\s*Title:[^\n]*\n\s*URL:\s*https?:/i.test(_rt);
+        try{_srch=(_txFirst?_mcpSrchTextParse:_mcpSearchParse)(_rt)}catch(eS){_srch=null}
+        if(!_srch){try{_srch=(_txFirst?_mcpSearchParse:_mcpSrchTextParse)(_rt)}catch(eT){_srch=null}}
+      }
+      if(_srch){d.setAttribute('data-ws-tool',nm);_srchQ=_mcpSrchQueryOf(op,_srch)}
+    }
   }else{
     /* v55-m t17：标签与折叠逻辑照电脑端 _buildWsOpCard 逐条对齐 */
     const okF=!(res&&res.ok===false)&&!op.malformed;
@@ -10884,9 +11922,15 @@ function wsOpCard(op,res){
   d.innerHTML=(WS_ICON[op.type]||WS_ICON.opfile)
     +'<span class="ws-op-text">'+esc(title)+'</span>'
     +(sub?'<span class="ws-op-tag'+(cls===' warn'?' fail':'')+'">'+esc(sub)+'</span>':'')
-    +(detail?'<svg class="ws-op-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><div class="ws-op-detail">'+esc(detail)+'</div>':'');
-  if(detail)d.addEventListener('click',e=>{e.stopPropagation();d.classList.toggle('expanded')});
+    +(detail?'<svg class="ws-op-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>':'')
+    +(detail&&!_srch?'<div class="ws-op-detail">'+esc(detail)+'</div>':'');
+  if(_srch)d.appendChild(_mcpSrchCardM(detail,_srch,_srchQ,res.response));
+  if(detail)d.addEventListener('click',e=>{
+    e.stopPropagation();d.classList.toggle('expanded');
+    if(_srch&&window._wsSrdDock)window._wsSrdDock.sync();
+  });
   try{if(op.type==='tool'&&window._ibMcpImg)window._ibMcpImg.decorate(d,res)}catch(e9){}/* mcpimg：工具卡下方的图片 */
+  if(_srch&&detail&&d.querySelector('.ws-op-imgs'))d.classList.add('ws-op-imgfold');
   
   try{
     const _fin=!(res&&(res.pendingConfirm||res.running))&&!(res&&res.ok===false)&&!op.malformed;
