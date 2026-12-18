@@ -6297,6 +6297,17 @@ self.addEventListener(&#x27;fetch&#x27;,function(e){
         <p class="hint"><strong style="color:var(--tx2)">手机专属</strong>：聊天显示偏好、主页名片的显示参数、每个 AI 的上下文条数、回复长度上限与名片背景图/签名、MCP 服务器列表。存在设置仓里独立的一条记录中，电脑版不读也不写，随备份原样往返。读取范围两端不同制：电脑端为全局一份「AI 读取范围」（readingLimits）；手机端无此全局卡，聊天上下文、群聊与日志的读取条数都在每个 API 的独立配置里按 API 各存（mobilePrefs）——互不读写，导入备份也不会串。</p>
         <p class="hint">这样安排是因为电脑版保存 API 配置时会按固定字段重建整条记录——手机若把私有字段写在配置上，电脑端一保存就会丢失。</p>
       </div>
+      <div class="sec-label">小彩蛋</div><!-- 手机端 v629：小彩蛋 + 赞助名单致谢（她 12-18 定稿，正文是她的原话） -->
+      <div class="card" id="m-egg-room">
+        <p class="hint" style="margin-top:0"><a href="https://gamingroom.sui-ib.workers.dev" target="_blank" rel="noopener" style="color:var(--acc);text-decoration:none">gamingroom.sui-ib.workers.dev</a></p>
+        <p class="hint">一间冷蓝色的电竞房，赞助名单在竖屏上慢慢滚动。可以DIY视觉风格、壁纸、灯光颜色、切换视角拉近查看、在赞助名单里找到你的昵称，保存一张印着 InternalBeyond LOGO与你昵称的高清2K壁纸。（电脑似乎可以互动…？）</p>
+      </div>
+      <div class="sec-label">赞助名单致谢</div>
+      <div class="card" id="m-sponsor-thanks">
+        <p class="hint" style="margin-top:0">这份名单按粉丝宝宝的赞赏金额排列，不会透露具体数目。名单会持续更新，每一份心意我都记着。</p>
+        <p class="hint">谢谢你们的喜爱！你们的支持，是我保持非商业开源、独自贡献数千次项目迭代更新的动力。</p>
+        <p class="hint"><span style="white-space:nowrap">PasleySage</span><br><span style="white-space:nowrap">九尾</span><br><span style="white-space:nowrap">Neltti</span><br><span style="white-space:nowrap">刘泽泽</span><br><span style="white-space:nowrap">粥粥大耗子</span><br><span style="white-space:nowrap">苏晚晴</span><br><span style="white-space:nowrap">羽歌</span><br><span style="white-space:nowrap">AgustD MR</span><br><span style="white-space:nowrap">曦灵Star</span><br><span style="white-space:nowrap">水</span><br><span style="white-space:nowrap">𦍌大琪</span><br><span style="white-space:nowrap">打瞌睡的沙丁鱼</span><br><span style="white-space:nowrap">Zwj</span><br><span style="white-space:nowrap">邶玄</span><br><span style="white-space:nowrap">沈黎</span><br><span style="white-space:nowrap">池亭序.</span></p><!-- 手机端 v630：名单一人一行（她 12-18） -->
+      </div>
     </div>
   </section>
   <div class="page" id="page-blog">
@@ -18159,7 +18170,7 @@ function _orientApply(){try{
   setTimeout(function(){try{if(window.IBNative&&window.IBNative.available){var _bg=$('pres-bg');var _row=_bg&&_bg.closest('.tog');if(_row)_row.style.display=''}}catch(e){}},1200);/* v116-p：壳内显露「后台 Presence（系统级）」开关（桥在文末激活，故延时探测；浏览器 / PWA 保持隐藏） */
 })();
 function _vidQNormM(v){v=String(v==null?'m':v);if(v==='384')return 'l';if(v==='768')return 'h';if(v==='512')return 'm';return (v==='l'||v==='h')?v:'m'}/* 画质档位兼容电脑端备份里的 384/512/768 写法 */
-var IB_VER='v628-p',IB_VER_DATE='2026-12-15';
+var IB_VER='v631-p',IB_VER_DATE='2026-12-18';
 (function _appVerDraw(){var e=document.getElementById('app-ver');if(e)e.textContent='InternalBeyond Mobile '+IB_VER+'（'+IB_VER_DATE+'）'})();
 function _ibVeilHeal(){try{setTimeout(function(){try{var v=document.getElementById('lk-preveil');if(!v||v.classList.contains('off'))return;var lk=document.getElementById('lockscr');if(lk){_lkVeilOff();return}if(localStorage.getItem('ib_lockOn')==='1')return;_lkVeilOff()}catch(e){}},1600)}catch(e){}}/* v246-p：启动完成后仍盖幕的静默自愈 */
 function _lkVeilOff(){try{window._ibVeilOff=true;var v=document.getElementById('lk-preveil');if(v){v.classList.add('off');setTimeout(function(){try{v.remove()}catch(e){}},420)}}catch(e){}}/* fix-r4：预遮罩揭幕（任务 8） */
