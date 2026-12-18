@@ -6301,6 +6301,7 @@ self.addEventListener(&#x27;fetch&#x27;,function(e){
       <div class="card" id="m-egg-room">
         <p class="hint" style="margin-top:0"><a href="https://gamingroom.sui-ib.workers.dev" target="_blank" rel="noopener" style="color:var(--acc);text-decoration:none">gamingroom.sui-ib.workers.dev</a></p>
         <p class="hint">一间冷蓝色的电竞房，赞助名单在竖屏上慢慢滚动。可以DIY视觉风格、壁纸、灯光颜色、切换视角拉近查看、在赞助名单里找到你的昵称，保存一张印着 InternalBeyond LOGO与你昵称的高清2K壁纸。（电脑似乎可以互动…？）</p>
+        <p class="hint">国内网络可能需要开加速器才能打开。</p>
       </div>
       <div class="sec-label">赞助名单致谢</div>
       <div class="card" id="m-sponsor-thanks">
@@ -18170,7 +18171,7 @@ function _orientApply(){try{
   setTimeout(function(){try{if(window.IBNative&&window.IBNative.available){var _bg=$('pres-bg');var _row=_bg&&_bg.closest('.tog');if(_row)_row.style.display=''}}catch(e){}},1200);/* v116-p：壳内显露「后台 Presence（系统级）」开关（桥在文末激活，故延时探测；浏览器 / PWA 保持隐藏） */
 })();
 function _vidQNormM(v){v=String(v==null?'m':v);if(v==='384')return 'l';if(v==='768')return 'h';if(v==='512')return 'm';return (v==='l'||v==='h')?v:'m'}/* 画质档位兼容电脑端备份里的 384/512/768 写法 */
-var IB_VER='v631-p',IB_VER_DATE='2026-12-18';
+var IB_VER='v632-p',IB_VER_DATE='2026-12-18';
 (function _appVerDraw(){var e=document.getElementById('app-ver');if(e)e.textContent='InternalBeyond Mobile '+IB_VER+'（'+IB_VER_DATE+'）'})();
 function _ibVeilHeal(){try{setTimeout(function(){try{var v=document.getElementById('lk-preveil');if(!v||v.classList.contains('off'))return;var lk=document.getElementById('lockscr');if(lk){_lkVeilOff();return}if(localStorage.getItem('ib_lockOn')==='1')return;_lkVeilOff()}catch(e){}},1600)}catch(e){}}/* v246-p：启动完成后仍盖幕的静默自愈 */
 function _lkVeilOff(){try{window._ibVeilOff=true;var v=document.getElementById('lk-preveil');if(v){v.classList.add('off');setTimeout(function(){try{v.remove()}catch(e){}},420)}}catch(e){}}/* fix-r4：预遮罩揭幕（任务 8） */
