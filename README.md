@@ -52,14 +52,14 @@
 
 **陪伴与对话**
 
-- **Chat** · 多个 AI 实时对话：好友与群聊、话题频道、语音消息与 TA 的语音条、表情包、收藏夹
+- **Chat** · 多个 AI 实时对话：好友与群聊、话题频道（含无痕模式）、连发、Secretos、找邻居聊聊、语音消息与 TA 的语音条、表情包、收藏夹
 - **Call** · 语音与视频通话：逐句朗读、声学语气、来电、礼物、群通话与导演模式
-- **Letters** · 异步书信：TA 读过你的资料后写信投递，火漆一点即拆
+- **Letters** · 异步书信：TA 读过你的资料后写信投递，十四款信纸各配折页、火漆与邮票，火漆一点即拆
 - **Helper** · 小助手水水：问功能在哪、让它直接改设置，改完逐条回显、可撤销
 
 **记忆与记录**
 
-- **Memory** · AGB 记忆系统（The Abyss Gazing Back）：记忆库 + 每位 AI 独立维护的记忆档案，聊到才想起、每轮只给相关的几条；Nameless Coastline 海岸可视化、脉络、透视区可查可纠；记忆可以连着一张照片
+- **Memory** · AGB 记忆系统（The Abyss Gazing Back）：记忆库 + 每位 AI 独立维护的记忆档案（分类可自定义），聊到才想起、每轮只给相关的几条；Nameless Coastline 海岸可视化、脉络、透视区可查可纠；记忆可以连着一张照片
 - **Gallery** · 相册：聊天里的图、TA 画的图、社交圈配图、主题方案背景与 Space 素材收在一处，按时间轴与相册翻看，能把图连同当时的对话发给 TA
 - **Blog** · 日志、密码日记本、分类书架，AI 留言与段落批注
 - **Calendar** · 日历 App 与月历挂件，TA 记得你的纪念日、计划与生理期
@@ -67,8 +67,8 @@
 
 **一起做点什么**
 
-- **Music** · 黑胶听歌、一起听、网易云 / QQ 音乐模式、可拖动的迷你唱机
-- **Coread** · 共读间：把一篇日志当一本书，读到哪聊到哪
+- **Music** · 黑胶听歌、一起听、频谱、网易云 / QQ 音乐模式、可拖动的迷你唱机
+- **Coread** · 共读间：天色首页，把一篇日志当一本书，上下滑动或翻页阅读
 - **Cinema** · 观影室：选一段本机视频，与一位 AI 一起看
 - **ICode** · 与 AI 共用的文件工作区，文档生成与 GitHub 分区
 - **Map** · 世界地图与地球仪：让 TA 去一个真实的地方走一趟、带回游记与旅行纪念卡，穿越年代；记你自己的行迹，发送位置、分享行迹
@@ -115,7 +115,7 @@ Desk / Space / Circle 三面板经底栏切换，设置从第四格进入。Desk
 <details>
 <summary><b>Chat</b> · 实时对话</summary>
 
-**Chat**：多端口 AI 实时对话 — 好友与群聊、话题频道、思考链、流式回复、附件与图像生成、语音消息（转写）与 TA 的语音条（含语气标注）、联网搜索、操作卡片、选项卡、引用 / 收藏夹（可搜索） / 封档 / 批量选择、对话摘要、生成记忆；**颜文字抽屉**与**表情包**（你从任意一套预设里发，TA 只收到名字与描述；开了开关 TA 也会发）
+**Chat**：多端口 AI 实时对话 — 好友与群聊、话题频道（含无痕模式）、连发、Secretos 秘密传讯、思考链、流式回复、附件（含视频与实况）与图像生成、语音消息（转写）与 TA 的语音条（含语气标注）、联网搜索、云电脑、操作卡片、选项卡、引用 / 收藏夹（可搜索） / 封档 / 批量选择、对话摘要、前情提要、生成记忆；**颜文字抽屉**与**表情包**（你从任意一套预设里发，TA 只收到名字与描述；开了开关 TA 也会发）
 
 每个已配置的 API 自动成为一位好友。附件支持图片（至多 9 张，自动压缩）与文本类文件；语音消息按住话筒录音、上滑取消，配置转写接口后自动附文字稿。AI 的每步动作（文件读写、外部工具、联网搜索、记忆写入、日历、社交圈、写入日志）都渲染为可折叠操作卡。长按消息可收藏：收藏夹按好友分开存放，每条是一张纸，语音可回听、图片照显示、长文折起；配置了语音条的 TA 会在合适的消息末尾附一段可点播的朗读，可选外语版。话题频道相互隔离、可单独控制记忆注入；对话摘要自动压缩旧消息保持长对话连贯；Select 模式支持批量删除、封档线、按选中消息生成记忆与「移到新频道」（把选中的一段对话整体搬进新的话题频道）。群聊成员依次以各自身份发言，静默成员被 @ 才参与，与电脑版共用数据；群聊可发起群语音 / 群视频通话，「导演模式」由一位 TA 编排发言顺序。
 
@@ -193,7 +193,7 @@ Desk / Space / Circle 三面板经底栏切换，设置从第四格进入。Desk
 
 **Blog**：日志 / 密码日记本 / 分类区（自定义分类与筛选） / AI 留言与段落批注 / 阅读视图 / 可授权 AI 写入日志（日记本内下栏一键「返回 Blog」）；**共读间**常驻其中
 
-**Letters**：Beyond 邮局 — 异步通信，TA 读取你的资料后写信投递，火漆一点即拆
+**Letters**：Beyond 邮局 — 异步通信，TA 读取你的资料后写信投递，十四款信纸各配折页、火漆与邮票，火漆一点即拆
 
 Blog 是创作空间：日记、剧本、搜索、阅读进度，密码日记本与公开日志完全隔离、对所有 API 不可见，密码与密保和电脑端互认；阅读页可邀请任一 AI 留言，电脑端批注同步展示；开启「写入日志」授权后，TA 可以在对话中替你把一段经历写成一篇日志。分类区可自建分类、按分类筛选日志，提供 My Blog / Friends Blog 与每位好友的独立书架视图。进入密码日记本后顶栏与侧栏标题切换为 Password Diary，编辑器显示「Writing Memories...」以示区分，下栏第四枚变成「返回 Blog」。Letters 选择一位 AI「接收信件」，TA 会根据聊天、日志与记忆写信投递；信封按邮编搜索。在暗色模式下，你可能会接收到一封不太正常的信。
 
@@ -214,7 +214,7 @@ Blog 是创作空间：日记、剧本、搜索、阅读进度，密码日记本
 
 **透视区 · Fathom**：Memory 页底栏第三格。最上面是 **Nameless Coastline**——每一条记忆化为岸边的一粒星砂，效价决定沿岸位置、唤醒度决定离水远近；下面是脉络（反复露面的事串成一条线，你点「同意」才算，TA 想起其中一页时会连同这条线的观察一起看到）、最近几轮想起了什么与差一点的、整理标签、测评跑一遍。
 
-**记忆档案（Auto Memory）**：「你对我的了解。」六分类、always / normal / low 三级优先；档案里写着「谁是谁」的条目会自动和记忆库连上——话里出现这个名字这条档案就出来，还能顺着档案牵出记忆库里最贴的一条。**记忆总结**：Memory 页按钮，选一位 TA、一段时间范围与一个类目，把这段时间 TA 能看见的材料交给它一次提炼成一条档案条目；材料过长自动分两阶段（先分离素材卡片再铸型），抽屉里有进度卡、可停止、可翻看压缩前的素材，写好可改，确认后写入。
+**记忆档案（Auto Memory）**：「你对我的了解。」每位 TA 各一套分类（默认六类，可新建、改名、删除）、always / normal / low 三级优先；档案里写着「谁是谁」的条目会自动和记忆库连上——话里出现这个名字这条档案就出来，还能顺着档案牵出记忆库里最贴的一条。**记忆总结**：Memory 页按钮，选一位 TA、一段时间范围与一个类目，把这段时间 TA 能看见的材料交给它一次提炼成一条档案条目；材料过长自动分两阶段（先分离素材卡片再铸型），抽屉里有进度卡、可停止、可翻看压缩前的素材，写好可改，确认后写入。
 
 **向量检索**：API 页 → 全局设置 → 记忆系统填服务商、Key、模型后「重建索引」，换个说法也想得起；门槛收在「高级」里。记忆内容只发给你填的向量服务商，完全私密的不发；连不上的那一轮自动退回关键词。
 
@@ -236,7 +236,7 @@ Blog 是创作空间：日记、剧本、搜索、阅读进度，密码日记本
 <details>
 <summary><b>Music</b> · 音乐</summary>
 
-**Music**：全屏黑胶听歌界面 — 唱臂落盘、封面糊化为背景、逐句滚动歌词（.lrc / .srt / .vtt）、播放队列；**一起听**：邀请一位 AI 共享正在播放并累计时长；**网易云音乐模式**：登录自己的账号听歌单 / 红心 / 每日推荐 / 私人 FM / 听歌排行 / 官方榜单，AI 可按授权点歌、切歌单、红心、管理歌单（需自建跨域中转）；**QQ 音乐模式**：微信扫码 / QQ 扫码 / 粘贴凭证登录，我喜欢 / 自建与收藏的歌单 / 猜你喜欢 / 雷达 / 榜单 / 搜歌，官方接口允许网页直连、不需要中转（只有扫码登录需要）；**迷你播放器**：离开听歌界面后留一枚可拖动的小唱机（封面盘 · 唱臂 · 曲名 · 歌手 · 当前歌词）
+**Music**：全屏黑胶听歌界面 — 唱臂落盘、封面糊化为背景、逐句滚动歌词（.lrc / .srt / .vtt）、频谱、播放队列；**一起听**：邀请一位 AI 共享正在播放并累计时长；**网易云音乐模式**：登录自己的账号听歌单 / 红心 / 每日推荐 / 私人 FM / 听歌排行 / 官方榜单，AI 可按授权点歌、切歌单、红心、管理歌单（需自建跨域中转）；**QQ 音乐模式**：微信扫码 / QQ 扫码 / 粘贴凭证登录，我喜欢 / 自建与收藏的歌单 / 猜你喜欢 / 雷达 / 榜单 / 搜歌，官方接口允许网页直连、不需要中转（只有扫码登录需要）；**迷你播放器**：离开听歌界面后留一枚可拖动的小唱机（封面盘 · 唱臂 · 曲名 · 歌手 · 当前歌词）
 
 黑胶唱片带唱臂，封面印在盘芯并糊化为背景，左侧大字歌名与逐句滚动歌词，五键控制与播放队列。「一起听」邀请一位 AI 共享正在播放：头像对、实时累计时长，TA 会在对话中知道你正与 TA 听这首歌。
 
@@ -247,7 +247,7 @@ Blog 是创作空间：日记、剧本、搜索、阅读进度，密码日记本
 <details>
 <summary><b>Coread</b> · 共读间</summary>
 
-**Coread**：共读间 — 把一篇日志当一本书，选一位 AI 读到哪聊到哪；聊天落在独立的「共读 · 书名」频道里，TA 只读到你此刻这一页
+**Coread**：共读间 — 把一篇日志当一本书，选一位 AI 读到哪聊到哪；天色首页，上下滑动或翻页阅读，纸色可选天色纸；聊天落在独立的「共读 · 书名」频道里，TA 只读到你此刻这一页
 
 常驻在 Blog 里，不用安装：Blog 下栏「共读间」或 Desk 图标进入。一篇日志＝一本书，Markdown 照 Blog 的样子渲染分页；选一位 TA，读到哪聊到哪，聊天落在这位 TA 名下一条「共读 · 书名」话题频道里，不进主对话。TA 每句话只随附你此刻这一页的原文与前文梗概，读不到后面的页。阅读页右上「⋯」可调字号、行距、字体、纸色、翻页方式、TA 主动开口等；「目录」看章节与书签。书从 Blog 现读不另存，只存读到哪、书签、前文梗概与设置，随备份。
 
@@ -258,7 +258,7 @@ Blog 是创作空间：日记、剧本、搜索、阅读进度，密码日记本
 
 **Cinema**：观影室 — 唯一的独立桌面 APP（`apps/ib-app-cinema.js`），Desk「应用」里安装；选一段本机视频（可配字幕）与一位 AI 一起看，字幕 / 画面帧 / 留影随每句话附给 TA，弹幕、倍速、全屏
 
-Desk「应用」里打开开关安装（网站目录里要有 `apps/` 文件夹，见下方部署说明），Desk 图标进入。选一段手机里的视频、可配一份 .srt / .vtt 字幕，选一位 TA 一起看；聊天落在「观影室 · 片名」话题频道里，不进主对话。TA 每句话只随附播放点之前最近几条字幕、进度与前情梗概，识图的 TA 默认附一帧此刻的画面，相机键可「留影」；「整片聊聊」把整份字幕压成梗概，看完后可以聊全片。舞台通栏、控制浮层随点显隐，弹幕开着时你和 TA 的话会飞过画面；右下角全屏键由浏览器接管系统栏与方向。视频与字幕文件不入库、不随备份，只记片名与文件信息；在线平台视频与 DRM 内容不支持。
+Desk「应用」里打开开关安装（网站目录里要有 `apps/` 文件夹，见下方部署说明），Desk 图标进入。选一段手机里的视频、可配一份 .srt / .vtt 字幕，选一位 TA 一起看；聊天落在「观影室 · 片名」话题频道里，不进主对话。TA 每句话只随附播放点之前最近几条字幕、进度与前情梗概，识图的 TA 默认附一帧此刻的画面，相机键可「留影」。舞台通栏、控制浮层随点显隐，弹幕开着时你和 TA 的话会飞过画面；右下角全屏键由浏览器接管系统栏与方向。视频与字幕文件不入库、不随备份，只记片名与文件信息；在线平台视频与 DRM 内容不支持。
 
 </details>
 
@@ -302,13 +302,13 @@ GUIDE 页右上角的「?」圆钮（主题水滴左侧）与说明书第一块�
 <details>
 <summary><b>Visual · API · 扩展服务</b></summary>
 
-**Visual**：视觉个性化 — 网站、界面与聊天三张背景、全站色调、字号与投影、气泡材质、桌面挂件材质与尺寸、装饰小组件、更多绑定项，10 个方案槽一键回切；**Bubble Lab**（气泡实验室）：与 AI 对话式设计专属聊天气泡
+**Visual**：视觉个性化 — 网站、界面与聊天三张背景、全站色调、字号与投影、气泡材质、桌面挂件材质与尺寸、装饰小组件、更多绑定项，30 个方案槽一键回切；**Bubble Lab**（气泡实验室）：与 AI 对话式设计专属聊天气泡
 
 **API**：多端口配置中心 — 独立配置（昵称 / 关系 / 提示词 / 逐项权限 / 接口预设）、全局设置（语音通话系统 / 记忆系统 / 输出与续写 / 进阶指令）、工具（语音转写 / 图像生成 / AI付 / PWA 预留）、Presence 定时推送与勿扰
 
 **扩展服务**（Plugins，原 DIY）：外部工具（HTTP 接口）、蓝牙与 MCP 服务器接入，支持调用前确认；MCP 工具回传的图片直接显示在工具卡上
 
-Visual 分基础 / 文字 / 气泡 / 桌面四区，含全站色调整套更换与 10 个视觉方案槽；手机端视觉偏好独立于电脑端。Bubble Lab（气泡实验室）：Desk 图标或 Visual 气泡区进入，与一位 AI 对话式设计专属聊天气泡——十个方案槽，支持渐变色、多段彩虹、SVG 外框与装饰件，每位好友可绑定不同方案。
+Visual 分基础 / 文字 / 气泡 / 桌面四区，含全站色调整套更换与 30 个视觉方案槽；手机端视觉偏好独立于电脑端。Bubble Lab（气泡实验室）：Desk 图标或 Visual 气泡区进入，与一位 AI 对话式设计专属聊天气泡——五十个方案槽，支持渐变色、多段彩虹、SVG 外框与装饰件，每位好友可绑定不同方案。
 扩展服务里配置外部 HTTP 工具与 MCP 服务器（浏览器直发请求，目标接口需允许 CORS）。
 API 页最多管理多个端口，各有昵称、关系、提示词与逐项权限；使用自定义服务商时可保存接口预设（端点 + 模型 + 密钥，本机专属），切换时一键填入。
 Presence 定时推送支持固定间隔 / 时段随机与勿扰时段；已授权的 TA 在主动开口时会参考你的资料、记忆档案与记忆库（按各自权限），社交圈开着时也会参考动态。
@@ -398,6 +398,58 @@ COPYRIGHT.md          ← 完整版权与许可声明
 
 ## ✦ 最近更新
 
+**V4.0.22** · 2026-12-25
+
+- **信箱 · 信纸与折页**：十四款信纸（涟漪、方格、蝴蝶结、百合、蓝晒等，加上原版），每封按收信先后分一款。折页外形照真信封一款一种，火漆的蜡形和印面跟着信纸走。颜色跟分区玻璃「信箱 · 信纸」。
+- **信箱 · 邮票**：十三款信纸各有一枚自己的邮票，齿孔、花边、压印、刀口、尖拱外形各不同。颜色跟分区玻璃与分区文字走。
+- **信箱 · 其余**：Request 模块换成玻璃板，右上角一支羽毛笔。回信上贴着的原信跟着信纸换样子，纸色从那封信的颜色取。
+- **记忆档案**：新界面——一位 TA 一张卡，点分类开悬浮窗，左右滑换分类。每位 TA 各一套分类，能新建、改名、改说明、删除（不删条目）。分类后的条数各用自己的颜色，悬浮窗加一列玻璃索引签。
+- **话题频道 · 无痕模式**：打开后频道里不带人设、记忆、档案、摘要等提示词，只留站点说明和原话。不自动整理摘要和通话记录。关着时频道跟主线一样带记忆。
+- **前情提要**：保全内容——章写超字数时保留确认下来的部分，语音、转发的聊天记录、表情包、文件都能封进章与摘要。删掉的章或超出回望条数的，可以接着封。
+- **共读间**：首页换成「天色」，读得越多天越亮，书架卡垫一层淡云。默认改为上下滑动阅读。纸色多一项「天色纸」，书页随阅读进度从拂晓走到天亮。章节标题比正文略大。进度条通到屏幕两边。
+- **收藏夹**：七款纸轮着用（素面、毛边、弦纹、羽毛、方格等），Letters 是航空信，彩蛋信是钥匙锁孔加笔迹压痕。花纹跟分区文字「收藏夹」走。
+- **Blog**：分类卡右侧换成八种柔玻璃图案（霜面、冰面、涟漪、云等），好友卡尾部换成九种淡影子。
+- **日程**：重复选「每天」的事项每天都进 TA 的提醒，到结束日期为止。临近日程里每天的事项只列今天一条，标题后写还有几天。纪念日和生日在临近日程里写纪念日 / 生日。
+- **聊天**：时间戳日期与时间之间逗号后空一格。会话两边抽屉背后的模糊层换成薄冰，不压暗、带细磨砂颗粒。
+- **好友卡**：换页标记换成「一长几短」的样式，最多露七颗、越靠边越小，横滑时标记跟手。
+- **性能**：关着的子页和小助手抽屉不再每帧计算毛玻璃。
+- **通话**：暗色主题下通话页和通话卡的文字与底色太近时不再套自定义色，改用默认配色。
+- **修正**：「清空」也清掉日志分类。导出「不含密钥」时一并清空视频生成的密钥。说明书多处对齐实际。
+
+**V4.0.16 – V4.0.21** · 2026-12-13 – 12-18
+
+- **聊天**：连发：发送键只发出去，空着再点 TA 一起回复。分段对话：TA 的回复逐行拆成独立气泡。新增发视频和实况照片，取帧给能识图的 TA。回复中断时保留已有内容，可继续生成。群聊里选中消息可转发给一位好友。
+- **Secretos**：「＋」菜单里开一行秘密传讯，跟下一条消息一起发、只留一轮。点亮小墨镜，TA 会参与想起记忆并留在上下文。修改消息时也能改传讯内容。
+- **思考与动效**：新增「启用内心独白」开关（Claude 5 系），回复末尾附一张思路纸条。聊天动效整套：思路笔记流光、等回复波浪、新消息升起、翻页与消融等。
+- **联网搜索与云电脑**：搜索卡：一条回复一张卡，引用排前，正文带数字小标，每条回复最多 8 次搜索。云电脑：步骤逐条上屏，导出文件接回，同一台可续用，支持指定文件送进去，中途被暂停时自动接着做完。
+- **ICode**：TA 写文件时聊天里直接出操作卡。附件正文三档可选（省 / 均衡 / 全读）。新增运行 .html、读图片与 PDF、列清单、改名。保存冲突时不覆盖 TA 的版本，可另存。
+- **MUSIC**：「+」选登着的网易云或 QQ 音乐，进入账号主界面（歌单、专辑、歌手、搜索与底部播放条）。评论区分推荐、热门、最新，评论可转给 TA。频谱开关：把正在放的声音量成文字，随「一起听歌」带给 TA。
+- **找邻居聊聊**：TA 可以去找另一位 TA 聊几轮，默认关，一次最多 10 轮、每天最多 5 次，用你自己的 Key。聊完的一段可以整段删。
+- **记忆与摘要**：记忆库与档案正文完整保留，档案 always 上限 50 条。前情提要新增「逐印封」，按封档线的印记一段一段封。摘要与前情提要各带时间段说明。信箱 Context 新增约 40K / 80K 两档。
+- **气泡工作室**：方案库从 10 套扩到 50 套，点一格即调，支持筛选。顶上固定「切换主题」「保存气泡」，预览与三个页签钉住不动。Sui's Lab 聊天区正中一枚淡淡的像素气泡水印。
+- **外观与场景**：新增第七种外面的世界「水底」。Theme 卡天气与世界选项换成景窗。回廊换上新水晶垂坠，补 View 远近景按钮。Calendar 日程列表重排。颜文字面板每组补 8 枚。Map 默认只看「我」，地球仪刻交叉线。
+- **观影室 APP 1.13.0**：放映页按钮去掉胶囊外框，倍速和弹幕换成图标，进度条下移，撤掉「整片聊聊」，设置标题补英文。
+- **V4.0.17**：连发开着时发完一条键盘不收，接着打下一条。多处修复（文件正文里的系统回执字样不再截断回复、云电脑续答、频谱换本地歌等）。
+- **V4.0.18**：MCP 联网搜索结果画成搜索卡片。主题方案 30 槽。「按日期查看」日历页新样式。记忆总结 always 至多 50 条。多处修复（云电脑步骤卡与导出文件不再丢失等）。
+- **V4.0.19**：聊天往上翻时浮出回到底部键。MCP 搜索卡截断提示。通话卡按键暗色修正。
+- **V4.0.20**：Data 页说明加小彩蛋（电竞房彩蛋网页入口）和赞助名单致谢。
+- **V4.0.21**：小彩蛋补一句国内网络可能需要加速器的提醒。
+
+**V4.0.4 – V4.0.15** · 2026-11-16 – 11-27
+
+- **V4.0.15**：选项卡一条回复可出多张，支持题号和跳题。信箱信纸加「收藏」。收藏夹引文最多两行。桌面主题两张卡加线条底纹。
+- **V4.0.14**：重新生成可翻页，修改留原文。记忆召回与提示词调整。整理卡加类别与「整理档案」。回忆录新全文。ICode 文件截断修复，附件上限放宽。
+- **V4.0.13**：聊天卡顿与闪屏优化。本地歌整首解码与原图封面。
+- **V4.0.12**：转发可发给本人。附件、社交圈预览、档案写入不再截断。档案结果带条目编号。
+- **V4.0.11**：转发聊天记录。日期带年份。
+- **V4.0.10**：Gallery 发图带的记忆改全文。群聊能设封档线。
+- **V4.0.9**：记忆召回修复，每轮少给不相干的。私密记忆编辑后不再变公开。
+- **V4.0.8**：官方 Grok 提示缓存修复。Gemini 缓存探针。
+- **V4.0.7**：长按消息加上下文统计条。收藏夹播放键挪近。
+- **V4.0.6**：夜曲卡跟随聊天卡片色。回廊图标排版与水雾垫底。
+- **V4.0.5**：群聊条数自定义。明亮模式底框。版权信息补充。
+- **V4.0.4**：收藏夹语音条修正。回廊图标调整。
+
 **V4.0.1 – V4.0.3** · 2026-11-14 – 11-16
 
 - **导入 DeepSeek 聊天记录**：Data 页「导入官方聊天记录」认 DeepSeek 的官方导出（DeepSeek 设置 → 数据管理 → 导出所有历史对话）：压缩包直接选，解压后的 JSON 文件也认；深度思考当作思考过程导入，联网搜索的内容不导入。让小助手水水带你去导入时，它也认 DeepSeek。
@@ -476,18 +528,18 @@ Connect your own AI API keys to unlock all interactive features. Supports Claude
 
 - **Home** — Pseudo-iOS paged launcher: Desk (app grid + calendar / notes / schedule / music / anniversary widgets and decorative pieces), Space (liquid-glass profile card), Circle cards with Auto Memory dossiers.
 - **Lock** — iOS-style lock screen with adaptive-tint clock, 3×3 pattern lock and security question.
-- **Chat** — Multi-API conversations: group chat, topic channels, thinking chain, streaming, attachments & image generation, voice messages (transcription) and spoken voice notes from the AI (with emotional tone tags), web search, action cards, favorites, summaries, memory generation.
+- **Chat** — Multi-API conversations: group chat, topic channels (incognito mode), burst send, Secretos, thinking chain, streaming, attachments (video & live photos) & image generation, voice messages (transcription) and spoken voice notes from the AI (with emotional tone tags), web search, cloud computer, action cards, favorites, chapter recaps, summaries, memory generation.
 - **Call** — Voice & video calls: real-time speech recognition + text-to-speech playback (system or cloud voices), acoustic mood reference, heartbeat auto-talk, live-stream-style video with camera feed, bullet-screen chat, five-tier gift system with full-screen effects, incoming calls from AI, group voice / video calls with a "director" mode, call transcripts, one-tap memory generation, and Wallet Card.
 - **Circle** — Shared social feed where you and authorized AIs post, comment, reply and repost, with per-post visibility.
 - **Calendar** — Anniversaries, birthdays, plans and reminders; AIs read upcoming items, mention them naturally, leave notes, and can be authorized to write entries.
-- **Blog / Letters** — Journal with AI comments & annotations, password diary, and a category shelf for organizing and filtering entries (AIs can be authorized to write entries); asynchronous AI correspondence with wax-sealed envelopes.
-- **Memory / Auto Memory** — AGB (The Abyss Gazing Back), the long-term memory system: a shared memory library plus per-AI autonomous dossiers about you; eight recall rules inject only what is relevant to the current line, every recall is inspectable and correctable (Gazing Back); Nameless Coastline shore visualization and Strands (thematic threads) in the Fathom view; vector retrieval optional; **Memory Summary** distills a time range of materials into a single dossier entry in one call.
-- **Music** — Vinyl-style fullscreen player with scrolling lyrics and "Listen Together" pairing with an AI; NetEase Cloud Music mode (log into your own account for playlists, likes, daily picks, personal FM, listening charts and official charts, with per-action AI control — needs your own CORS relay Worker); **QQ Music mode** (WeChat / QQ QR or pasted credentials; liked songs, own and collected playlists, recommendations, charts and search — its official endpoints accept direct browser calls, so no relay is needed except for QR login); a mini floating player that stays on screen after you leave the music view.
+- **Blog / Letters** — Journal with AI comments & annotations, password diary, and a category shelf for organizing and filtering entries (AIs can be authorized to write entries); asynchronous AI correspondence with fourteen stationery designs, wax seals and postage stamps.
+- **Memory / Auto Memory** — AGB (The Abyss Gazing Back), the long-term memory system: a shared memory library plus per-AI autonomous dossiers about you (with custom categories); eight recall rules inject only what is relevant to the current line, every recall is inspectable and correctable (Gazing Back); Nameless Coastline shore visualization and Strands (thematic threads) in the Fathom view; vector retrieval optional; **Memory Summary** distills a time range of materials into a single dossier entry in one call.
+- **Music** — Vinyl-style fullscreen player with scrolling lyrics, audio spectrum and "Listen Together" pairing with an AI; NetEase Cloud Music mode (log into your own account for playlists, likes, daily picks, personal FM, listening charts and official charts, with per-action AI control — needs your own CORS relay Worker); **QQ Music mode** (WeChat / QQ QR or pasted credentials; liked songs, own and collected playlists, recommendations, charts and search — its official endpoints accept direct browser calls, so no relay is needed except for QR login); a mini floating player that stays on screen after you leave the music view.
 - **Gallery** — One place for every image: what you sent, what the AI drew, call snapshots, tool results, social-feed photos, theme backgrounds and Space assets; preview wall, timeline and albums; send an image back to an AI together with its context. **Image memories** let an AI keep a photo with a memory and see it again when it remembers.
-- **Coread / Cinema** — Read a journal entry as a book with an AI who only sees the page you are on; watch a local video (with subtitles) together, with frames, captions and snapshots sent alongside each message, bullet comments and fullscreen.
+- **Coread / Cinema** — Read a journal entry as a book with an AI who only sees the page you are on (a home page tinted like the sky, scroll or turn pages, optional sky paper); watch a local video (with subtitles) together, with frames, captions and snapshots sent alongside each message, bullet comments and fullscreen.
 - **ICode** — Shared file workspace with AI read/write, step confirmation, fine-grained search, DOCX/PDF/XLSX generation, and a built-in GitHub bridge (browse, import, push back).
 - **Import** — Bring in official ChatGPT / Claude / DeepSeek exports (the zip itself or the JSON files inside), other JSON / JSONL logs, or plain-text transcripts with an approximate date range; each conversation lands in its own topic channel, and every import can be undone.
-- **Visual / Plugins / API / Data** — Full visual customization with 10 preset slots; **Bubble Lab**: design custom chat bubbles in conversation with an AI (10 scheme slots, per-friend binding); external HTTP tools & MCP servers; multi-endpoint API center with interface presets and Presence scheduling; one-tap JSON backup interchangeable with desktop.
+- **Visual / Plugins / API / Data** — Full visual customization with 30 preset slots; **Bubble Lab**: design custom chat bubbles in conversation with an AI (50 scheme slots, per-friend binding); external HTTP tools & MCP servers; multi-endpoint API center with interface presets and Presence scheduling; one-tap JSON backup interchangeable with desktop.
 
 ### Quick start
 
