@@ -4948,7 +4948,7 @@ window._ibSplashRun();
           <p><strong>精细文件工具</strong>：配置卡第三行，默认关闭。开启后 AI 才获得两条面向大项目的指令——检索工作区与本会话附件（返回至多 20 处「路径:行号」命中及前后片段）与读取上下文（看整文目录、按起止行读一段、读某行附近），用来先定位再精读，避免为找一个函数读完整个大文件；两条都计入连续操作次数。</p>
           <p><strong>写入进度</strong>：TA 建立或修改文件时，聊天里的操作卡实时显示已写入行数和大小，写完后变为完成卡。</p>
           <p><strong>文件过长与截断</strong>：随消息上传的附件正文按「精细文件工具 → 附件正文上限」三档并入（省 15000 / 均衡 100000（默认）/ 全读 1000000 字符），超出不到三成的整份并入，再长的保留开头与结尾、省略中间并附「行号｜该段首行」目录，气泡里的附件小签标出截断字数；AI 用检索 / 读取文件与按行读取拿回的内容每次最多 100000 字符，超出不到三成的一次给完，读取文件接着往下读时默认读到上限或文件末尾；其余工具与文件操作结果单次最多 12000 字符。大文件的正路是开启「精细文件工具」，让它先看目录、再按行精读；「全读」档每轮都把整份正文重发一遍，长会话容易撞模型上下文。</p>
-          <p><strong>运行 HTML</strong>：文件页对 .html 文件显示「运行」按钮，点击后在隔离环境中打开页面并收集报错，运行结束截图。点「引用」可把截图和运行记录放进聊天输入框，附上一句话发给 TA。同一项目内的 CSS、JS 和图片会自动接上，外部网络图片与网络字体可能缺失。</p><p><strong>发送量控制</strong>：聊天界面与本机数据库保留完整过程；发给 AI 的历史副本会把已成功执行的大文件内容折叠成很短的归档标记（失败或未确认的操作保留原文），避免几万字的文件长期占用后续对话的上下文。</p>
+          <p><strong>运行 HTML</strong>：文件页对 .html 文件显示「运行」按钮，点击后在隔离环境中打开页面并收集报错，运行结束截图。点「引用」可把截图和运行记录放进聊天输入框，附上一句话发给 TA。同一项目内的 CSS、JS 和图片会自动接上，外部网络图片与网络字体可能缺失。</p><p><strong>实时预览</strong>：TA 在对话里新建或编辑 .html、.svg 时，操作卡下面直接显示页面画面，写完后可以在卡里点击和拖动。改已有文件后也会显示。.md 文件点小箭头展开。</p><p><strong>发送量控制</strong>：聊天界面与本机数据库保留完整过程；发给 AI 的历史副本会把已成功执行的大文件内容折叠成很短的归档标记（失败或未确认的操作保留原文），避免几万字的文件长期占用后续对话的上下文。</p>
           <p><strong>GitHub 分区</strong>：ICode 底部分区栏第二格。填入 GitHub 访问令牌（PAT，需勾选 repo 权限）连接后，可列出你名下最近更新的 50 个仓库、逐级浏览目录并预览文件。</p>
           <p>「导入到工作区」会新建一个「GH·仓库名」项目供 AI 在对话里读改；改完回本分区「从工作区推回」，系统先核对仓库、分支与远端版本是否和导入时一致，通过后按你填写的说明提交到所选分支。不一致时工作区内容保留，重新导入后再推即可。令牌只保存在本机浏览器，不进导出备份、不提供给任何 AI；超过 500 KB 的文件与二进制文件会拒绝导入。</p>
         </div>
@@ -5129,7 +5129,7 @@ self.addEventListener(&#x27;fetch&#x27;,function(e){
           抖音：<a href="https://www.douyin.com/search/InternalBeyond?type=user" target="_blank" rel="noopener">InternalBeyond</a><br>
           X / Twitter：<a href="https://x.com/underthepuresky" target="_blank" rel="noopener">@underthepuresky</a><br>
           Bilibili：<a href="https://space.bilibili.com/3546561346800463" target="_blank" rel="noopener">3546561346800463</a><br>
-          <span style="display:inline-block;margin-top:8px;opacity:0.82">本项目使用 Anthropic Claude Fable 5 / Fable 5.1 / Fable 5.2 开发，Claude Opus 4.6 参与提案与审查，Claude Opus 5.5 与 OpenAI GPT-6.3 Astra 亦参与了编程工作，Claude Sonnet 5.5 参与了交付复查。<br>每一项功能的取舍、验收与最终发布，都由 Sui 亲手完成。</span>
+          <span style="display:inline-block;margin-top:8px;opacity:0.82">本项目使用 Anthropic Claude Fable 5 / Fable 5.1 / Fable 5.2 开发，Claude Opus 4.6 参与提案与审查，Claude Opus 5.5 / Opus 5.6 与 OpenAI GPT-6.3 Astra 亦参与了编程工作，Claude Sonnet 5.5 参与了交付复查。<br>每一项功能的取舍、验收与最终发布，都由 Sui 亲手完成。</span>
         </p>
         <div class="g-name" style="margin-top:20px">版权与许可</div>
         <p><strong>Internal Beyond（IB） © 2025–2026 Sui.</strong> 保留未明确授予的全部权利。</p>
@@ -5537,7 +5537,7 @@ self.addEventListener(&#x27;fetch&#x27;,function(e){
           <p><strong>Script 开关（自动 / 确认）</strong>：ICode 页顶部配置卡第一行。开启为自动模式：教程自动读取、文件操作直接执行，AI 可以在同一个回复气泡里连续多步推进；关闭为确认模式：教程与每一步操作都先弹出「允许 / 拒绝」卡，你批准后才继续，拒绝即停止。</p>
           <p><strong>AI 连续操作</strong>：配置卡第二行，自动模式下允许 AI 连续执行的工作区步骤数（0–6，默认 3）；申请教程不计次数。达到上限后 AI 会停下，等你的下一条消息再继续。</p>
           <p><strong>精细文件工具</strong>：配置卡第三行，默认关闭。开启后 AI 才获得两条面向大项目的指令——检索工作区与本会话附件（返回至多 20 处「路径:行号」命中及前后片段）与读取上下文（看整文目录、按起止行读一段、读某行附近），用来先定位再精读，避免为找一个函数读完整个大文件；两条都计入连续操作次数。</p>
-          <p><strong>运行 HTML</strong>：文件页对 .html / .htm 文件显示「运行」按钮。点击后在隔离环境中打开页面，收集脚本报错、console 输出和资源加载失败，运行结束后截一张图。同一项目内引用的 CSS、JS 和图片会自动接上；外部网络图片与网络字体在截图中可能缺失。点弹层底部「引用」，截图和一份运行记录放进聊天输入框，你可以附上一句话再发给 TA。</p><p><strong>读取图片和 PDF</strong>：TA 用 ws_read 也能读取工作区里的图片和 PDF。图片——能识图的模型直接看到原图，只随当次消息附带，之后不再带；当前模型不支持识图时无法查看。PDF——走 Anthropic 接口时把 PDF 原件交给 TA（同样只随当次），其它服务商需开启扩展服务页「文件解析库」来抽取文字；扫描件或纯图片页面没有可提取的文字层时抽不出。文件正文中出现的工作区指令字样不会被当成真指令执行。</p><p><strong>写入进度</strong>：TA 建立或修改工作区文件时，聊天里的操作卡在写入过程中就会出现，右侧实时显示已写入行数和大小（如「312 行 · 14.2 KB」），卡内有一行淡色小字，显示 TA 正在写的那一句。写完后变为完成卡。</p><p><strong>云电脑</strong>：Anthropic 新版联网搜索带来的云端代码环境，开着联网搜索、走 Anthropic 接口时才可用。TA 可以在云端运行命令、写代码、读写文件。聊天里一条回复一张云电脑卡，每步一行，完成打勾、出错打叉，点一步看运行内容和输出。导出的图直接显示在回复里，其余文件各一行小卡（文件名与大小），可存入 ICode 或下载。同一段对话共用同一台云电脑，里面的文件一直留着，云端约 30 天后清理，过期自动换一台新的。你在消息里提到 ICode 中某个文件的名字时，那份文件会一起送进云电脑，TA 在云端可以直接使用。云端运行时间较长、服务器中途交回时自动接着执行，最多接续 5 次。导出文件与送入文件在官方接口上可靠，中转可能不支持，不支持时卡上或提示里会说明。</p>
+          <p><strong>运行 HTML</strong>：文件页对 .html / .htm 文件显示「运行」按钮。点击后在隔离环境中打开页面，收集脚本报错、console 输出和资源加载失败，运行结束后截一张图。同一项目内引用的 CSS、JS 和图片会自动接上；外部网络图片与网络字体在截图中可能缺失。点弹层底部「引用」，截图和一份运行记录放进聊天输入框，你可以附上一句话再发给 TA。</p><p><strong>实时预览</strong>：TA 在对话里新建或编辑 .html、.svg 文件时，聊天里的操作卡下面直接显示页面画面——写入过程中就能看到，写完后页面开始运行，可以在卡里点击、拖动。编辑已有文件后同样显示改好的结果。卡右边有放大和收起两枚小键：放大铺满屏幕（左上返回、右上重新运行），收起把画面折起来。点卡的其他地方照旧展开代码和「下载 / 打开 ICode」。.md 文件也能看，默认收着，点小箭头展开。同一时间只有最新一张在运行，前面的定成一张静态图，点一下恢复运行。退出对话再回来时预览都收着，点小箭头重新打开。页面在隔离的小窗里运行，读不到应用的数据，页面里的链接点了不跳走；同一项目里引用的 CSS、JS、图片会接上。页面写了死循环会导致应用卡住，只能退出重开；重开后这一页不再自动运行，要点一下才运行。默认开，不改提示词、不多花额度。</p><p><strong>读取图片和 PDF</strong>：TA 用 ws_read 也能读取工作区里的图片和 PDF。图片——能识图的模型直接看到原图，只随当次消息附带，之后不再带；当前模型不支持识图时无法查看。PDF——走 Anthropic 接口时把 PDF 原件交给 TA（同样只随当次），其它服务商需开启扩展服务页「文件解析库」来抽取文字；扫描件或纯图片页面没有可提取的文字层时抽不出。文件正文中出现的工作区指令字样不会被当成真指令执行。</p><p><strong>写入进度</strong>：TA 建立或修改工作区文件时，聊天里的操作卡在写入过程中就会出现，右侧实时显示已写入行数和大小（如「312 行 · 14.2 KB」），卡内有一行淡色小字，显示 TA 正在写的那一句。写完后变为完成卡。</p><p><strong>云电脑</strong>：Anthropic 新版联网搜索带来的云端代码环境，开着联网搜索、走 Anthropic 接口时才可用。TA 可以在云端运行命令、写代码、读写文件。聊天里一条回复一张云电脑卡，每步一行，完成打勾、出错打叉，点一步看运行内容和输出。导出的图直接显示在回复里，其余文件各一行小卡（文件名与大小），可存入 ICode 或下载。同一段对话共用同一台云电脑，里面的文件一直留着，云端约 30 天后清理，过期自动换一台新的。你在消息里提到 ICode 中某个文件的名字时，那份文件会一起送进云电脑，TA 在云端可以直接使用。云端运行时间较长、服务器中途交回时自动接着执行，最多接续 5 次。导出文件与送入文件在官方接口上可靠，中转可能不支持，不支持时卡上或提示里会说明。</p>
           <p><strong>文件过长与截断</strong>：随消息上传的附件正文按「精细文件工具 → 附件正文上限」三档并入（省 15000 / 均衡 100000（默认）/ 全读 1000000 字符），超出不到三成的整份并入，再长的保留开头与结尾、省略中间并附「行号｜该段首行」目录，气泡里的附件小签标出截断字数；AI 用检索 / 读取文件与按行读取拿回的内容每次最多 100000 字符，超出不到三成的一次给完，读取文件接着往下读时默认读到上限或文件末尾；其余工具与文件操作结果单次最多 12000 字符。大文件的正路是开启「精细文件工具」，让它先看目录、再按行精读；「全读」档每轮都把整份正文重发一遍，长会话容易撞模型上下文。</p>
           <p><strong>发送量控制</strong>：聊天界面与本机数据库保留完整过程；发给 AI 的历史副本会把已成功执行的大文件内容折叠成很短的归档标记（失败或未确认的操作保留原文），避免几万字的文件长期占用后续对话的上下文。</p>
           <p><strong>GitHub 分区</strong>：ICode 底部分区栏第二格。填入 GitHub 访问令牌（PAT，需勾选 repo 权限）连接后，可列出你名下最近更新的 50 个仓库、逐级浏览目录并预览文件。</p>
@@ -5722,7 +5722,7 @@ self.addEventListener(&#x27;fetch&#x27;,function(e){
           抖音：<a href="https://www.douyin.com/search/InternalBeyond?type=user" target="_blank" rel="noopener">InternalBeyond</a><br>
           X / Twitter：<a href="https://x.com/underthepuresky" target="_blank" rel="noopener">@underthepuresky</a><br>
           Bilibili：<a href="https://space.bilibili.com/3546561346800463" target="_blank" rel="noopener">3546561346800463</a><br>
-          <span style="display:inline-block;margin-top:8px;opacity:0.82">本项目使用 Anthropic Claude Fable 5 / Fable 5.1 / Fable 5.2 开发，Claude Opus 4.6 参与提案与审查，Claude Opus 5.5 与 OpenAI GPT-6.3 Astra 亦参与了编程工作，Claude Sonnet 5.5 参与了交付复查。<br>每一项功能的取舍、验收与最终发布，都由 Sui 亲手完成。</span>
+          <span style="display:inline-block;margin-top:8px;opacity:0.82">本项目使用 Anthropic Claude Fable 5 / Fable 5.1 / Fable 5.2 开发，Claude Opus 4.6 参与提案与审查，Claude Opus 5.5 / Opus 5.6 与 OpenAI GPT-6.3 Astra 亦参与了编程工作，Claude Sonnet 5.5 参与了交付复查。<br>每一项功能的取舍、验收与最终发布，都由 Sui 亲手完成。</span>
         </p>
         <div class="g-name" style="margin-top:20px">版权与许可</div>
         <p><strong>Internal Beyond（IB） © 2025–2026 Sui.</strong> 保留未明确授予的全部权利。</p>
@@ -12067,7 +12067,7 @@ function renderAiBody(host,msgEl,m){
       if(s.op.type==='gen_video'&&res&&(res.running||(res.ok===true&&res.vid))&&window._ibVid){host.appendChild(window._ibVid.card(res,s.op,m));return}/* v327-p：执行中卡（带 pending 类供确认按钮对位）与视频渲染卡片；待确认 / 失败仍走通用卡 */
       if(s.op.type==='gen_image'&&res&&res.ok&&(res.dataUrl||res.gone)){host.appendChild(genImgCard(res,s.op));return}
       if(s.op.type==='trip_note'&&res&&res.ok===true&&res.trip&&res.mode!=='read'&&window.IBMap&&IBMap.passEl){msgEl._mpxOp={op:s.op,res:res};return}
-      host.appendChild(wsOpCard(s.op,res));return;
+      const _lvC9=wsOpCard(s.op,res);if(window.IBLv)IBLv.card(_lvC9,s.op,res,m);host.appendChild(_lvC9);return;
     }
     let txt=s.text;
     if(pref.mdMode!=='full')txt=mdSoften(txt);
@@ -12092,6 +12092,7 @@ function renderAiBody(host,msgEl,m){
   (m.calNotes||[]).forEach(r=>host.appendChild(memOpCard(r)));
   (m.blogReads||[]).forEach(c=>{try{host.appendChild(_brBuildCardM(c))}catch(e){}});/* v406-p：Blog 阅读申请卡从消息上画（气泡从此不空，不会被 .m-empty 藏起） */
   if(_ph)host.appendChild(_buildWsPhantomHintM(_ph,m));/* v65-m 空头支票卡挂在最末 */
+  if(window.IBLv){try{IBLv.split(host,msgEl)}catch(e){}}/* 渲染的卡单独成一个气泡 */
 }
 
 var _fvnLive=[],_fvnRaf=0,_fvnLast=0,_fvnAll=[],_fvnSyncT=0;
@@ -13946,7 +13947,7 @@ function _wslStatM(body){var b=0,l=1,i=0,c,n=body.length;for(;i<n;i++){c=body.ch
 function _wslCardM(el,tag,attrs,body,at,busy){
   var tg='';
   if(!busy){var C=el._ibWslC||(el._ibWslC={}),k=at+':'+body.length;if(C[k]==null){var x=String(body).replace(/^\n/,'').replace(/\s+$/,''),st=_wslStatM(x);C[k]=x.length?_wslFmtM(st[0],st[1]):''}tg=C[k]}
-  return '<div class="ws-op-card ib-wsl'+(busy?' busy':'')+'">'+(WS_ICON[tag.slice(3)]||WS_ICON.opfile)+'<span class="ws-op-text">'+esc(_stLabel(tag,attrs,busy))+'</span><span class="ws-op-tag">'+esc(tg)+'</span>'+(busy?'<span class="ib-wsl-tail"></span>':'')+'</div>';
+  return '<div class="ws-op-card ib-wsl'+(busy?' busy':'')+'" data-at="'+at+'">'+(WS_ICON[tag.slice(3)]||WS_ICON.opfile)+'<span class="ws-op-text">'+esc(_stLabel(tag,attrs,busy))+'</span><span class="ws-op-tag">'+esc(tg)+'</span>'+(busy?'<span class="ib-wsl-tail"></span>':'')+'</div>';
 }
 function _wslTickM(el,body,at){try{
   var S=el._ibWslS;if(!S||S.at!==at||body.length<S.n)S=el._ibWslS={at:at,n:0,b:0,l:0,ts:0};
@@ -14016,8 +14017,8 @@ function _stPutM(el,P){
 }
 function _stPaintNow(el,raw){
   let rest=String(raw||'').replace(/<ws_(?:vgift|vsnap|pass)\b[^>]*?\/?>/gi,'');
-  const pref=chatPref();el.classList.toggle('mdr',pref.mdMode==='full');
-  const open=new RegExp('<('+_ST_TAGS+')\\b([^>]*)>','i');const base=rest;let off=0,lo9=0;/* 手机端 v892：lo9＝上一条真指令的末尾，代码围栏从这里数起 */const P=[],md=pref.mdMode==='full'?'full':pref.mdMode==='clean'?'clean':'none',T=function(s,at){_stSegM(el,md,s,at,P)};/* v341-p：base / off 给 _wsInCodeM 定位 */
+  const pref=chatPref();el.classList.toggle('mdr',pref.mdMode==='full'&&!el._ibLvD);
+  const open=new RegExp('<('+_ST_TAGS+')\\b([^>]*)>','i');const base=rest;let off=0,lo9=0;/* 手机端 v892：lo9＝上一条真指令的末尾，代码围栏从这里数起 */const P=[],lv9=[],md=pref.mdMode==='full'?'full':pref.mdMode==='clean'?'clean':'none',T=function(s,at){_stSegM(el,md,s,at,P)};/* v341-p：base / off 给 _wsInCodeM 定位 */
   for(;;){
     const m=rest.match(open);
     if(!m){
@@ -14038,11 +14039,11 @@ function _stPaintNow(el,raw){
     if(/\/\s*$/.test(m[2]||'')){P.push('<span class="st-chip"><i></i>'+esc(_stLabel(tag,m[2],false))+'</span>');off+=m.index+m[0].length;lo9=off;rest=after;continue}
     const wl9=_WSL_TAGS[tag]===1,at9=off+m.index,_fk9=(tag.slice(0,3)==='ws_'&&_WS_FILE_TAGS_M[tag.slice(3)])?_wsCloseM(after,tag.slice(3),0,true):-2;
     const c=_fk9===-2?after.match(new RegExp('</'+tag+'>','i')):(_fk9<0?null:{index:_fk9,0:'</'+tag+'>'});/* 手机端 v892：写文件的指令按成对配（流式期配不平＝还在写） *//* 手机端 v860：写文件的指令用通用操作卡带进度（_wslCardM） */
-    if(c){P.push(wl9?_wslCardM(el,tag,m[2],after.slice(0,c.index),at9,false):'<span class="st-chip"><i></i>'+esc(_stLabel(tag,m[2],false))+'</span>');off+=m.index+m[0].length+c.index+c[0].length;lo9=off;rest=after.slice(c.index+c[0].length)}
-    else{if(wl9){P.push(_wslCardM(el,tag,m[2],'',at9,true));var wlB9=after,wlA9=at9}else P.push('<span class="st-chip busy"><i></i>'+esc(_stLabel(tag,m[2],true))+'</span>');rest='';break}
+    if(c){let _lh9='';if(tag==='ws_create'&&window.IBLv){const h9=_wslCardM(el,tag,m[2],'',at9,true),b9=after.slice(0,c.index),a9=m[2];if(IBLv.keep(el,at9,h9)){_lh9=h9;lv9.push({at:at9,name:_stName(a9),body:b9,done:1,html:h9,label:function(){return _stLabel(tag,a9,false)},size:function(){const x9=b9.replace(/^\n/,'').replace(/\s+$/,''),z9=_wslStatM(x9);return x9?_wslFmtM(z9[0],z9[1]):''}})}}/* 卡下面长着画面：写完那一下不换节点，字由 IBLv.tick 改 */if(tag==='ws_create'&&window.IBLv&&IBLv.solo(_stName(m[2])))(P.solo||(P.solo={}))[P.length]=1;P.push(_lh9?_lh9:wl9?_wslCardM(el,tag,m[2],after.slice(0,c.index),at9,false):'<span class="st-chip"><i></i>'+esc(_stLabel(tag,m[2],false))+'</span>');off+=m.index+m[0].length+c.index+c[0].length;lo9=off;rest=after.slice(c.index+c[0].length)}
+    else{if(wl9){if(tag==='ws_create'&&window.IBLv&&IBLv.solo(_stName(m[2])))(P.solo||(P.solo={}))[P.length]=1;P.push(_wslCardM(el,tag,m[2],'',at9,true));var wlB9=after,wlA9=at9;if(tag==='ws_create')lv9.push({at:at9,name:_stName(m[2]),body:after,html:P[P.length-1]})}else P.push('<span class="st-chip busy"><i></i>'+esc(_stLabel(tag,m[2],true))+'</span>');rest='';break}
   }
-  _stPutM(el,P);
-  if(typeof wlB9==='string')_wslTickM(el,wlB9,wlA9);/* 手机端 v860：卡还在原地，只把行数 / 大小和正在写的那一句写进去 *//* 手机端 v756：只换变了的那几块（v755 是整段一样才不写） */
+  if(P.solo)IBLv.put(el,P);else{if(el._ibLvD){el._ibLvD=null;el._ibStD=null;const _mb9=el.closest('.m');if(_mb9)_mb9.classList.remove('bs-msg')}_stPutM(el,P)}/* 有渲染的卡：它单独成一个气泡 */
+  if(typeof wlB9==='string')_wslTickM(el,wlB9,wlA9);if(window.IBLv){try{if(lv9.length)IBLv.tick(el,lv9)}catch(e){}}/* 手机端 v860：卡还在原地，只把行数 / 大小和正在写的那一句写进去 *//* 手机端 v756：只换变了的那几块（v755 是整段一样才不写） */
 }
 var _ibcFgEl=null;
 function _ibCallFgM(){try{if(!_ibcFgEl)_ibcFgEl=document.getElementById('ibcall');return !!(_ibcFgEl&&!_ibcFgEl.hidden&&!_ibcFgEl.classList.contains('mini'))}catch(e){return false}}/* 通话全屏是否前台 */
@@ -18835,7 +18836,7 @@ function _orientApply(){try{
   setTimeout(function(){try{if(window.IBNative&&window.IBNative.available){var _bg=$('pres-bg');var _row=_bg&&_bg.closest('.tog');if(_row)_row.style.display=''}}catch(e){}},1200);/* v116-p：壳内显露「后台 Presence（系统级）」开关（桥在文末激活，故延时探测；浏览器 / PWA 保持隐藏） */
 })();
 function _vidQNormM(v){v=String(v==null?'m':v);if(v==='384')return 'l';if(v==='768')return 'h';if(v==='512')return 'm';return (v==='l'||v==='h')?v:'m'}/* 画质档位兼容电脑端备份里的 384/512/768 写法 */
-var IB_VER='v657-p',IB_VER_DATE='2026-12-25';
+var IB_VER='v659-p',IB_VER_DATE='2026-12-25';
 (function _appVerDraw(){var e=document.getElementById('app-ver');if(e)e.textContent='InternalBeyond Mobile '+IB_VER+'（'+IB_VER_DATE+'）'})();
 function _ibVeilHeal(){try{setTimeout(function(){try{var v=document.getElementById('lk-preveil');if(!v||v.classList.contains('off'))return;var lk=document.getElementById('lockscr');if(lk){_lkVeilOff();return}if(localStorage.getItem('ib_lockOn')==='1')return;_lkVeilOff()}catch(e){}},1600)}catch(e){}}/* v246-p：启动完成后仍盖幕的静默自愈 */
 function _lkVeilOff(){try{window._ibVeilOff=true;var v=document.getElementById('lk-preveil');if(v){v.classList.add('off');setTimeout(function(){try{v.remove()}catch(e){}},420)}}catch(e){}}/* fix-r4：预遮罩揭幕（任务 8） */
@@ -20875,7 +20876,7 @@ async function _icRunExtM(u){
 async function _icRunDocM(f,html){
   var pid=f.projectId||_icProj,path=String(f.path||f.name||''),base=path.indexOf('/')>=0?path.slice(0,path.lastIndexOf('/')+1):'',meta=[],byP={},cache={},map=[];
   try{meta=await icMetaOf(pid)}catch(e){}meta.forEach(function(m){byP[String(m.path||m.name||'')]=m});
-  async function get(rel,b0){var p=_icRelM(b0==null?base:b0,rel);if(p==null||!byP[p])return null;if(cache[p]!==undefined)return cache[p];var r=null;try{r=await dbGet('projectFiles',byP[p].id)}catch(e){}cache[p]=r?{p:p,c:String(r.content||'')}:null;return cache[p]}
+  async function get(rel,b0){var p=_icRelM(b0==null?base:b0,rel);if(p!=null&&f._get){if(cache[p]!==undefined)return cache[p];let g9=null;try{g9=await f._get(p)}catch(e){}return cache[p]=(g9==null?null:{p:p,c:String(g9)})}/* 文件不在 ICode 里的，由调用方给取法 */if(p==null||!byP[p])return null;if(cache[p]!==undefined)return cache[p];var r=null;try{r=await dbGet('projectFiles',byP[p].id)}catch(e){}cache[p]=r?{p:p,c:String(r.content||'')}:null;return cache[p]}
   async function cssUrls(css,b0){var re=/url\(\s*(['"]?)([^'")\s]+)\1\s*\)/gi,m,parts=[],last=0;while((m=re.exec(css))){var g=await get(m[2],b0);if(g&&g.c.slice(0,5)==='data:'){parts.push(css.slice(last,m.index),'url("'+g.c+'")');last=m.index+m[0].length}}parts.push(css.slice(last));return parts.join('')}
   function nl(t){var n=0,i=-1;while((i=t.indexOf('\n',i+1))!==-1)n++;return n}
   var re=/<(script|link|img|source|video|audio|input)\b[^>]*>/gi,m,parts=[],last=0,lines=1,nx=0;
@@ -35182,7 +35183,7 @@ function exitAsk(){var now=Date.now();
   return true}
 function backStep(){try{
   var el;
-  try{if(window.IBCoast&&IBCoast.isOpen()){IBCoast.close();return true}}catch(e){}/* v321-p：海岸开着先关海岸 */
+  try{if(window.IBLv&&IBLv.back())return true}catch(e){}/* 放大的预览开着先收回 */try{if(window.IBCoast&&IBCoast.isOpen()){IBCoast.close();return true}}catch(e){}/* v321-p：海岸开着先关海岸 */
   if(document.getElementById('lk-ptset'))return true;/* 图案设置浮层：吞返回，用面板内按钮 */
   var lk=document.getElementById('lockscr'),pv=document.getElementById('lk-preveil');
   if((lk&&_vis(lk))||(pv&&!pv.classList.contains('off')&&_vis(pv)))return exitAsk();/* 锁屏态无可关层，走退出确认 */
@@ -40236,6 +40237,235 @@ document.addEventListener('click',function(e){try{var row9=e.target.closest&&e.t
 try{var _b0=IBVB.bar;IBVB.bar=function(){var w=_b0.apply(this,arguments);try{var tx=w&&w.querySelector&&w.querySelector('.ibvb-tx');if(tx&&String(tx.textContent||'').indexOf('【')!==-1)tx.textContent=window._ibReactStripM(String(tx.textContent).replace(/^\s*【语气[:：][^】]*】\s*/,''))}catch(e){}return w}}catch(e){}
 })();
 </script>
+<style id="ib-live-css">
+/* 聊天里的实时预览：画面长在操作卡里，页面贴着卡的左右下三边，不再套一层框 */
+.ws-op-card.lv-on{width:420px;max-width:100%;box-sizing:border-box}
+.lv-win{position:absolute;left:0;right:0;top:0;height:0;overflow:hidden;opacity:0;pointer-events:none}/* 没画面时收着，不拆：小窗照样在里头排版、报高度 */
+.lv-on>.lv-win{position:relative;left:auto;right:auto;top:auto;height:auto;flex:0 0 calc(100% + 25px);margin:0 -12px -8px -13px;opacity:1;pointer-events:auto}
+.lv-on.expanded>.lv-win{margin-bottom:0}
+.lv-st{position:relative;overflow:hidden;height:110px;border-top:1px solid rgba(165,188,230,0.16);border-radius:0 0 10px 10px}
+.lv-on.expanded .lv-st{border-radius:0;border-bottom:1px solid rgba(165,188,230,0.16)}
+body:not(.theme-infernal) .lv-st{border-color:rgba(185,220,250,0.4)}
+.lv-f{position:absolute;left:0;top:0;width:390px;height:var(--ih,460px);border:0;transform:scale(var(--k,.79));transform-origin:0 0;opacity:0;transition:opacity .28s ease;pointer-events:none}
+.lv-f.lv-w{background:#fff}
+.lv-f.in{opacity:1;pointer-events:auto}
+.lv-st>img{position:absolute;left:0;top:0;width:100%;display:block}
+.lv-note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 22px;text-align:center;font-size:.74rem;line-height:1.7;color:var(--tx2)}
+.lv-ib{display:none;flex:none;width:30px;height:30px;margin:-7px -6px -7px -5px;padding:0;border:0;background:none;color:var(--tx2);align-items:center;justify-content:center;cursor:pointer}
+.lv-ib svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lv-card>.lv-fold,.lv-on>.lv-max{display:flex}
+.ib-wsl.busy:not(.lv-on)>.lv-fold{display:none}
+.lv-fold svg{transition:transform .25s}.lv-on>.lv-fold svg{transform:rotate(90deg)}
+.lv-on>.ib-wsl-tail{display:none}
+#ib-lv-park{position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;z-index:-1}
+/* 放大：同一个小窗挪过来铺满，不重新打开；只淡入，没有推拉 */
+#ib-lv-ov{position:fixed;inset:0;z-index:58;display:none;flex-direction:column;background:linear-gradient(var(--sheet),var(--sheet)),#dfe9f6}
+body.theme-infernal #ib-lv-ov{background:linear-gradient(var(--sheet),var(--sheet)),#141a2e}
+#ib-lv-ov.on{display:flex;animation:lvIn .22s ease}
+@keyframes lvIn{from{opacity:0}to{opacity:1}}
+#ib-lv-ov .lv-bar{display:flex;align-items:center;flex:none;height:50px;padding-top:var(--sat);border-bottom:1px solid var(--line)}
+#ib-lv-ov .lv-ib{display:flex;width:48px;height:100%;margin:0}#ib-lv-ov .lv-ib svg{width:19px;height:19px;stroke-width:1.5}
+#ib-lv-ov .lv-bar span{flex:1;min-width:0;text-align:center;font-size:.88rem;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lv-ovs{position:relative;flex:1;min-height:0}
+.lv-ovs .lv-f{width:100%;height:100%;transform:none}
+@media (prefers-reduced-motion:reduce){.lv-f,.lv-fold svg{transition:none}#ib-lv-ov.on{animation:none}}
+/* 渲染的卡：自己占一个气泡，一圈细边框。颜色跟分区玻璃「聊天里的卡片」走，没设时用主题的蓝 */
+.ws-op-card.lv-card{border-radius:14px;border-color:rgba(90,140,200,.5)}
+body:not(.theme-infernal) .ws-op-card.lv-card,body:not(.theme-infernal) .ws-op-card.lv-card.expandable:hover{border-color:rgba(90,140,200,.5)}
+body.theme-infernal .ws-op-card.lv-card,body.theme-infernal .ws-op-card.lv-card.expandable:hover{border-color:rgba(165,188,230,.46)}
+.lv-card>.lv-win,.lv-card .lv-st,body:not(.theme-infernal) .lv-card .lv-st{border-color:inherit}
+.lv-st{border-radius:0 0 13px 13px}
+.m.bs-msg .m-text>.lv-card{width:420px;max-width:100%;box-sizing:border-box;margin:0;/* 收着也占满：宽窄一变，小窗的缩放就要重算 */box-shadow:0 4px 18px rgba(90,120,170,.1)}
+body.theme-infernal .m.bs-msg .m-text>.lv-card{box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.m.bs-msg .m-text>.lv-card::before{display:none}
+</style>
+<script id="ib-live-pack">
+
+window.IBLv=(function(){
+  'use strict';
+  var T={"aria_full": "放大", "aria_fold": "收起预览", "aria_open": "展开预览", "aria_back": "返回", "aria_again": "重新运行", "ic_gone": "文件不在 ICode 里", "guard": "上次运行时未正常退出。点一下再运行。"};
+  var W=390,MAXH=424,MINH=110,TICK=200,AUTO=1500000,seq=0,LIVE=null,M=new Map(),WT={},SK=new Set(),T0=Date.now(),PK=null,OV=null,FULL=null,BAD=null;
+  var IC_FULL='<svg viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M10 19.5H4.5V14M19.5 4.5 13.6 10.4M4.5 19.5l5.9-5.9"/></svg>',IC_CHEV='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',IC_BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',IC_RE='<svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4v4h-4"/></svg>';
+  function el(t,c,h){var x=document.createElement(t);if(c)x.className=c;if(h)x.innerHTML=h;return x}
+  function ibt(c,l,h){var b=el('button','lv-ib '+c,h);b.type='button';b.setAttribute('aria-label',l);return b}
+  function post(f,m){try{var w=f&&f.contentWindow;if(w)w.postMessage(m,'*')}catch(e){}}
+  function kindOf(p){p=String(p||'').split(/[?#]/)[0];return /\.html?$/i.test(p)?'html':/\.svg$/i.test(p)?'svg':/\.md$/i.test(p)?'md':/\.(png|jpe?g|gif|webp)$/i.test(p)?'img':''}
+  function hash(s){var h=2166136261,i=0,n=s.length;for(;i<n;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+'-'+n}
+  function dark(){return document.body.classList.contains('theme-infernal')}
+
+  /* ── 上次没跑完的页面不再自动跑（死循环会把整个 IB 卡住，只能退出重开） ── */
+  function bad(){if(!BAD){BAD=[];try{BAD=JSON.parse(localStorage.getItem('ib_lv_bad')||'[]')||[];var r=localStorage.getItem('ib_lv_run');if(r){localStorage.removeItem('ib_lv_run');if(BAD.indexOf(r)<0)BAD.push(r);BAD=BAD.slice(-20);localStorage.setItem('ib_lv_bad',JSON.stringify(BAD))}}catch(e){BAD=[]}}return BAD}
+  function mark(h){try{localStorage.setItem('ib_lv_run',h)}catch(e){}}
+  function unmark(o){try{if(o&&o.h&&localStorage.getItem('ib_lv_run')===o.h)localStorage.removeItem('ib_lv_run')}catch(e){}}/* 没等它跑起来就收了：不算「没跑完」 */
+  function clean(h){try{if(localStorage.getItem('ib_lv_run')===h)localStorage.removeItem('ib_lv_run');var L=bad(),i=L.indexOf(h);if(i>=0){L.splice(i,1);localStorage.setItem('ib_lv_bad',JSON.stringify(L))}}catch(e){}}
+  bad();
+
+  /* ── 两段放进小窗里的脚本 ── */
+  function grow(T){
+    var D=document.implementation.createHTMLDocument(''),on=0;D.write('<ib-g style="display:contents">');
+    var g=D.querySelector('ib-g');document.body.appendChild(g);
+    function cp(a,b){for(var i=0;i<a.attributes.length;i++){var x=a.attributes[i];if(!/^on/i.test(x.name)&&b.getAttribute(x.name)!==x.value)b.setAttribute(x.name,x.value)}}
+    addEventListener('message',function(e){var d=e.data;if(!d||d.lv!==T||d.k!=='add')return;
+      D.write(d.t);cp(D.body,document.body);cp(D.documentElement,document.documentElement);
+      if(!on)on=[].some.call(g.children,function(n){return !/^(STYLE|SCRIPT|TITLE|META|LINK|BASE|NOSCRIPT|TEMPLATE)$/i.test(n.tagName)})?1:0;
+      var h=0;if(on){[].forEach.call(g.children,function(n){var r=n.getBoundingClientRect();if(r.height)h=Math.max(h,r.bottom+scrollY)});h+=parseFloat(getComputedStyle(document.body).paddingBottom)||0;if(document.documentElement.scrollHeight>innerHeight+4)scrollTo(0,1e6)}
+      parent.postMessage({lv:T,k:'grew',on:on,h:Math.ceil(h)},'*')});
+    parent.postMessage({lv:T,k:'ready'},'*')
+  }
+  function live(T){
+    var R=document.documentElement,s=document.createElement('style');s.textContent='html[data-ibv=card]{overflow:hidden!important}';R.appendChild(s);R.setAttribute('data-ibv','card');/* 卡里不许页面自己滚：手指划过去滚的是聊天；放大以后放开 */
+    function rep(){var h=0,b=document.body;try{[].forEach.call(b.children,function(n){var r=n.getBoundingClientRect();if(r.height&&getComputedStyle(n).position!=='fixed')h=Math.max(h,r.bottom+scrollY)});h+=parseFloat(getComputedStyle(b).paddingBottom)||0;if(!h)h=b.scrollHeight}catch(e){}parent.postMessage({lv:T,k:'up',h:Math.ceil(h)},'*')}
+    addEventListener('message',function(e){var d=e.data;if(d&&d.lv===T&&d.k==='mode')R.setAttribute('data-ibv',d.v)});
+    document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(a&&!/^\s*#/.test(a.getAttribute('href')||''))e.preventDefault()});/* 点链接不跳走（冒泡到最后才拦，页面自己接的照旧） */
+    addEventListener('load',function(){setTimeout(rep,40);setTimeout(rep,900)})
+  }
+  function tagS(fn,a,n){return '<scr'+'ipt'+(n?' nonce="'+n+'"':'')+'>('+fn.toString().replace(/\n\s*/g,' ')+')('+JSON.stringify(a)+')</scr'+'ipt>'}
+  function frame(doc,cls){var f=el('iframe','lv-f'+(cls||''));f.setAttribute('sandbox','allow-scripts allow-forms');f.setAttribute('referrerpolicy','no-referrer');f.setAttribute('title','');f.srcdoc=doc;return f}
+  function growDoc(t){return '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src \'nonce-iblv\'"><meta name="viewport" content="width=device-width,initial-scale=1"><st'+'yle>noscript{display:none}html{overflow:hidden}</st'+'yle></head><body>'+tagS(grow,t,'iblv')+'</body></html>'}
+  function wrapDoc(css,body){return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><st'+'yle>'+css+'</st'+'yle></head><body>'+body+'</body></html>'}
+  function imgDoc(u){return wrapDoc('html,body{margin:0;background:transparent}body{min-height:110px;display:flex;align-items:center;justify-content:center}img{display:block;max-width:100%;min-width:56%;height:auto}','<img alt="" src="'+String(u).replace(/"/g,'%22')+'">')}
+  function b64(t){var a=new TextEncoder().encode(t),s='',i=0;for(;i<a.length;i+=32768)s+=String.fromCharCode.apply(null,a.subarray(i,i+32768));return btoa(s)}
+  function svgDoc(t){return imgDoc('data:image/svg+xml;base64,'+b64(/\sxmlns\s*=/.test(t.slice(0,2000))?t:t.replace(/<svg\b/i,'<svg xmlns="http://www.w3.org/2000/svg"')))}
+  function mdDoc(t){var c=getComputedStyle(document.body),v=function(n,d){return (c.getPropertyValue(n)||'').trim()||d},h='';try{h=mdRenderHtml(t,false)}catch(e){h='<pre>'+esc(t)+'</pre>'}
+    return wrapDoc('html,body{margin:0;background:transparent}body{padding:16px 18px;font:15px/1.75 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:'+v('--tx','#223')+';word-break:break-word}h1,h2,h3,h4{font-size:1.08em;font-weight:500;margin:1.1em 0 .5em}h1{font-size:1.25em}body>:first-child,body>div>:first-child{margin-top:0}p,ul,ol{margin:.6em 0}ul,ol{padding-left:1.4em}a{color:'+v('--acc','#2a6bb0')+';text-decoration:none}code,pre{font-family:Consolas,"Courier New",monospace;font-size:.88em}pre{white-space:pre-wrap}blockquote{margin:.7em 0;padding-left:12px;border-left:2px solid '+v('--line','#aac')+';color:'+v('--tx2','#556')+'}table{border-collapse:collapse;max-width:100%}td,th{border:1px solid '+v('--line','#aac')+';padding:4px 8px;font-weight:400;text-align:left}hr{border:0;border-top:1px solid '+v('--line','#aac')+'}img{max-width:100%}',h)}
+
+  /* ── 停放与搬家 ── */
+  function park(){if(!PK||!PK.isConnected){PK=el('div');PK.id='ib-lv-park';PK.setAttribute('aria-hidden','true');document.body.appendChild(PK)}return PK}
+  function mv(n,p){if(!n||n.parentNode===p)return;if(n.isConnected&&p.isConnected&&typeof p.moveBefore==='function'){try{p.moveBefore(n,null);return}catch(e){}}p.appendChild(n)}
+  function frames(I){return [I.gr,I.cur,I.nxt].filter(Boolean)}
+  function kill(o){if(o&&o.f)try{o.f.remove()}catch(e){}}
+  function drop(I){clearTimeout(I.tm);if(FULL===I)full(I,false);unmark(I.nxt);unmark(I.cur);frames(I).forEach(kill);I.gr=I.cur=I.nxt=null;if(LIVE===I)LIVE=null;M.delete(I.key)}
+  function gc(){var n=Date.now();M.forEach(function(I){if(!I.card.isConnected&&n-I.tb>15000)drop(I)});var L=[];M.forEach(function(I){if(I.shot)L.push(I)});L.sort(function(a,b){return a.tb-b.tb});while(L.length>8)L.shift().shot=''}
+
+  function make(key,name,kind){var I={key:key,name:name,kind:kind,txt:'',sent:0,last:0,tm:0,h:0,st:'idle',open:false,shot:'',tb:Date.now(),card:null,gr:null,cur:null,nxt:null,tok:0};M.set(key,I);return I}
+  function near(){try{if(_cvHist||_cvNoPin)return null}catch(e){}var b=document.getElementById('cv-msgs');return b&&b.scrollHeight-b.scrollTop-b.clientHeight<160?b:null}
+  function kOf(I){return ((I.s&&I.s.clientWidth)||(I.card&&I.card.clientWidth)||310)/W}
+  function size(I,h){if(!I.s||FULL===I)return;var k=kOf(I),px=Math.max(MINH,Math.min(MAXH,Math.round(h*k)));I.s.style.setProperty('--k',k);if(Math.abs(px-I.h)<6&&I.s.style.height)return;var b=I.pin?near():null;I.h=px;I.s.style.height=px+'px';I.s.style.setProperty('--ih',Math.ceil(px/k)+'px');if(b)b.scrollTop=b.scrollHeight}
+  function prep(I){var k=kOf(I);I.s.style.setProperty('--k',k);if(!I.h)I.s.style.setProperty('--ih',Math.ceil(MAXH/k)+'px');else{I.s.style.height=I.h+'px';I.s.style.setProperty('--ih',Math.ceil(I.h/k)+'px')}}/* 先按最高的窗排版（写 100vh 的页面才撑得起来），量到真高再收 */
+  function show(I,v){var b=v&&I.pin?near():null;I.card.classList.toggle('lv-on',!!v);I.fold.setAttribute('aria-label',v?T.aria_fold:T.aria_open);if(b)b.scrollTop=b.scrollHeight}
+  function note(I,t){I.note=t||'';var n=I.s.querySelector('.lv-note');if(!t){if(n)n.remove();return}if(!n){n=el('div','lv-note');I.s.appendChild(n)}n.textContent=t;if(!I.h){I.h=MINH;I.hn=1;I.s.style.height=MINH+'px'}show(I,true)}
+  function setShot(I){var im=I.s.querySelector('img');if(!I.shot){if(im)im.remove();return}if(!im){im=el('img');im.alt='';I.s.appendChild(im)}im.src=I.shot}
+
+  /* 把预览装进一张操作卡：右边两枚小键，下面一扇窗 */
+  function bind(I,card){
+    var old=I.card,F=frames(I);I.card=card;I.tb=Date.now();
+    var ch=card.querySelector(':scope>.ws-op-chevron');if(ch)ch.remove();
+    var a=ibt('lv-max',T.aria_full,IC_FULL),b=ibt('lv-fold',T.aria_open,IC_CHEV),w=el('div','lv-win'),s=el('div','lv-st lv-k-'+I.kind),d=card.querySelector(':scope>.ib-wsl-tail,:scope>.ws-op-detail,:scope>.ws-op-acts');
+    w.appendChild(s);card.classList.add('lv-card');card.insertBefore(a,d);card.insertBefore(b,d);card.insertBefore(w,d);card._ibLv=I;
+    var os=I.s,of=I.fold;I.s=s;I.fold=b;
+    a.onclick=function(e){e.stopPropagation();if(I.card!==card)return;full(I,true)};
+    b.onclick=function(e){e.stopPropagation();if(I.card!==card)bind2(I,card);toggle(I)};
+    w.onclick=function(e){e.stopPropagation();if(I.card!==card)return;if(I.st==='ice'||I.st==='err'||I.st==='hold')go(I,true)};
+    if(I.h)prep(I);
+    if(!F.length&&I.open){if(I.note)note(I,I.note);else if(I.shot){setShot(I);show(I,true)}}
+    F.forEach(function(o){if(o.f.isConnected&&FULL!==I)mv(o.f,park())});if(F.length&&I.open)show(I,true);
+    var back=function(){I.card=old;I.s=os;I.fold=of;card._ibLv=null;F.forEach(function(o){if(FULL!==I&&o.f.parentNode===PK)mv(o.f,os)})};
+    Promise.resolve().then(function settle(n){
+      if(I.card!==card)return;
+      if(old&&old.isConnected&&old!==card){back();return}/* 只是另搭了一份（搜索结果之类），原来那张还在：还回去 */
+      if(!card.isConnected){n=(n|0)+1;if(n<3){requestAnimationFrame(function(){settle(n)});return}if(old&&old.isConnected)back();return}
+      if(I.h)prep(I);if(FULL===I)return;frames(I).forEach(function(o){mv(o.f,s)});if(I.note)note(I,I.note);if(I.shot&&I.st==='ice')setShot(I)})
+  }
+  function bind2(I,card){if(I.card&&I.card!==card)I.card.classList.remove('lv-on');frames(I).forEach(kill);I.gr=I.cur=I.nxt=null;I.card=card;I.s=card.querySelector('.lv-st');I.fold=card.querySelector('.lv-fold');I.st='shut';I.open=false}
+  function toggle(I){if(I.open){I.open=false;I.off=1;I.tok++;show(I,false);if(I.cur||I.nxt)freeze(I,true);return}I.pin=0;I.open=true;I.off=0;if(I.cur||(I.gr&&!I.fin)){show(I,true);return}if(I.shot&&I.st==='ice'){setShot(I);show(I,true);return}go(I,true)}
+
+  /* ── 写着：长 ── */
+  function push(I){I.tm=0;if(!I.gr||!I.gr.ok)return;var t=I.txt.slice(I.sent);if(!t)return;I.sent=I.txt.length;I.last=performance.now();post(I.gr.f,{lv:I.gr.t,k:'add',t:t})}
+  function feed(I,txt){if(I.txt&&txt.slice(0,Math.min(200,I.sent))!==I.txt.slice(0,Math.min(200,I.sent))){kill(I.gr);I.gr=null;I.sent=0}I.txt=txt;I.st='grow';
+    if(!I.gr){I.pin=1;I.open=!I.off;prep(I);var t='g'+(++seq)+Math.random().toString(36).slice(2,8);I.gr={t:t,ok:0,f:frame(growDoc(t),' lv-w')};I.s.appendChild(I.gr.f)}
+    if(!I.tm)I.tm=setTimeout(function(){push(I)},Math.max(0,TICK-(performance.now()-I.last)))}
+
+  /* ── 写完：跑 ── */
+  async function docOf(I){var S=I.src||{},t=I.txt;
+    if(S.get){var g=await S.get();if(g.err)return{err:g.err};if(g.img)return{doc:imgDoc(g.img),h:''};t=I.txt=g.txt}
+    if(I.kind==='svg')return{doc:svgDoc(t),h:''};if(I.kind==='md')return{doc:mdDoc(t),h:''};
+    var f=S.f||{path:S.path||I.name};if(S.meta)f=(await S.meta())||f;f.content='';var dm={html:t,map:[]};try{dm=await _icRunDocM(f,t)}catch(e){}return{doc:dm.html,map:dm.map,h:hash(t),n:t.length}}
+  async function go(I,byHand){
+    var k=++I.tok;I.open=true;note(I,'');if(I.hn){I.hn=0;I.h=0;I.s.style.height=''}/* 高度是提示那行字给的，不算数 */var D;try{D=await docOf(I)}catch(e){D={err:T.ic_gone}}
+    if(I.tok!==k||!M.has(I.key))return;
+    if(D.err){I.st='err';if(FULL===I)full(I,false);kill(I.cur);I.cur=null;note(I,D.err);return}
+    if(!byHand&&D.n>AUTO){I.st='shut';I.open=false;show(I,false);return}/* 太大的网页不自己跑，点小箭头才跑 */
+    if(D.h&&!byHand&&bad().indexOf(D.h)>=0){I.st='hold';kill(I.gr);I.gr=null;clearTimeout(I.tm);note(I,T.guard);return}
+    I.st='run';clearTimeout(I.tm);I.tm=0;prep(I);unmark(I.nxt);kill(I.nxt);var t='r'+(++seq)+Math.random().toString(36).slice(2,8);
+    var cap='';try{cap=_icCapSrcM(t,String(I.name).split('/').pop(),D.map||[])}catch(e){}
+    if(D.h)mark(D.h);
+    var o=I.nxt={t:t,h:D.h,f:frame(_icRunInjectM(D.doc,cap+tagS(live,t)),I.kind==='html'?' lv-w':'')};(FULL===I?OV.querySelector('.lv-ovs'):I.card.isConnected||!PK?I.s:park()).appendChild(o.f);
+    setTimeout(function(){if(I.nxt===o)up(I,I.h/kOf(I)||300)},6000)/* 页面一直没加载完（等外面的图）也先亮出来 */}
+  function up(I,h){var n=I.nxt,o=I.cur,g=I.gr;I.nxt=null;I.cur=n;I.gr=null;I.shot='';size(I,h);n.f.classList.add('in');if(I.open)show(I,true);if(FULL===I)post(n.f,{lv:n.t,k:'mode',v:'full'});
+    var im=I.s.querySelector('img');setTimeout(function(){kill(o);kill(g);if(im)im.remove()},320);setTimeout(function(){if(n.h)clean(n.h)},2500);
+    if(I.kind!=='html')return;/* 图片、SVG、Markdown 自己不动：不占「正在跑」的那个位子，也不定成图（定图会垫白底） */if(LIVE&&LIVE!==I)freeze(LIVE);LIVE=I}
+  /* 别的卡在跑，这一张定成一张图；收起来的直接停 */
+  function freeze(I,shut){if(FULL===I)return;if(LIVE===I)LIVE=null;if(I.nxt){I.tok++;unmark(I.nxt);kill(I.nxt);I.nxt=null}if(!I.cur){I.st=I.shot?'ice':'shut';return}var c=I.cur;if(I.kind!=='html'){if(shut){kill(c);I.cur=null;I.st='shut'}return}I.st='ice';post(c.f,{ibShot:c.t});setTimeout(function(){if(I.cur===c&&I.st==='ice'){kill(c);I.cur=null;if(!I.shot&&I.open){I.open=false;show(I,false)}}},shut?1200:4000)}
+  function full(I,v){if(v){if(FULL)return;if(!I.cur&&!I.gr&&!I.nxt)go(I,true);if(!OV){OV=el('div');OV.id='ib-lv-ov';OV.innerHTML='<div class="lv-bar"></div><div class="lv-ovs"></div>';var br=OV.firstChild,bk=ibt('lv-back',T.aria_back,IC_BACK),re=ibt('lv-re',T.aria_again,IC_RE);br.appendChild(bk);br.appendChild(el('span'));br.appendChild(re);bk.onclick=function(){if(FULL)full(FULL,false)};re.onclick=function(){if(FULL)go(FULL,true)};document.body.appendChild(OV)}
+      OV.querySelector('span').textContent=String(I.name).split('/').pop();FULL=I;OV.classList.add('on');OV.lastChild.className='lv-ovs lv-k-'+I.kind;frames(I).forEach(function(o){mv(o.f,OV.lastChild)});if(I.cur)post(I.cur.f,{lv:I.cur.t,k:'mode',v:'full'});return}
+    if(FULL!==I)return;FULL=null;OV.classList.remove('on');prep(I);var ok=I.card&&I.card.isConnected;frames(I).forEach(function(o){if(ok)mv(o.f,I.s);else kill(o)});if(!ok){I.gr=I.cur=I.nxt=null;I.st='shut';if(LIVE===I)LIVE=null}else{if(I.cur)post(I.cur.f,{lv:I.cur.t,k:'mode',v:'card'});if(LIVE&&LIVE!==I)freeze(I)}}/* 放大的时候别的卡跑起来了：收回来就定成图 */
+
+  window.addEventListener('message',function(e){var d=e.data;if(!d||typeof d!=='object'||(!d.lv&&!d.ibRun))return;
+    M.forEach(function(I){
+      if(I.gr&&e.source===I.gr.f.contentWindow&&d.lv===I.gr.t){if(d.k==='ready'){I.gr.ok=1;I.sent=0;push(I)}else if(d.k==='grew'&&d.on&&!I.cur){if(!I.gr.f.classList.contains('in')){I.gr.f.classList.add('in');if(I.open)show(I,true)}size(I,Math.max(+d.h||0,I.h/kOf(I)))}return}
+      if(I.nxt&&e.source===I.nxt.f.contentWindow&&d.lv===I.nxt.t&&d.k==='up'){up(I,+d.h||0);return}
+      if(I.cur&&e.source===I.cur.f.contentWindow){if(d.lv===I.cur.t&&d.k==='up'){if(FULL===I)post(I.cur.f,{lv:I.cur.t,k:'mode',v:'full'});else size(I,+d.h||0)}
+        else if(d.ibRun===I.cur.t&&(d.k==='shot'||d.k==='shotfail')&&I.st==='ice'){var u=d.k==='shot'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(String(d.m||''))&&d.m.length<4000000?d.m:'';var c=I.cur;if(!u){kill(c);I.cur=null;if(I.open){I.open=false;show(I,false)}return}I.shot=u;var im=new Image();im.onload=im.onerror=function(){if(I.st!=='ice')return;setShot(I);kill(c);if(I.cur===c)I.cur=null};im.src=u}}
+    })});
+
+  /* ── 接线：流式 ── */
+  function relRefs(t){return /<(?:script|link|img|source|video|audio)\b[^>]*\s(?:src|href)\s*=\s*["'](?!https?:|data:|blob:|\/\/|#)[^"']/i.test(t)||/url\(\s*["']?(?!https?:|data:|blob:|\/\/|#|["')\s])/i.test(t)||/@import\s+["'](?!https?:|\/\/)/i.test(t)}
+  function keep(host,at,html){var L=host._ibLvS;return L&&L[at]&&L[at].html===html}/* 这张卡已经长着画面：写完那一下别换节点 */
+  function tick(host,L){/* L＝这一帧里的几条写文件指令 [{at,name,body,busy,tag}]，每帧都来，要便宜 */
+    if(!host.isConnected)return;var S=host._ibLvS||(host._ibLvS={});
+    for(var i=0;i<L.length;i++){var x=L[i],I=S[x.at]&&S[x.at].I;if(x.done&&I&&I.fin&&I.card.isConnected&&!I.card.classList.contains('busy'))continue;/* 写完的只改一次字；气泡整段重铺过就再接一次 */
+      var kd=kindOf(x.name);if(kd!=='html'&&kd!=='svg')continue;var cd=host.querySelector('.ib-wsl[data-at="'+x.at+'"]');if(!cd)continue;
+      if(!I){if(x.done)continue;I=make('st:'+(++seq),x.name,kd);S[x.at]={I:I,html:x.html};bind(I,cd)}
+      if(I.card!==cd)bind(I,cd);
+      if(!x.done){if(x.body.length>I.txt.length&&(I.gr||x.body.length>40))feed(I,x.body);continue}
+      var again=I.fin;I.fin=1;I.body=x.body;cd.classList.remove('busy');var a=cd.querySelector('.ws-op-text'),b=cd.querySelector('.ws-op-tag'),c=cd.querySelector('.ib-wsl-tail');if(a)a.textContent=x.label();if(b)b.textContent=x.size();if(c)c.remove();if(again)continue;
+      I.src={path:x.name};I.txt=x.body;if(kd==='html'&&relRefs(x.body)){I.wait=1;if(I.gr){clearTimeout(I.tm);push(I)}}/* 引用了同项目的文件：等它们存好、气泡定稿再跑 */else if(x.body.length<=AUTO&&!I.off)go(I)}
+  }
+  function adopt(name,body,br){var r=null;M.forEach(function(I){if(!r&&/^st:/.test(I.key)&&I.name===name&&(br?I.br===br:(!I.br&&String(I.body||'').trim()===body.trim())))r=I});return r}
+
+  /* ── 渲染的卡自己占一个气泡，前后的字各是各的气泡（借分段对话的 .bs-msg / .bs-seg） ── */
+  function seg(md){var x=el('div','bs-seg'+(md?' mdr':''));try{_ibBfObs(x)}catch(e){}return x}
+  function solo(name){var k=kindOf(name);return k&&k!=='img'?1:0}
+  function put(host,P){
+    var d=host._ibLvD,i=0,j,q,k,g,b,ks,mb=host.closest('.m');if(mb)mb.classList.add('bs-msg');
+    if(d&&host.childNodes.length===d.n){k=Math.min(P.length,d.p.length);while(i<k&&P[i]===d.p[i])i++;if(i===P.length&&i===d.p.length)return;
+      for(j=d.p.length-1;j>=i;j--)d.k[j].forEach(function(x){var w=x.parentNode;if(!w)return;w.removeChild(x);if(w!==host&&!w.firstChild)w.remove()});d.p.length=d.k.length=i}
+    else{i=0;d=host._ibLvD={p:[],k:[],n:0,md:host.classList.contains('mdr')};host._ibStD=null;host.textContent='';host.classList.remove('mdr')}
+    for(j=i;j<P.length;j++){ks=[];g=host;
+      if(P[j]&&!P.solo[j]){b=host.lastChild;g=b&&b.classList.contains('bs-seg')?b:null;if(!g){if(!P[j].replace(/<br\s*\/?>/gi,'').trim()){d.p.push(P[j]);d.k.push(ks);continue}g=seg(d.md);host.appendChild(g)}}
+      q=g.childNodes.length;if(P[j])g.insertAdjacentHTML('beforeend',P[j]);for(;q<g.childNodes.length;q++)ks.push(g.childNodes[q]);d.p.push(P[j]);d.k.push(ks)}
+    d.n=host.childNodes.length}
+  function split(host,mb){/* 定稿：气泡画完以后，把渲染的卡之外的东西收进各自的气泡。卡不动 */
+    if(mb.classList.contains('bs-msg'))return;var L=[].slice.call(host.childNodes);if(!L.some(function(x){return x.classList&&x.classList.contains('lv-card')}))return;
+    var md=host.classList.contains('mdr'),g=null;L.forEach(function(x){if(x.classList&&x.classList.contains('lv-card')){g=null;return}if(!g){if(x.nodeType===3&&!x.nodeValue.trim()){x.remove();return}g=seg(md);host.insertBefore(g,x)}g.appendChild(x)});
+    host.classList.remove('mdr');mb.classList.add('bs-msg')}
+
+  /* ── 接线：定稿的操作卡 ── */
+  function icSrc(op,path){return async function(){try{var ps=[];try{ps=await dbGetAll('projects')}catch(e){}var p=_wsPickPathM(op,String(path||''),ps),s0=p.split('/')[0],pj=ps.find(function(x){return x&&x.name===s0}),pid=WS_DEFAULT_PROJ_ID;if(pj&&p.indexOf('/')!==-1){pid=pj.id;p=p.slice(s0.length+1)}return{pid:pid,path:p,f:await _icFindM(pid,p)}}catch(e){return null}}}
+  function card(d,op,res,m){try{
+    if(!m||m.role==='user'||(op.type!=='create'&&op.type!=='edit')||op.malformed||(res&&res.ok===false))return;
+    var path=String((res&&res.path)||op.path||''),kd=kindOf(path);if(!kd||kd==='img')return;
+    var body=String(op.body||''),key=m.id+'|'+op.type+'|'+String(op.path||'')+'|'+hash(body),I=M.get(key),find=icSrc(op,path),fresh=0;gc();
+    if(op.type==='edit'&&!(res&&res.ok===true)){if((res&&res.pendingConfirm)||_isLast(m))WT[key]=1;return}/* 还没改成（在等她点允许也算）：记着，改成了再出画面 */
+    if(!I&&op.type==='create'){I=adopt(String(op.path||''),body);if(I){M.delete(I.key);I.key=key;M.set(key,I);SK.add(key)}}
+    if(!I){I=make(key,path,kd);I.wait=(kd!=='md'&&(WT[key]||fresh1(key,m)))?1:0;delete WT[key]}
+    if(I.wait&&(res?res.ok===true:!relRefs(body))){fresh=1;I.wait=0}/* 引用了同项目文件的，等执行完（别的文件也存好了）再跑 */
+    I.name=path;
+    if(op.type==='create'){I.txt=body;I.src={meta:async function(){var r=await find();return r&&{projectId:r.pid,path:r.path}}}}
+    else I.src={get:async function(){var r=await find(),t=r&&r.f?_wsTxtM(r.f.content):null;if(t==null)return{err:T.ic_gone};return{txt:t}},meta:async function(){var r=await find();return r&&{projectId:r.pid,path:r.path}}};
+    if(I.card!==d)bind(I,d);
+    if(fresh&&body.length<=AUTO)soon(I,res?500:60)
+  }catch(e){}}
+  function fresh1(k,m){var a=!SK.has(k)&&(m.timestamp||0)>T0&&_isLast(m);SK.add(k);return a}/* 这次打开以后才写的、头一回画出来的那张才自己跑；重开、回看都收着 */
+  function _isLast(m){try{for(var i=_msgs.length-1;i>=0;i--)if(_msgs[i]&&_msgs[i].role!=='user')return _msgs[i].id===m.id}catch(e){}return false}
+  function soon(I,ms,again){if(I.off)return;/* 她收起来的不自己打开 */I.pin=1;I.open=true;setTimeout(function(){if(M.has(I.key)&&I.card.isConnected&&I.open&&(again||(!I.cur&&!I.nxt)))go(I)},ms||60)}
+
+  /* 退出对话：全停、全收 */
+  function sleep(){M.forEach(function(I){drop(I)});if(PK)PK.textContent=''}
+  try{var cv=document.getElementById('conv');if(cv&&typeof MutationObserver==='function')new MutationObserver(function(){if(!cv.classList.contains('open')&&M.size)sleep()}).observe(cv,{attributes:true,attributeFilter:['class']})}catch(e){}
+  return{tick:tick,keep:keep,card:card,solo:solo,put:put,split:split,back:function(){if(!FULL)return false;full(FULL,false);return true},_dbg:function(){var a=[];M.forEach(function(I){a.push({key:I.key,st:I.st,open:I.open,h:I.h,gr:!!I.gr,cur:!!I.cur,nxt:!!I.nxt,shot:!!I.shot,live:LIVE===I,name:I.name})});return a}}
+})();
+</script>
 <script id="ib-sandbox-pack">
 (function(){'use strict';
 var LIST=null,MOUNTED={},CODE={},SESS={},ICONS=null,SKIN_PREV=null;/* 手机端：CODE 代码缓存、SESS 会话内存、ICONS 桌面图标（独立记录）、SKIN_PREV 试跑预览 */
@@ -41878,7 +42108,7 @@ function moreCss(){
   var w=H(g.wg);if(w)out+='html body #sec-profile-cal .desk-dots{background:rgba('+w+',.22)!important;border-color:rgba('+w+',.3)!important}'
     +'html body #sec-profile-cal .notes-wgt .nw-note{background:linear-gradient(165deg,rgba('+w+',.5),rgba('+w+',.24))!important}html body.theme-infernal #sec-profile-cal .notes-wgt .nw-note{background:linear-gradient(165deg,rgba('+w+',.44),rgba('+w+',.2))!important;border-color:rgba('+w+',.45)!important}'
     +'html body #sec-profile-cal .ddb{background:linear-gradient(120deg,rgba('+w+',.62),rgba('+w+',.36))!important}html body.theme-infernal #sec-profile-cal .ddb{background:linear-gradient(120deg,rgba('+w+',.56),rgba('+w+',.3))!important;border-color:rgba('+w+',.5)!important}';/* v303-p：便笺纸与心语签药丸跟桌面挂件区（比挂件底浅一档同色） */
-  var oc=H(g.opcard);if(oc)out+='html body:not(.theme-infernal) #conv .ws-op-detail{background:rgba('+oc+',.22)!important;border-color:rgba('+oc+',.34)!important}html body.theme-infernal #conv .ws-op-detail{background:rgba('+oc+',.26)!important;border-color:rgba('+oc+',.3)!important}html body #conv .ws-op-card::before{background:rgba('+oc+',.6)!important}'+'html body:not(.theme-infernal) #conv .ws-op-card:not(.mcpb):not(.fail):not(.warn),html body:not(.theme-infernal) #conv .ws-file-card,html body:not(.theme-infernal) #conv .lk-card,html body:not(.theme-infernal) #conv .pr-card{border-color:rgba('+oc+',.5)!important}html body.theme-infernal #conv .ws-op-card:not(.mcpb):not(.fail):not(.warn),html body.theme-infernal #conv .ws-file-card,html body.theme-infernal #conv .lk-card,html body.theme-infernal #conv .pr-card{border-color:rgba('+oc+',.34)!important}';
+  var oc=H(g.opcard);if(oc)out+='html body:not(.theme-infernal) #conv .ws-op-detail{background:rgba('+oc+',.22)!important;border-color:rgba('+oc+',.34)!important}html body.theme-infernal #conv .ws-op-detail{background:rgba('+oc+',.26)!important;border-color:rgba('+oc+',.3)!important}html body #conv .ws-op-card::before{background:rgba('+oc+',.6)!important}html body #conv #cv-msgs .ws-op-card.lv-card:not(.mcpb):not(.fail):not(.warn){border-color:rgba('+oc+',.75)!important}'+'html body:not(.theme-infernal) #conv .ws-op-card:not(.mcpb):not(.fail):not(.warn),html body:not(.theme-infernal) #conv .ws-file-card,html body:not(.theme-infernal) #conv .lk-card,html body:not(.theme-infernal) #conv .pr-card{border-color:rgba('+oc+',.5)!important}html body.theme-infernal #conv .ws-op-card:not(.mcpb):not(.fail):not(.warn),html body.theme-infernal #conv .ws-file-card,html body.theme-infernal #conv .lk-card,html body.theme-infernal #conv .pr-card{border-color:rgba('+oc+',.34)!important}';
   var tt=H(tz.ttl);if(tt)out+='html #ib-splash{--sp-title:rgb('+tt+')!important;--sp-sub:rgba('+tt+',.78)!important;--sp-fill-a:rgb('+tt+')!important;--sp-fill-b:rgba('+tt+',.72)!important;--sp-fill-c:rgba('+tt+',.45)!important;--sp-fill-glow:rgba('+tt+',.35)!important}';
   return out}
 function pwBtnCss(){var u=ui();var g=(u&&u.gz&&typeof u.gz==='object')?u.gz:{};var hex=String(g.mini||'').toLowerCase();if(!/^#[0-9a-f]{6}$/.test(hex))return '';var rgb=hexRgb(hex);
